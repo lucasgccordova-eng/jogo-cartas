@@ -53,3 +53,35 @@ test('apagar uma carta não altera a cópia dela em partida.cartasDaVez', () => 
   expect(useConteudo.getState().cartas.some(c => c.id === copia.id)).toBe(false);
   expect(useJogo.getState().partida!.cartasDaVez[0].carta).toEqual(copia);
 });
+
+test('o textoFinal sobrevive a fechar e reabrir o app', async () => {
+  useConteudo.setState({ cartas: [{ ...CARTAS_EXEMPLO[0], categoriaId: 'cat-desafios', texto: '{outro} escolhe' }] });
+  useJogo.getState().iniciar({ ...config, porVez: { tipo: 'aleatorio', quantidade: 1 } });
+  useJogo.getState().sortear();
+  const salvo = localStorage.getItem('jogo')!;
+  useJogo.setState(useJogo.getInitialState(), true);
+  localStorage.setItem('jogo', salvo);
+  await useJogo.persist.rehydrate();
+  expect(useJogo.getState().partida!.cartasDaVez[0].textoFinal).toBe('B escolhe');
+});
+
+test('partida salva na versão 1 (sem textoFinal) é migrada sem perder nada', async () => {
+  useJogo.getState().iniciar(config);
+  useJogo.getState().sortear();
+  const atual = JSON.parse(localStorage.getItem('jogo')!);
+  const partidaV1 = {
+    ...atual.state.partida,
+    cartasDaVez: atual.state.partida.cartasDaVez.map(({ carta, revelada }: { carta: unknown; revelada: boolean }) => ({ carta, revelada })),
+  };
+  const v1 = { version: 1, state: { ...atual.state, partida: partidaV1 } };
+
+  useJogo.setState(useJogo.getInitialState(), true);
+  localStorage.setItem('jogo', JSON.stringify(v1));
+  await useJogo.persist.rehydrate();
+
+  const p = useJogo.getState().partida!;
+  expect(p.status).toBe('pausada');
+  expect(p.cartasDaVez).toHaveLength(2);
+  p.cartasDaVez.forEach(x => expect(x.textoFinal).toBe(x.carta.texto));
+  expect(useJogo.getState().ultimaConfig).toEqual(config);
+});

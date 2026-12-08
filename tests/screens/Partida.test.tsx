@@ -188,3 +188,12 @@ test('a pausa recebe o foco no Continuar', () => {
   fireEvent.click(screen.getByRole('button', { name: 'Pausar' }));
   expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Continuar' }));
 });
+
+test('a carta revelada mostra os nomes no lugar de {eu} e {outro}', () => {
+  useConteudo.setState({ cartas: [{ ...cartas[0], texto: '{eu} faz cafuné em {outro}' }] });
+  comecar({ porVez: { tipo: 'aleatorio', quantidade: 1 } });
+  render(<Partida />);
+  fireEvent.click(screen.getByRole('button', { name: 'Sortear' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Virar carta' }));
+  expect(screen.getByText('Lucas faz cafuné em Amor')).toBeInTheDocument();
+});

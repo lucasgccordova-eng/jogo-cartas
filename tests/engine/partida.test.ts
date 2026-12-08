@@ -147,3 +147,25 @@ describe('vez e rodadas', () => {
     expect(de_volta.cartasDaVez).toEqual(e.cartasDaVez);
   });
 });
+
+describe('textoFinal ({outro} e {eu})', () => {
+  const cfg2 = () => config({ participantes: [{ id: 'a', nome: 'Lucas' }, { id: 'b', nome: 'Bia' }] });
+  const marcada: Carta = { ...c('m'), texto: '{eu} beija {outro}' };
+
+  test('aplicarSorteio grava o texto com os nomes de quem joga e do outro', () => {
+    const e = aplicarSorteio(iniciarPartida(cfg2()), [marcada]);
+    expect(e.cartasDaVez[0].textoFinal).toBe('Lucas beija Bia');
+    expect(e.cartasDaVez[0].carta.texto).toBe('{eu} beija {outro}'); // a cópia da carta não muda
+  });
+
+  test('trocarNaVez grava o textoFinal da carta nova', () => {
+    const e = trocarNaVez(aplicarSorteio(iniciarPartida(cfg2()), [c('x')]), 0, marcada);
+    expect(e.cartasDaVez[0].textoFinal).toBe('Lucas beija Bia');
+  });
+
+  test('pausar, continuar, revelar e marcar resultado não mudam o textoFinal', () => {
+    let e = aplicarSorteio(iniciarPartida(cfg2()), [marcada]);
+    e = registrarResultado(revelar(continuar(pausar(e)), 0), 0, 'cumpriu');
+    expect(e.cartasDaVez[0].textoFinal).toBe('Lucas beija Bia');
+  });
+});

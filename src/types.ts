@@ -56,6 +56,7 @@ export type Historico = {
 
 export interface CartaDaVez {
   carta: Carta; // cópia da carta sorteada (sobrevive a edição/remoção)
+  textoFinal: string; // texto com {eu} e {outro} já trocados no sorteio
   revelada: boolean;
   resultado?: Resultado;
 }

@@ -113,7 +113,18 @@ export const useJogo = create<EstadoJogo>()(
     },
     {
       name: 'jogo',
-      version: 1,
+      version: 2,
+      // v1 → v2: cartas da vez ganham textoFinal (o texto da própria cópia da carta).
+      migrate: (salvo, versao) => {
+        const dados = (salvo ?? {}) as Partial<Dados>;
+        if (versao < 2 && dados.partida) {
+          dados.partida = {
+            ...dados.partida,
+            cartasDaVez: dados.partida.cartasDaVez.map(x => ({ ...x, textoFinal: x.textoFinal ?? x.carta.texto })),
+          };
+        }
+        return dados as Dados;
+      },
       partialize: (s): Dados => ({
         partida: s.partida,
         favoritos: s.favoritos,

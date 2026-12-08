@@ -1,4 +1,5 @@
 import { embaralhar } from '../lib/random';
+import { preencherMarcadores } from './marcadores';
 import type { Carta, CartaDaVez, ConfigPartida, EstadoPartida, Resultado, Rng } from '../types';
 
 export function iniciarPartida(config: ConfigPartida, rng: Rng = Math.random): EstadoPartida {
@@ -20,9 +21,17 @@ export function participanteDaVez(estado: EstadoPartida): string {
   return estado.ordemTurnos[estado.vezAtual];
 }
 
-export function aplicarSorteio(estado: EstadoPartida, cartas: Carta[]): EstadoPartida {
+/** Texto da carta com os nomes de quem joga e de outra pessoa (fica gravado na vez). */
+function textoFinal(estado: EstadoPartida, carta: Carta, rng: Rng): string {
+  return preencherMarcadores(carta.texto, participanteDaVez(estado), estado.config.participantes, rng);
+}
+
+export function aplicarSorteio(estado: EstadoPartida, cartas: Carta[], rng: Rng = Math.random): EstadoPartida {
   const revelada = estado.config.revelacao === 'lote';
-  return { ...estado, cartasDaVez: cartas.map(carta => ({ carta, revelada })) };
+  return {
+    ...estado,
+    cartasDaVez: cartas.map(carta => ({ carta, textoFinal: textoFinal(estado, carta, rng), revelada })),
+  };
 }
 
 function trocarItem(estado: EstadoPartida, indice: number, item: CartaDaVez): CartaDaVez[] {
@@ -67,12 +76,12 @@ export function podeSortearNovamente(estado: EstadoPartida): boolean {
 }
 
 /** Troca a carta `indice` pela nova; desfaz o efeito de um resultado já marcado. */
-export function trocarNaVez(estado: EstadoPartida, indice: number, nova: Carta): EstadoPartida {
+export function trocarNaVez(estado: EstadoPartida, indice: number, nova: Carta, rng: Rng = Math.random): EstadoPartida {
   const item = estado.cartasDaVez[indice];
   if (!item) return estado;
   return {
     ...estado,
-    cartasDaVez: trocarItem(estado, indice, { carta: nova, revelada: item.revelada }),
+    cartasDaVez: trocarItem(estado, indice, { carta: nova, textoFinal: textoFinal(estado, nova, rng), revelada: item.revelada }),
     placar: somarNoPlacar(estado, -efeito(estado.config, item)),
     sorteiosNovamenteUsados: estado.sorteiosNovamenteUsados + 1,
   };

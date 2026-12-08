@@ -140,6 +140,7 @@ export default function Partida() {
               <div className="mesa__lugar" key={`${item.carta.id}-${i}`} style={{ animationDelay: `${i * 90}ms` }}>
                 <CartaView
                   carta={item.carta}
+                  texto={item.textoFinal}
                   categoria={categorias.find(c => c.id === item.carta.categoriaId)}
                   revelada={item.revelada}
                   onRevelar={() => revelar(i)}

@@ -196,6 +196,11 @@ button, input, textarea { font: inherit; color: inherit; }
 }
 .form-carta__acoes { display: flex; justify-content: flex-end; gap: var(--e-2); }
 .campo { display: flex; flex-direction: column; gap: var(--e-2); color: var(--lilas); font-size: var(--t-s); }
+.campo__dica { margin: calc(-1 * var(--e-2)) 0 0; color: var(--lilas); font-size: var(--t-xs); }
+.campo__previa {
+  margin: 0; padding: var(--e-2) var(--e-3); border-radius: var(--raio-s);
+  background: rgba(var(--lilas-rgb), .12); color: var(--branco); font-size: var(--t-s);
+}
 .campo--curto input { width: 5em; text-align: center; font-size: var(--t-xl); }
 .campo input, .campo textarea {
   border: 2px solid var(--borda-controle); border-radius: var(--raio-m); padding: 12px 14px;

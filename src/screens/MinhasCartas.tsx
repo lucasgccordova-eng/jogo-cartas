@@ -1,7 +1,8 @@
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import Dialogo from '../components/Dialogo';
 import { Botao, Chave, Contador, NOMES_INTENSIDADE } from '../components/ui';
 import { PONTOS_PADRAO } from '../data/seed';
+import { preencherMarcadores } from '../engine/marcadores';
 import { exportarConteudo, importarConteudo } from '../lib/backup';
 import { cartasDoTexto } from '../lib/colar';
 import { lembreteBackup } from '../lib/lembrete';
@@ -11,6 +12,9 @@ import { useJogo } from '../store/jogo';
 import type { Carta, Categoria, Intensidade } from '../types';
 
 const INTENSIDADES: Intensidade[] = ['leve', 'ousado', 'picante'];
+
+/** Nomes de exemplo para a prévia de {eu} e {outro} no editor. */
+const EXEMPLO = [{ id: 'eu', nome: 'Ana' }, { id: 'outro', nome: 'Leo' }];
 
 function baixarArquivo(nome: string, conteudo: string) {
   const url = URL.createObjectURL(new Blob([conteudo], { type: 'application/json' }));
@@ -115,6 +119,8 @@ function FormCarta({ inicial, onSalvar, onCancelar }: {
 }) {
   const [carta, setCarta] = useState(inicial);
   const vazio = carta.texto.trim() === '';
+  const idDica = useId();
+  const previa = preencherMarcadores(carta.texto.trim(), 'eu', EXEMPLO);
 
   return (
     <form className="form-carta" onSubmit={e => { e.preventDefault(); if (!vazio) onSalvar({ ...carta, texto: carta.texto.trim() }); }}>
@@ -125,9 +131,14 @@ function FormCarta({ inicial, onSalvar, onCancelar }: {
           value={carta.texto}
           autoFocus
           placeholder="Ex.: Conte um segredo que ninguém sabe"
+          aria-describedby={idDica}
           onChange={e => setCarta({ ...carta, texto: e.target.value })}
         />
       </label>
+      <p className="campo__dica" id={idDica}>
+        Use {'{outro}'} para o nome de outra pessoa e {'{eu}'} para quem está jogando.
+      </p>
+      {previa !== carta.texto.trim() && <p className="campo__previa">Prévia: {previa}</p>}
 
       <div className="campo">
         <span>Nível</span>

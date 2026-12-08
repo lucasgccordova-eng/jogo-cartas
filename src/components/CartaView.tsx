@@ -6,8 +6,10 @@ import { NOMES_INTENSIDADE } from './ui';
  * Carta com flip 3D. Virada para baixo, só o verso existe no DOM:
  * o texto nunca fica escondido "atrás" da carta para alguém espiar.
  */
-export default function CartaView({ carta, categoria, revelada, onRevelar, mostrarPontos = true }: {
+export default function CartaView({ carta, texto = carta.texto, categoria, revelada, onRevelar, mostrarPontos = true }: {
   carta: Carta;
+  /** Texto a mostrar (o textoFinal da vez, com os nomes); padrão: o texto da carta. */
+  texto?: string;
   categoria?: Categoria;
   revelada: boolean;
   onRevelar?: () => void;
@@ -39,7 +41,7 @@ export default function CartaView({ carta, categoria, revelada, onRevelar, mostr
                 {NOMES_INTENSIDADE[carta.intensidade]}
               </span>
             </div>
-            <p className="carta__texto" ref={textoRef} tabIndex={-1}>{carta.texto}</p>
+            <p className="carta__texto" ref={textoRef} tabIndex={-1}>{texto}</p>
             {mostrarPontos && <span className="carta__pontos">+{carta.pontos}</span>}
           </>
         )}

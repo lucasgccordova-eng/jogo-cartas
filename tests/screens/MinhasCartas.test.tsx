@@ -105,3 +105,14 @@ test('Apagar categoria fica no fim do painel, depois da lista de cartas', () => 
   const ultimaCarta = screen.getAllByRole('listitem').at(-1)!;
   expect(ultimaCarta.compareDocumentPosition(apagar) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
 });
+
+test('o editor de carta explica {outro} e {eu} e mostra uma prévia com nomes de exemplo', () => {
+  render(<MinhasCartas />);
+  fireEvent.click(screen.getByRole('button', { name: 'Nova carta' }));
+  const campo = screen.getByLabelText('Texto da carta');
+  expect(campo).toHaveAccessibleDescription(/Use \{outro\} para o nome de outra pessoa e \{eu\} para quem está jogando/);
+  expect(screen.queryByText(/^Prévia:/)).not.toBeInTheDocument();
+
+  fireEvent.change(campo, { target: { value: '{eu} faz massagem em {outro}' } });
+  expect(screen.getByText('Prévia: Ana faz massagem em Leo')).toBeInTheDocument();
+});
