@@ -17,6 +17,7 @@ export interface Carta {
   intensidade: Intensidade;
   pontos: number; // padrão: leve 1, ousado 2, picante 3 (editável)
   ativa: boolean; // dá para "aposentar" uma carta sem apagar
+  tempoSegundos?: number; // cronômetro opcional (desafios)
 }
 
 export interface Participante {

@@ -12,6 +12,9 @@ const CAMINHOS = {
   recusou: 'M6.5 6.5l11 11M17.5 6.5l-11 11',
   estrela: 'M12 3.8l2.5 5.1 5.6.8-4 3.9.9 5.6-5-2.6-5 2.6.9-5.6-4-3.9 5.6-.8z',
   chacoalhar: 'M9 4h6a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zM4.5 9v6M19.5 9v6',
+  cronometro: 'M12 21a7.5 7.5 0 1 0 0-15 7.5 7.5 0 0 0 0 15zM12 9.5v4l2.5 1.5M10 2.5h4M18.5 6l1.5-1.5',
+  play: 'M8 5.5v13l10.5-6.5z',
+  zerar: 'M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4.5 4v4h4',
 } as const;
 
 export type NomeIcone = keyof typeof CAMINHOS;

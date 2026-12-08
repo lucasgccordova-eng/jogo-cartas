@@ -506,6 +506,25 @@ button.carta { cursor: pointer; }
 .carta-acao--recusou[aria-pressed='true'] { background: var(--acento); border-color: var(--acento); color: var(--tinta); }
 .carta-acao--trocar { padding-inline: 14px; font-size: var(--t-m); }
 
+/* ---------- Cronômetro ---------- */
+.cronometro {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+  gap: var(--e-2) var(--e-3); margin-top: 14px;
+}
+.cronometro__duracao { display: inline-flex; align-items: center; gap: 6px; color: var(--lilas); font-size: var(--t-m); }
+.cronometro__visor {
+  font-size: var(--t-4xl); font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1; color: var(--branco);
+}
+.cronometro__visor--fim { color: var(--picante-claro); animation: pulso-tempo .8s ease-in-out infinite; }
+.cronometro__aviso { font-family: var(--fonte-mao); font-size: var(--t-2xl); color: var(--picante-claro); }
+.cronometro--fim .cronometro__aviso { animation: tempo-fim .6s cubic-bezier(.3, 1.6, .5, 1) both; }
+.cronometro__botoes { display: flex; gap: var(--e-2); }
+@keyframes pulso-tempo { 50% { transform: scale(1.12); } }
+@keyframes tempo-fim { from { transform: scale(.3) rotate(-10deg); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .cronometro__visor--fim, .cronometro--fim .cronometro__aviso { animation: none; }
+}
+
 .toast {
   position: fixed; left: 50%; top: 22%; z-index: 20; transform: translateX(-50%);
   background: var(--picante); color: var(--branco); font-size: var(--t-xl); font-weight: 700;

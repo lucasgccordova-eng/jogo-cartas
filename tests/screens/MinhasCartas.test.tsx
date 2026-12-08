@@ -116,3 +116,30 @@ test('o editor de carta explica {outro} e {eu} e mostra uma prévia com nomes de
   fireEvent.change(campo, { target: { value: '{eu} faz massagem em {outro}' } });
   expect(screen.getByText('Prévia: Ana faz massagem em Leo')).toBeInTheDocument();
 });
+
+test('o editor de carta escolhe o tempo do cronômetro (pronto ou personalizado)', () => {
+  render(<MinhasCartas />);
+  fireEvent.click(screen.getByRole('tab', { name: /Desafios/ }));
+  fireEvent.click(screen.getByRole('button', { name: 'Nova carta' }));
+  fireEvent.change(screen.getByLabelText('Texto da carta'), { target: { value: 'Prancha' } });
+  const tempo = within(screen.getByRole('group', { name: 'Tempo' }));
+  expect(tempo.getByRole('button', { name: 'Sem tempo' })).toHaveAttribute('aria-pressed', 'true');
+  fireEvent.click(tempo.getByRole('button', { name: '30 s' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Salvar carta' }));
+  expect(useConteudo.getState().cartas.find(c => c.texto === 'Prancha')?.tempoSegundos).toBe(30);
+
+  fireEvent.click(screen.getByRole('button', { name: 'Nova carta' }));
+  fireEvent.change(screen.getByLabelText('Texto da carta'), { target: { value: 'Abraço longo' } });
+  fireEvent.click(within(screen.getByRole('group', { name: 'Tempo' })).getByRole('button', { name: 'Personalizado' }));
+  fireEvent.change(screen.getByLabelText('Segundos'), { target: { value: '45' } });
+  fireEvent.click(screen.getByRole('button', { name: 'Salvar carta' }));
+  expect(useConteudo.getState().cartas.find(c => c.texto === 'Abraço longo')?.tempoSegundos).toBe(45);
+});
+
+test('carta sem tempo é salva sem tempoSegundos', () => {
+  render(<MinhasCartas />);
+  fireEvent.click(screen.getByRole('button', { name: 'Nova carta' }));
+  fireEvent.change(screen.getByLabelText('Texto da carta'), { target: { value: 'Sem pressa' } });
+  fireEvent.click(screen.getByRole('button', { name: 'Salvar carta' }));
+  expect(useConteudo.getState().cartas.find(c => c.texto === 'Sem pressa')).not.toHaveProperty('tempoSegundos');
+});

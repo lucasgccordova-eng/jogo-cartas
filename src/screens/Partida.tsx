@@ -2,6 +2,8 @@ import Icone from '../components/Icone';
 import Dialogo from '../components/Dialogo';
 import { useEffect, useRef, useState } from 'react';
 import CartaView from '../components/CartaView';
+import CronometroView from '../components/CronometroView';
+import { criarCronometro, type Cronometro } from '../lib/cronometro';
 import { Botao } from '../components/ui';
 import { participanteDaVez, podeSortearNovamente } from '../engine/partida';
 import { useShake } from '../hooks/useShake';
@@ -41,6 +43,16 @@ export default function Partida() {
   }, [aviso]);
   const mostrarAviso = (texto: string) => setAviso({ texto, id: Date.now() });
 
+  // Cronômetros das cartas da vez. Ficam aqui (e não no componente) para sobreviver à tela de pausa.
+  const cronometros = useRef(new Map<string, Cronometro>());
+  const cronometroDe = (chave: string, segundos: number) => {
+    let c = cronometros.current.get(chave);
+    if (!c) { c = criarCronometro(segundos * 1000); cronometros.current.set(chave, c); }
+    return c;
+  };
+  const semCartasDaVez = (partida?.cartasDaVez.length ?? 0) === 0;
+  useEffect(() => { if (semCartasDaVez) cronometros.current.clear(); }, [semCartasDaVez]);
+
   function fazerSorteio() {
     if (sorteando.current) return;
     sorteando.current = true;
@@ -65,6 +77,8 @@ export default function Partida() {
 
   function fazerPausa() {
     setDistribuindo(false); // ao continuar, as cartas voltam sem animar de novo
+    const agora = Date.now();
+    cronometros.current.forEach(c => c.pausar(agora)); // continuar não retoma sozinho
     pausar();
   }
 
@@ -146,6 +160,10 @@ export default function Partida() {
                   onRevelar={() => revelar(i)}
                   mostrarPontos={comPontos}
                 />
+                {item.revelada && (item.carta.tempoSegundos ?? 0) > 0 && (
+                  <CronometroView cronometro={cronometroDe(`${item.carta.id}-${i}`, item.carta.tempoSegundos!)}
+                    segundos={item.carta.tempoSegundos!} />
+                )}
                 {item.revelada && (comPontos || podeTrocar) && (
                   <div className="carta-acoes">
                     {comPontos && (

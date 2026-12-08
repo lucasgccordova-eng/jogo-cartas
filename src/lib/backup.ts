@@ -19,7 +19,8 @@ function cartaValida(c: unknown): c is Carta {
   const x = c as Carta;
   return typeof c === 'object' && c !== null
     && ehTexto(x.id) && ehTexto(x.categoriaId) && ehTexto(x.texto)
-    && INTENSIDADES.includes(x.intensidade) && typeof x.pontos === 'number' && typeof x.ativa === 'boolean';
+    && INTENSIDADES.includes(x.intensidade) && typeof x.pontos === 'number' && typeof x.ativa === 'boolean'
+    && (x.tempoSegundos === undefined || (typeof x.tempoSegundos === 'number' && x.tempoSegundos > 0));
 }
 
 /** Lê um backup. Lança Error com mensagem em português, pronta para a tela, se for inválido. */

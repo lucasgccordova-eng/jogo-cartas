@@ -6,12 +6,16 @@ import { preencherMarcadores } from '../engine/marcadores';
 import { exportarConteudo, importarConteudo } from '../lib/backup';
 import { cartasDoTexto } from '../lib/colar';
 import { lembreteBackup } from '../lib/lembrete';
+import { rotuloTempo } from '../lib/cronometro';
 import { novoId } from '../lib/random';
 import { useConteudo } from '../store/conteudo';
 import { useJogo } from '../store/jogo';
 import type { Carta, Categoria, Intensidade } from '../types';
 
 const INTENSIDADES: Intensidade[] = ['leve', 'ousado', 'picante'];
+
+/** Tempos prontos do cronômetro, em segundos. */
+const TEMPOS = [15, 30, 60, 120];
 
 /** Nomes de exemplo para a prévia de {eu} e {outro} no editor. */
 const EXEMPLO = [{ id: 'eu', nome: 'Ana' }, { id: 'outro', nome: 'Leo' }];
@@ -121,6 +125,12 @@ function FormCarta({ inicial, onSalvar, onCancelar }: {
   const vazio = carta.texto.trim() === '';
   const idDica = useId();
   const previa = preencherMarcadores(carta.texto.trim(), 'eu', EXEMPLO);
+  const [personalizado, setPersonalizado] = useState(
+    carta.tempoSegundos !== undefined && !TEMPOS.includes(carta.tempoSegundos));
+  const mudarTempo = (tempoSegundos: number | undefined) => {
+    const { tempoSegundos: _, ...resto } = carta;
+    setCarta(tempoSegundos ? { ...resto, tempoSegundos } : resto);
+  };
 
   return (
     <form className="form-carta" onSubmit={e => { e.preventDefault(); if (!vazio) onSalvar({ ...carta, texto: carta.texto.trim() }); }}>
@@ -155,6 +165,27 @@ function FormCarta({ inicial, onSalvar, onCancelar }: {
 
       <Contador rotulo="Pontos" valor={carta.pontos} min={0} max={10}
         onMudar={pontos => setCarta({ ...carta, pontos })} />
+
+      <div className="campo">
+        <span>Cronômetro</span>
+        <div className="pilulas" role="group" aria-label="Tempo">
+          <button type="button" className="pilula" aria-pressed={!personalizado && !carta.tempoSegundos}
+            onClick={() => { setPersonalizado(false); mudarTempo(undefined); }}>Sem tempo</button>
+          {TEMPOS.map(t => (
+            <button key={t} type="button" className="pilula" aria-pressed={!personalizado && carta.tempoSegundos === t}
+              onClick={() => { setPersonalizado(false); mudarTempo(t); }}>{rotuloTempo(t)}</button>
+          ))}
+          <button type="button" className="pilula" aria-pressed={personalizado}
+            onClick={() => { setPersonalizado(true); mudarTempo(carta.tempoSegundos ?? 45); }}>Personalizado</button>
+        </div>
+        {personalizado && (
+          <label className="campo campo--curto">
+            <span>Segundos</span>
+            <input type="number" inputMode="numeric" min={1} max={3600} value={carta.tempoSegundos ?? ''}
+              onChange={e => mudarTempo(Math.min(3600, Math.max(0, Math.round(Number(e.target.value)))) || undefined)} />
+          </label>
+        )}
+      </div>
 
       <div className="form-carta__acoes">
         <Botao variante="fantasma" onClick={onCancelar}>Cancelar</Botao>
