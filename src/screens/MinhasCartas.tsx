@@ -1,12 +1,89 @@
 import { useState } from 'react';
 import { Botao, Chave, Contador, NOMES_INTENSIDADE } from '../components/ui';
 import { PONTOS_PADRAO } from '../data/seed';
+import { exportarConteudo, importarConteudo } from '../lib/backup';
 import { novoId } from '../lib/random';
 import { useConteudo } from '../store/conteudo';
 import { useJogo } from '../store/jogo';
-import type { Carta, Intensidade } from '../types';
+import type { Carta, Categoria, Intensidade } from '../types';
 
 const INTENSIDADES: Intensidade[] = ['leve', 'ousado', 'picante'];
+
+function baixarArquivo(nome: string, conteudo: string) {
+  const url = URL.createObjectURL(new Blob([conteudo], { type: 'application/json' }));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = nome;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+/** Exportar e importar as cartas (backup e troca de temas). */
+function Backup({ categorias, cartas, onSubstituir }: {
+  categorias: Categoria[];
+  cartas: Carta[];
+  onSubstituir: (categorias: Categoria[], cartas: Carta[]) => void;
+}) {
+  const [importado, setImportado] = useState<{ categorias: Categoria[]; cartas: Carta[]; arquivo: string } | null>(null);
+  const [erro, setErro] = useState<string | null>(null);
+  const [feito, setFeito] = useState(false);
+
+  async function lerArquivo(arquivo: File | undefined) {
+    setErro(null);
+    setFeito(false);
+    if (!arquivo) return;
+    try {
+      setImportado({ ...importarConteudo(await arquivo.text()), arquivo: arquivo.name });
+    } catch (e) {
+      setImportado(null);
+      setErro(e instanceof Error ? e.message : 'Arquivo inválido.');
+    }
+  }
+
+  function baixar() {
+    const hoje = new Date().toISOString().slice(0, 10);
+    baixarArquivo(`cartas-backup-${hoje}.json`, exportarConteudo(categorias, cartas));
+  }
+
+  return (
+    <section className="backup" aria-label="Backup">
+      <h2 className="backup__titulo">Backup e temas</h2>
+      <p className="backup__dica">Baixe um arquivo com todas as cartas, ou importe um para trocar o tema.</p>
+      <div className="backup__botoes">
+        <Botao variante="secundario" onClick={baixar}>Baixar backup</Botao>
+        <label className="botao botao--secundario backup__importar">
+          Importar
+          <input type="file" accept=".json,application/json" aria-label="Importar cartas" className="escondido"
+            onChange={e => { void lerArquivo(e.target.files?.[0]); e.target.value = ''; }} />
+        </label>
+      </div>
+
+      {erro && <p className="erros" role="alert">{erro}</p>}
+      {feito && <p className="dica-chacoalhar" role="status">Cartas substituídas 💜</p>}
+
+      {importado && (
+        <div className="confirmacao" role="alertdialog" aria-label="Confirmar importação">
+          <p>
+            <strong>Isso substitui todas as suas cartas.</strong> Hoje você tem {categorias.length}{' '}
+            {categorias.length === 1 ? 'categoria' : 'categorias'} e {cartas.length} {cartas.length === 1 ? 'carta' : 'cartas'}.
+            O arquivo “{importado.arquivo}” tem {importado.categorias.length}{' '}
+            {importado.categorias.length === 1 ? 'categoria' : 'categorias'} e {importado.cartas.length}{' '}
+            {importado.cartas.length === 1 ? 'carta' : 'cartas'}.
+          </p>
+          <p className="backup__dica">Se quiser guardar as atuais, baixe um backup antes.</p>
+          <div className="form-carta__acoes">
+            <Botao variante="fantasma" onClick={() => setImportado(null)}>Cancelar</Botao>
+            <Botao variante="perigo" className="botao--confirmar" onClick={() => {
+              onSubstituir(importado.categorias, importado.cartas);
+              setImportado(null);
+              setFeito(true);
+            }}>Substituir minhas cartas</Botao>
+          </div>
+        </div>
+      )}
+    </section>
+  );
+}
 
 function FormCarta({ inicial, onSalvar, onCancelar }: {
   inicial: Carta;
@@ -78,7 +155,9 @@ function FormCategoria({ onSalvar, onCancelar }: {
 }
 
 export default function MinhasCartas() {
-  const { categorias, cartas, salvarCategoria, apagarCategoria, salvarCarta, apagarCarta, alternarCarta } = useConteudo();
+  const {
+    categorias, cartas, salvarCategoria, apagarCategoria, salvarCarta, apagarCarta, alternarCarta, substituirTudo,
+  } = useConteudo();
   const ir = useJogo(s => s.ir);
 
   const [selecionada, setSelecionada] = useState(categorias[0]?.id ?? '');
@@ -207,6 +286,12 @@ export default function MinhasCartas() {
       ) : (
         <p className="vazio">Crie uma categoria para começar a escrever cartas.</p>
       )}
+
+      <Backup categorias={categorias} cartas={cartas} onSubstituir={(novasCategorias, novasCartas) => {
+        substituirTudo(novasCategorias, novasCartas);
+        setSelecionada(novasCategorias[0]?.id ?? '');
+        setEditando(null);
+      }} />
     </main>
   );
 }

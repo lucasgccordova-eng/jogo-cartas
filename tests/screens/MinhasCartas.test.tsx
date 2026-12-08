@@ -29,3 +29,29 @@ test('desativar categoria a mostra esmaecida', () => {
   fireEvent.click(screen.getByRole('switch', { name: 'Categoria ativa' }));
   expect(screen.getByRole('tab', { name: /Desafios/ })).toHaveClass('esmaecida');
 });
+
+test('importar mostra uma confirmação e só substitui as cartas depois de confirmar', async () => {
+  const backup = JSON.stringify({
+    versao: 1,
+    categorias: [{ id: 'cat-x', nome: 'Natal', emoji: '🎄', cor: '#b99be0', ativa: true }],
+    cartas: [{ id: 'x1', categoriaId: 'cat-x', texto: 'Cante uma música de Natal', intensidade: 'leve', pontos: 1, ativa: true }],
+  });
+  render(<MinhasCartas />);
+  const arquivo = new File([backup], 'tema-natal.json', { type: 'application/json' });
+  fireEvent.change(screen.getByLabelText('Importar cartas'), { target: { files: [arquivo] } });
+
+  const confirmar = await screen.findByRole('button', { name: 'Substituir minhas cartas' });
+  expect(useConteudo.getState().cartas).toEqual(CARTAS_EXEMPLO); // nada mudou ainda
+
+  fireEvent.click(confirmar);
+  expect(useConteudo.getState().categorias.map(c => c.nome)).toEqual(['Natal']);
+  expect(useConteudo.getState().cartas).toHaveLength(1);
+});
+
+test('importar arquivo inválido mostra o erro e não mexe nas cartas', async () => {
+  render(<MinhasCartas />);
+  const arquivo = new File(['não é json'], 'quebrado.json', { type: 'application/json' });
+  fireEvent.change(screen.getByLabelText('Importar cartas'), { target: { files: [arquivo] } });
+  expect(await screen.findByText(/Arquivo inválido/)).toBeInTheDocument();
+  expect(useConteudo.getState().cartas).toEqual(CARTAS_EXEMPLO);
+});

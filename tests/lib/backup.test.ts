@@ -1,0 +1,21 @@
+import { expect, test } from 'vitest';
+import { exportarConteudo, importarConteudo } from '../../src/lib/backup';
+import { CARTAS_EXEMPLO, CATEGORIAS_PADRAO } from '../../src/data/seed';
+
+test('exportar → importar devolve o mesmo conteúdo', () => {
+  const json = exportarConteudo(CATEGORIAS_PADRAO, CARTAS_EXEMPLO);
+  expect(JSON.parse(json).versao).toBe(1);
+  expect(importarConteudo(json)).toEqual({ categorias: CATEGORIAS_PADRAO, cartas: CARTAS_EXEMPLO });
+});
+
+test('JSON quebrado lança "Arquivo inválido"', () => {
+  expect(() => importarConteudo('{ isso não é json')).toThrow('Arquivo inválido');
+  expect(() => importarConteudo('{"versao":1,"categorias":"x","cartas":[]}')).toThrow('Arquivo inválido');
+  expect(() => importarConteudo(JSON.stringify({ versao: 1, categorias: [], cartas: [{ id: 'c' }] })))
+    .toThrow('Arquivo inválido');
+});
+
+test('carta apontando para categoria inexistente lança erro', () => {
+  const json = exportarConteudo(CATEGORIAS_PADRAO, [{ ...CARTAS_EXEMPLO[0], categoriaId: 'cat-fantasma' }]);
+  expect(() => importarConteudo(json)).toThrow(/categoria que não existe/);
+});
