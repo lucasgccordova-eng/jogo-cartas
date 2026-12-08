@@ -110,7 +110,7 @@ test('monte vazio mostra Permitir repetição e Encerrar', () => {
   render(<Partida />);
   fireEvent.click(screen.getByRole('button', { name: 'Sortear' }));
   expect(screen.getByRole('button', { name: 'Permitir repetição' })).toBeInTheDocument();
-  expect(screen.getByRole('button', { name: 'Encerrar' })).toBeInTheDocument();
+  expect(screen.getByRole('button', { name: 'Encerrar partida' })).toBeInTheDocument();
 });
 
 test('última vez da última rodada leva para a tela de fim', () => {

@@ -21,7 +21,7 @@ beforeEach(() => {
 
 test('sem partida salva, a Home não mostra Continuar partida', () => {
   render(<Home />);
-  expect(screen.getByRole('button', { name: /Novo jogo/ })).toBeInTheDocument();
+  expect(screen.getByRole('button', { name: 'Nova partida' })).toBeInTheDocument();
   expect(screen.queryByRole('button', { name: /Continuar partida/ })).toBeNull();
 });
 
@@ -41,6 +41,12 @@ test('a Home lista os favoritos e tocar em um abre a nova partida', () => {
   render(<Home />);
   fireEvent.click(screen.getByRole('button', { name: 'Noite picante' }));
   expect(useJogo.getState().tela).toBe('nova');
+});
+
+test('‹ Jogos volta para a escolha do jogo', () => {
+  render(<Home />);
+  fireEvent.click(screen.getByRole('button', { name: 'Voltar para a escolha do jogo' }));
+  expect(useJogo.getState().tela).toBe('jogos');
 });
 
 test('a Home lembra do backup quando faz 7 dias ou mais', () => {

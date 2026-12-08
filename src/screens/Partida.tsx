@@ -173,7 +173,7 @@ export default function Partida() {
         <div className="sem-cartas" role="status">
           <p>Não sobrou nenhuma carta para sortear 🙈</p>
           <Botao grande onClick={liberarRepeticao}>Permitir repetição</Botao>
-          <Botao variante="secundario" onClick={encerrar}>Encerrar</Botao>
+          <Botao variante="secundario" onClick={encerrar}>Encerrar partida</Botao>
         </div>
       )}
 

@@ -21,5 +21,5 @@ test('12/12 → Jogar → Jogo de cartas → abre o jogo de cartas', () => {
 
   fireEvent.click(screen.getByRole('button', { name: /Jogo de cartas/ }));
   expect(useJogo.getState().tela).toBe('home');
-  expect(screen.getByRole('button', { name: /Novo jogo/ })).toBeInTheDocument();
+  expect(screen.getByRole('button', { name: 'Nova partida' })).toBeInTheDocument();
 });

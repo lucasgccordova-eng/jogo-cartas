@@ -128,8 +128,8 @@ function FormCarta({ inicial, onSalvar, onCancelar }: {
       </label>
 
       <div className="campo">
-        <span>Intensidade</span>
-        <div className="pilulas" role="group" aria-label="Intensidade">
+        <span>Nível</span>
+        <div className="pilulas" role="group" aria-label="Nível">
           {INTENSIDADES.map(i => (
             <button key={i} type="button" aria-pressed={carta.intensidade === i}
               className={`pilula pilula--${i}`}
@@ -299,7 +299,7 @@ export default function MinhasCartas() {
             <Botao variante="perigo" onClick={apagarCategoriaAtual}>Apagar categoria</Botao>
           </div>
 
-          <div className="pilulas" role="group" aria-label="Filtrar por intensidade">
+          <div className="pilulas" role="group" aria-label="Filtrar por nível">
             {(['todas', ...INTENSIDADES] as const).map(i => (
               <button key={i} type="button" aria-pressed={filtro === i}
                 className={`pilula pilula--${i}`} onClick={() => setFiltro(i)}>

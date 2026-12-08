@@ -25,6 +25,11 @@ test('mostra a mensagem especial na tela de fim de jogo', () => {
   expect(screen.getByText('Feliz 1 ano, meu amor 💜')).toBeInTheDocument();
 });
 
+test('o botão principal é curto: Jogar de novo', () => {
+  render(<FimDeJogo />);
+  expect(screen.getByRole('button', { name: 'Jogar de novo' })).toBeInTheDocument();
+});
+
 test('sem mensagem, não mostra nada a mais', () => {
   useConteudo.setState({ mensagemFinal: '' });
   const { container } = render(<FimDeJogo />);

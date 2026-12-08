@@ -35,7 +35,8 @@ test('validarConfig: <2 participantes, sem categorias, sem intensidades, quantid
   for (const caso of casos) {
     expect(validarConfig(config(caso), CARTAS_EXEMPLO).length).toBeGreaterThan(0);
   }
-  // categorias e intensidades ligadas, mas nenhuma carta delas existe
+  // categorias e níveis ligados, mas nenhuma carta deles existe
   expect(validarConfig(config(), [])).toContain(
-    'Nenhuma carta disponível com essas categorias e intensidades.');
+    'Não há cartas com essas categorias e níveis. Ligue mais categorias ou níveis no passo 2.');
+  expect(validarConfig(config({ intensidades: [] }), CARTAS_EXEMPLO)).toContain('Escolha pelo menos um nível.');
 });

@@ -59,7 +59,7 @@ export default function FimDeJogo() {
 
       <nav className="home__acoes">
         {config && (
-          <Botao grande onClick={() => iniciar(config)}>Jogar de novo com a mesma configuração</Botao>
+          <Botao grande onClick={() => iniciar(config)}>Jogar de novo</Botao>
         )}
         <Botao variante="fantasma" onClick={() => ir('home')}>Início</Botao>
       </nav>

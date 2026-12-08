@@ -11,6 +11,9 @@
   --picante: #ff2e9a; /* magenta */
   --texto: #f6effb;
   --tinta: #2a1236;   /* texto sobre lavanda */
+  --borda-controle: #8a5ca8; /* contorno de campos e controles: 3,6:1 sobre o fundo */
+  --ousado-forte: #a8285f;   /* texto "ousado" sobre a carta: 5,6:1 */
+  --picante-forte: #a30e66;  /* texto "picante" sobre a carta: 5,5:1 */
 
   --fonte: 'Fredoka', ui-rounded, system-ui, sans-serif;
   --raio-g: 28px;
@@ -93,12 +96,13 @@ button, input, textarea { font: inherit; color: inherit; }
 .chave__trilho {
   width: 52px; height: 30px; border-radius: var(--raio-p);
   background: var(--ameixa-clara); position: relative; transition: background-color .2s ease;
+  box-shadow: inset 0 0 0 2px var(--borda-controle);
 }
 .chave__bolinha {
   position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%;
   background: var(--lilas); transition: transform .2s ease, background-color .2s ease;
 }
-.chave[aria-checked='true'] .chave__trilho { background: var(--acento); }
+.chave[aria-checked='true'] .chave__trilho { background: var(--acento); box-shadow: none; }
 .chave[aria-checked='true'] .chave__bolinha { transform: translateX(22px); background: #fff; }
 
 /* ---------- Contador ---------- */
@@ -114,13 +118,13 @@ button, input, textarea { font: inherit; color: inherit; }
 /* ---------- Pílulas (escolha única) ---------- */
 .pilulas { display: flex; flex-wrap: wrap; gap: 8px; }
 .pilula {
-  border: 2px solid var(--ameixa-clara); background: transparent; cursor: pointer;
+  border: 2px solid var(--borda-controle); background: transparent; cursor: pointer;
   border-radius: var(--raio-p); padding: 8px 16px; font-size: 15px; color: var(--lilas);
 }
 .pilula[aria-pressed='true'] { background: var(--carta); border-color: var(--carta); color: var(--tinta); }
 .pilula--ousado[aria-pressed='true'] { background: var(--acento); border-color: var(--acento); }
 .pilula--picante[aria-pressed='true'] {
-  background: var(--picante); border-color: var(--picante); color: #fff;
+  background: var(--picante); border-color: var(--picante); color: var(--tinta);
   box-shadow: 0 0 16px rgba(255, 46, 154, .55);
 }
 
@@ -133,7 +137,7 @@ button, input, textarea { font: inherit; color: inherit; }
 .campo { display: flex; flex-direction: column; gap: 8px; color: var(--lilas); font-size: 15px; }
 .campo--curto input { width: 5em; text-align: center; font-size: 22px; }
 .campo input, .campo textarea {
-  border: 2px solid transparent; border-radius: var(--raio-m); padding: 12px 14px;
+  border: 2px solid var(--borda-controle); border-radius: var(--raio-m); padding: 12px 14px;
   background: var(--fundo); color: var(--texto); font-size: 17px; resize: vertical;
 }
 .campo input:focus, .campo textarea:focus { outline: none; border-color: var(--acento); }
@@ -154,7 +158,7 @@ button, input, textarea { font: inherit; color: inherit; }
   background: rgba(255, 255, 255, .12);
 }
 .aba[aria-selected='true'] .aba__conta { background: rgba(42, 18, 54, .12); }
-.aba--nova { background: transparent; border: 2px dashed var(--ameixa-clara); color: var(--lilas); }
+.aba--nova { background: transparent; border: 2px dashed var(--borda-controle); color: var(--lilas); }
 
 .esmaecida { opacity: .45; filter: saturate(.4); }
 
@@ -280,14 +284,14 @@ button.carta { cursor: pointer; }
 .carta__pontos { align-self: flex-end; font-size: 20px; font-weight: 700; color: #7b4fa8; }
 
 .carta--ousado .carta__frente { background: linear-gradient(170deg, #ffe3f0, var(--carta) 55%); }
-.carta--ousado .carta__nivel, .carta--ousado .carta__pontos { color: #d6417f; }
+.carta--ousado .carta__nivel, .carta--ousado .carta__pontos { color: var(--ousado-forte); }
 
 /* picante: borda magenta com brilho de vela */
 .carta--picante .carta__frente {
   background: linear-gradient(170deg, #ffd0ea, #f3dcfb 60%);
   box-shadow: 0 0 0 3px var(--picante), 0 0 36px rgba(255, 46, 154, .6), 0 18px 40px rgba(0, 0, 0, .45);
 }
-.carta--picante .carta__nivel, .carta--picante .carta__pontos { color: #c2127a; }
+.carta--picante .carta__nivel, .carta--picante .carta__pontos { color: var(--picante-forte); }
 
 @media (prefers-reduced-motion: reduce) {
   .carta__miolo, .botao, .chave__bolinha { transition: none; }
@@ -412,7 +416,7 @@ button.carta { cursor: pointer; }
 
 .carta-acoes { display: flex; justify-content: center; gap: 8px; margin-top: 14px; }
 .carta-acao {
-  border: 2px solid var(--ameixa-clara); background: transparent; cursor: pointer;
+  border: 2px solid var(--borda-controle); background: transparent; cursor: pointer;
   border-radius: var(--raio-p); padding: 10px 16px; font-size: 16px; color: var(--texto);
 }
 .carta-acao--cumpriu[aria-pressed='true'] { background: #7be0b0; border-color: #7be0b0; color: var(--tinta); }
@@ -494,4 +498,4 @@ button.carta { cursor: pointer; }
 .escondido { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; pointer-events: none; }
 .confirmacao { display: flex; flex-direction: column; gap: 10px; background: var(--ameixa); border-radius: var(--raio-g); padding: 18px 20px; box-shadow: inset 0 0 0 2px var(--picante); }
 .confirmacao p { margin: 0; }
-.botao--confirmar { background: var(--picante); color: #fff; }
+.botao--confirmar { background: var(--picante); color: var(--tinta); }

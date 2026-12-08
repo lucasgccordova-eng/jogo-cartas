@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Botao, Chave, Contador, NOMES_INTENSIDADE } from '../components/ui';
 import { validarConfig } from '../engine/validacao';
 import { useShake } from '../hooks/useShake';
@@ -9,6 +9,7 @@ import { useJogo } from '../store/jogo';
 import type { Categoria, ConfigPartida, Intensidade } from '../types';
 
 const INTENSIDADES: Intensidade[] = ['leve', 'ousado', 'picante'];
+const TRAVA_COMECAR_MS = 800;
 const PASSOS = ['Quem joga', 'Categorias', 'Sorteio', 'Regras', 'Resumo'];
 
 /** Favorito abre exatamente como foi salvo; só some o que foi apagado desde então. */
@@ -205,8 +206,8 @@ export default function NovaPartida() {
         ))}
       </div>
       <div className="campo">
-        <span>Intensidades</span>
-        <div className="pilulas" role="group" aria-label="Intensidades">
+        <span>Níveis</span>
+        <div className="pilulas" role="group" aria-label="Níveis">
           {INTENSIDADES.map(i => (
             <button key={i} type="button" className={`pilula pilula--${i}`} aria-pressed={config.intensidades.includes(i)}
               onClick={() => alternarIntensidade(i)}>{NOMES_INTENSIDADE[i]}</button>
@@ -275,7 +276,7 @@ export default function NovaPartida() {
         <dd>{participantes.map(p => p.nome).join(', ') || 'Ninguém ainda'}{config.ordem === 'aleatoria' ? ' (ordem sorteada)' : ''}</dd>
         <dt>Categorias</dt>
         <dd>{ativas.map(c => `${c.emoji} ${c.nome}`).join(', ') || 'Nenhuma'}</dd>
-        <dt>Intensidades</dt>
+        <dt>Níveis</dt>
         <dd>{config.intensidades.map(i => NOMES_INTENSIDADE[i]).join(', ') || 'Nenhuma'}</dd>
         <dt>Por vez</dt>
         <dd>
@@ -314,6 +315,17 @@ export default function NovaPartida() {
   ];
 
   const ultimo = passo === PASSOS.length - 1;
+  // Começar fica travado logo que aparece: um toque duplo em Avançar não inicia a partida sem ver o Resumo.
+  // A trava vale pelo horário marcado no próprio clique (síncrono): o segundo toque pode chegar antes de
+  // qualquer efeito do React rodar. O estado só serve para o visual (aria-disabled).
+  const travaComecarAte = useRef(0);
+  const [comecarTravado, setComecarTravado] = useState(false);
+  useEffect(() => {
+    if (!ultimo) return;
+    setComecarTravado(true);
+    const t = setTimeout(() => setComecarTravado(false), TRAVA_COMECAR_MS);
+    return () => clearTimeout(t);
+  }, [ultimo]);
 
   return (
     <main className="tela tela--nova">
@@ -340,9 +352,13 @@ export default function NovaPartida() {
         <div className="rodape__botoes">
           {passo > 0 && <Botao variante="fantasma" onClick={() => setPasso(passo - 1)}>Voltar</Botao>}
           {ultimo ? (
-            <Botao grande disabled={erros.length > 0} onClick={() => iniciar(config)}>Começar</Botao>
+            <Botao key="comecar" grande disabled={erros.length > 0} aria-disabled={comecarTravado}
+              onClick={() => { if (Date.now() >= travaComecarAte.current) iniciar(config); }}>Começar</Botao>
           ) : (
-            <Botao grande onClick={() => setPasso(passo + 1)}>Avançar</Botao>
+            <Botao key="avancar" grande onClick={() => {
+              travaComecarAte.current = Date.now() + TRAVA_COMECAR_MS;
+              setPasso(passo + 1);
+            }}>Avançar</Botao>
           )}
         </div>
       </footer>

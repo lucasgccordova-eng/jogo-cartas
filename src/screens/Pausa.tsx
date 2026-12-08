@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Botao } from '../components/ui';
 
 /** Cobre a tela inteira: nenhuma carta fica visível enquanto o celular passa de mão. */
@@ -6,6 +7,7 @@ export default function Pausa({ onContinuar, onSair, onEncerrar }: {
   onSair: () => void;
   onEncerrar: () => void;
 }) {
+  const [confirmando, setConfirmando] = useState(false);
   return (
     <div className="pausa" role="dialog" aria-modal="true" aria-label="Partida pausada">
       <div className="pausa__miolo">
@@ -15,7 +17,17 @@ export default function Pausa({ onContinuar, onSair, onEncerrar }: {
         <div className="pausa__acoes">
           <Botao grande onClick={onContinuar}>Continuar</Botao>
           <Botao variante="secundario" onClick={onSair}>Sair para o início</Botao>
-          <Botao variante="perigo" onClick={onEncerrar}>Encerrar partida</Botao>
+          {confirmando ? (
+            <div className="confirmacao" role="group" aria-label="Confirmar encerramento">
+              <p><strong>Encerrar e ver o resultado?</strong></p>
+              <div className="pausa__acoes">
+                <Botao variante="perigo" className="botao--confirmar" onClick={onEncerrar}>Sim, encerrar</Botao>
+                <Botao variante="fantasma" onClick={() => setConfirmando(false)}>Não, continuar jogando</Botao>
+              </div>
+            </div>
+          ) : (
+            <Botao variante="perigo" onClick={() => setConfirmando(true)}>Encerrar partida</Botao>
+          )}
         </div>
       </div>
     </div>

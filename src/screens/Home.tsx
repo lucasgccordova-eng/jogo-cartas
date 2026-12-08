@@ -14,6 +14,9 @@ export default function Home() {
 
   return (
     <main className="tela tela--home">
+      <header className="barra">
+        <Botao variante="fantasma" onClick={() => ir('jogos')} aria-label="Voltar para a escolha do jogo">‹ Jogos</Botao>
+      </header>
       <div className="leque" aria-hidden="true">
         <span className="leque__carta" />
         <span className="leque__carta" />
@@ -30,7 +33,7 @@ export default function Home() {
           <Botao grande onClick={() => ir('partida')}>Continuar partida</Botao>
         )}
         <Botao grande variante={temPartida ? 'secundario' : 'primario'} onClick={() => ir('nova')}>
-          Novo jogo
+          Nova partida
         </Botao>
         <Botao variante="fantasma" onClick={() => ir('cartas')}>Minhas cartas</Botao>
       </nav>

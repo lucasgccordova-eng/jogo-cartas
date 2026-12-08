@@ -18,7 +18,7 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['icon.svg'],
       manifest: {
-        name: 'Jogo de Cartas',
+        name: 'Nossas cartas',
         short_name: 'Cartas',
         lang: 'pt-BR',
         display: 'standalone',
