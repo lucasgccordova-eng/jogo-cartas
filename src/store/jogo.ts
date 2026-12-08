@@ -6,10 +6,10 @@ import { novoId } from '../lib/random';
 import { useConteudo } from './conteudo';
 import type { ConfigPartida, EstadoPartida, Favorito, Participante, Resultado } from '../types';
 
-export type Tela = 'home' | 'cartas' | 'nova' | 'partida' | 'passe' | 'fim';
+export type Tela = 'abertura' | 'jogos' | 'home' | 'cartas' | 'nova' | 'partida' | 'passe' | 'fim';
 
 interface EstadoJogo {
-  tela: Tela; // não é persistida: o app sempre abre na Home
+  tela: Tela; // não é persistida: o app sempre abre no 12/12
   partida: EstadoPartida | null;
   favoritos: Favorito[];
   ultimosParticipantes: Participante[];
@@ -50,7 +50,7 @@ export const useJogo = create<EstadoJogo>()(
       };
 
       return {
-        tela: 'home',
+        tela: 'abertura',
         partida: null,
         favoritos: [],
         ultimosParticipantes: [],
@@ -126,7 +126,7 @@ export const useJogo = create<EstadoJogo>()(
         const partida = dados.partida?.status === 'jogando'
           ? { ...dados.partida, status: 'pausada' as const }
           : dados.partida ?? null;
-        return { ...atual, ...dados, partida, tela: 'home', favoritoAberto: null };
+        return { ...atual, ...dados, partida, tela: 'abertura', favoritoAberto: null };
       },
     },
   ),

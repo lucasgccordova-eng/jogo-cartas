@@ -41,7 +41,7 @@ test('partida salva no localStorage é restaurada como pausada, com as mesmas ca
   const depois = useJogo.getState().partida!;
   expect(depois.status).toBe('pausada');
   expect(depois.cartasDaVez).toEqual(antes.cartasDaVez);
-  expect(useJogo.getState().tela).toBe('home');
+  expect(useJogo.getState().tela).toBe('abertura');
 });
 
 test('apagar uma carta não altera a cópia dela em partida.cartasDaVez', () => {

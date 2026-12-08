@@ -12,7 +12,7 @@
 ## Decisões tomadas
 
 - Tarefa 1: não fazer o commit intermediário `chore: projeto vite` do Passo 1; só o commit do fim da tarefa (`feat: tipos, seed e deploy`).
-- Tarefa 4: a `tela` atual NÃO é persistida; o app sempre abre na Home, que mostra "Continuar partida" se houver partida salva (segue o design).
+- Tarefa 4: a `tela` atual NÃO é persistida. Desde a abertura (08/12): o app sempre abre no 12/12 → "Jogar" → "Escolha o jogo" → "Jogo de cartas" → Home, que mostra "Continuar partida" se houver partida salva.
 - Modo aleatório sem cartas suficientes: `faltaram` traz `categoriaId: '*'` (aviso "Acabaram as cartas").
 - Sortear novamente desfaz os pontos do resultado da carta trocada; placar pode ficar negativo.
 
