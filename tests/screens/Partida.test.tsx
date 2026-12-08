@@ -173,3 +173,18 @@ test('chacoalhar sorteia; pausada ou com cartas na mesa, chacoalhar é ignorado'
     delete (window as { DeviceMotionEvent?: unknown }).DeviceMotionEvent;
   }
 });
+
+test('virar a carta leva o foco para o texto dela', () => {
+  comecar({ porVez: { tipo: 'aleatorio', quantidade: 1 } });
+  render(<Partida />);
+  fireEvent.click(screen.getByRole('button', { name: 'Sortear' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Virar carta' }));
+  expect(document.activeElement?.textContent).toMatch(/^Desafio (um|dois)$/);
+});
+
+test('a pausa recebe o foco no Continuar', () => {
+  comecar();
+  render(<Partida />);
+  fireEvent.click(screen.getByRole('button', { name: 'Pausar' }));
+  expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Continuar' }));
+});

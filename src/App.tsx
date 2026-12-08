@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import { useWakeLock } from './hooks/useWakeLock';
 import { Abertura, Jogos } from './screens/Abertura';
 import FimDeJogo from './screens/FimDeJogo';
@@ -11,6 +12,18 @@ import { useJogo } from './store/jogo';
 export default function App() {
   const tela = useJogo(s => s.tela);
   useWakeLock(tela === 'partida' || tela === 'passe'); // tela não apaga durante a partida
+
+  // Ao trocar de tela, o foco vai para o título da tela nova (teclado e leitor de tela não ficam perdidos).
+  // Na abertura do app não mexe: ninguém navegou ainda.
+  const primeira = useRef(true);
+  useEffect(() => {
+    if (primeira.current) { primeira.current = false; return; }
+    const titulo = document.querySelector<HTMLElement>('main h1');
+    if (titulo) {
+      titulo.tabIndex = -1;
+      titulo.focus();
+    }
+  }, [tela]);
   switch (tela) {
     case 'abertura': return <Abertura />;
     case 'jogos': return <Jogos />;

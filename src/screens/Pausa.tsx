@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import Dialogo from '../components/Dialogo';
 import { Botao } from '../components/ui';
 
 /** Cobre a tela inteira: nenhuma carta fica visível enquanto o celular passa de mão. */
@@ -9,7 +10,7 @@ export default function Pausa({ onContinuar, onSair, onEncerrar }: {
 }) {
   const [confirmando, setConfirmando] = useState(false);
   return (
-    <div className="pausa" role="dialog" aria-modal="true" aria-label="Partida pausada">
+    <Dialogo className="pausa" aria-label="Partida pausada">
       <div className="pausa__miolo">
         <span className="pausa__icone" aria-hidden="true">⏸</span>
         <h1>Partida pausada</h1>
@@ -22,7 +23,7 @@ export default function Pausa({ onContinuar, onSair, onEncerrar }: {
               <p><strong>Encerrar e ver o resultado?</strong></p>
               <div className="pausa__acoes">
                 <Botao variante="perigo-forte" onClick={onEncerrar}>Sim, encerrar</Botao>
-                <Botao variante="fantasma" onClick={() => setConfirmando(false)}>Não, continuar jogando</Botao>
+                <Botao variante="fantasma" autoFocus onClick={() => setConfirmando(false)}>Não, continuar jogando</Botao>
               </div>
             </div>
           ) : (
@@ -30,6 +31,6 @@ export default function Pausa({ onContinuar, onSair, onEncerrar }: {
           )}
         </div>
       </div>
-    </div>
+    </Dialogo>
   );
 }

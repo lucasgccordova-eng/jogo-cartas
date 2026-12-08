@@ -90,3 +90,11 @@ test('baixar backup guarda a data e a seção mostra quando foi o último', () =
   expect(useConteudo.getState().ultimoBackup).not.toBeNull();
   expect(screen.getByText('Seu último backup foi hoje.')).toBeInTheDocument();
 });
+
+test('a confirmação de importar recebe o foco no Cancelar', async () => {
+  const backup = JSON.stringify({ versao: 1, categorias: [], cartas: [] });
+  render(<MinhasCartas />);
+  fireEvent.change(screen.getByLabelText('Importar cartas'), { target: { files: [new File([backup], 'b.json')] } });
+  await screen.findByRole('alertdialog', { name: 'Confirmar importação' });
+  expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Cancelar' }));
+});

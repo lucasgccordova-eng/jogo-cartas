@@ -162,3 +162,12 @@ test('favorito abre com as categorias que foram salvas nele', () => {
   expect(screen.getByRole('switch', { name: /Desafios/ })).toHaveAttribute('aria-checked', 'true');
   expect(screen.getByRole('switch', { name: /Perguntas/ })).toHaveAttribute('aria-checked', 'false');
 });
+
+test('o progresso do assistente é anunciado como "Passo N de 5"', () => {
+  comParticipantes([A, B]);
+  render(<NovaPartida />);
+  irParaPasso(3);
+  const progresso = screen.getByRole('progressbar', { name: 'Progresso' });
+  expect(progresso).toHaveAttribute('aria-valuenow', '3');
+  expect(progresso).toHaveAttribute('aria-valuetext', 'Passo 3 de 5: Sorteio');
+});

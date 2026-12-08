@@ -334,7 +334,9 @@ export default function NovaPartida() {
         <h1 className="barra__titulo">Nova partida</h1>
       </header>
 
-      <div className="passos" aria-label={`Passo ${passo + 1} de ${PASSOS.length}`}>
+      <div className="passos" role="progressbar" aria-label="Progresso" aria-valuemin={1}
+        aria-valuemax={PASSOS.length} aria-valuenow={passo + 1}
+        aria-valuetext={`Passo ${passo + 1} de ${PASSOS.length}: ${PASSOS[passo]}`}>
         {PASSOS.map((p, i) => (
           <span key={p} className={`passos__ponto${i === passo ? ' passos__ponto--atual' : ''}${i < passo ? ' passos__ponto--feito' : ''}`} />
         ))}

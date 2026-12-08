@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import Dialogo from '../components/Dialogo';
 import { Botao, Chave, Contador, NOMES_INTENSIDADE } from '../components/ui';
 import { PONTOS_PADRAO } from '../data/seed';
 import { exportarConteudo, importarConteudo } from '../lib/backup';
@@ -69,7 +70,8 @@ function Backup({ categorias, cartas, ultimoBackup, onBaixado, onSubstituir }: {
       {feito && <p className="dica-chacoalhar" role="status">Cartas substituídas 💜</p>}
 
       {importado && (
-        <div className="confirmacao" role="alertdialog" aria-label="Confirmar importação">
+        <Dialogo className="confirmacao" role="alertdialog" aria-label="Confirmar importação"
+          onFechar={() => setImportado(null)}>
           <p>
             <strong>Isso substitui todas as suas cartas.</strong> Hoje você tem {categorias.length}{' '}
             {categorias.length === 1 ? 'categoria' : 'categorias'} e {cartas.length} {cartas.length === 1 ? 'carta' : 'cartas'}.
@@ -86,7 +88,7 @@ function Backup({ categorias, cartas, ultimoBackup, onBaixado, onSubstituir }: {
               setFeito(true);
             }}>Substituir minhas cartas</Botao>
           </div>
-        </div>
+        </Dialogo>
       )}
     </section>
   );

@@ -98,3 +98,20 @@ test('fim de jogo mostra ranking em ordem decrescente e o vencedor; empate mostr
   fim({ a: 5, b: 3, c: 5 });
   expect(screen.getByText('Empate! Lucas e Bia venceram!')).toBeInTheDocument();
 });
+
+test('o placar recebe o foco, prende o Tab e fecha com Esc devolvendo o foco', () => {
+  comCartas();
+  const abrir = screen.getByRole('button', { name: /Placar/ });
+  abrir.focus();
+  fireEvent.click(abrir);
+  const dialogo = screen.getByRole('dialog', { name: 'Placar' });
+  const fechar = within(dialogo).getByRole('button', { name: 'Fechar' });
+  expect(document.activeElement).toBe(fechar);
+
+  fireEvent.keyDown(dialogo, { key: 'Tab' }); // único botão: o Tab continua dentro
+  expect(document.activeElement).toBe(fechar);
+
+  fireEvent.keyDown(dialogo, { key: 'Escape' });
+  expect(screen.queryByRole('dialog', { name: 'Placar' })).toBeNull();
+  expect(document.activeElement).toBe(screen.getByRole('button', { name: /Placar/ }));
+});

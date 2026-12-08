@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import type { Carta, Categoria } from '../types';
 import { NOMES_INTENSIDADE } from './ui';
 
@@ -13,6 +14,14 @@ export default function CartaView({ carta, categoria, revelada, onRevelar, mostr
   mostrarPontos?: boolean;
 }) {
   const classes = `carta carta--${carta.intensidade}${revelada ? ' carta--revelada' : ''}`;
+
+  // Ao virar, o botão "Virar carta" some: o foco vai para o texto, e o leitor de tela lê a carta.
+  const textoRef = useRef<HTMLParagraphElement>(null);
+  const estavaRevelada = useRef(revelada);
+  useEffect(() => {
+    if (revelada && !estavaRevelada.current) textoRef.current?.focus();
+    estavaRevelada.current = revelada;
+  }, [revelada]);
   const miolo = (
     <div className="carta__miolo">
       <div className="carta__face carta__verso" aria-hidden="true">
@@ -30,7 +39,7 @@ export default function CartaView({ carta, categoria, revelada, onRevelar, mostr
                 {NOMES_INTENSIDADE[carta.intensidade]}
               </span>
             </div>
-            <p className="carta__texto">{carta.texto}</p>
+            <p className="carta__texto" ref={textoRef} tabIndex={-1}>{carta.texto}</p>
             {mostrarPontos && <span className="carta__pontos">+{carta.pontos}</span>}
           </>
         )}

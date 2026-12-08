@@ -1,3 +1,4 @@
+import Dialogo from '../components/Dialogo';
 import { useEffect, useRef, useState } from 'react';
 import CartaView from '../components/CartaView';
 import { Botao } from '../components/ui';
@@ -182,7 +183,8 @@ export default function Partida() {
       )}
 
       {placarAberto && (
-        <div className="folha" role="dialog" aria-modal="true" aria-label="Placar" onClick={() => setPlacarAberto(false)}>
+        <Dialogo className="folha" aria-label="Placar" onFechar={() => setPlacarAberto(false)}
+          onClick={() => setPlacarAberto(false)}>
           <div className="folha__miolo" onClick={e => e.stopPropagation()}>
             <h2>Placar</h2>
             <ol className="placar-lista">
@@ -196,7 +198,7 @@ export default function Partida() {
             </ol>
             <Botao onClick={() => setPlacarAberto(false)}>Fechar</Botao>
           </div>
-        </div>
+        </Dialogo>
       )}
 
       <footer className="rodape">
