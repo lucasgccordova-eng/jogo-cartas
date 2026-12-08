@@ -35,3 +35,11 @@ test('sem mensagem, não mostra nada a mais', () => {
   const { container } = render(<FimDeJogo />);
   expect(container.querySelector('.fim__mensagem')).toBeNull();
 });
+
+test('sem nenhuma carta jogada, não comemora: só "Fim de jogo", sem troféu nem festa', () => {
+  const { container } = render(<FimDeJogo />); // partida encerrada sem jogar nada
+  expect(screen.getByRole('heading', { level: 1, name: 'Fim de jogo' })).toBeInTheDocument();
+  expect(screen.queryByText(/venceu|venceram/)).toBeNull();
+  expect(container.querySelector('.festa')).toBeNull();
+  expect(screen.queryByText('🏆')).toBeNull();
+});

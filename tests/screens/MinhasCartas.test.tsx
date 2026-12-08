@@ -98,3 +98,10 @@ test('a confirmação de importar recebe o foco no Cancelar', async () => {
   await screen.findByRole('alertdialog', { name: 'Confirmar importação' });
   expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Cancelar' }));
 });
+
+test('Apagar categoria fica no fim do painel, depois da lista de cartas', () => {
+  render(<MinhasCartas />);
+  const apagar = screen.getByRole('button', { name: 'Apagar categoria' });
+  const ultimaCarta = screen.getAllByRole('listitem').at(-1)!;
+  expect(ultimaCarta.compareDocumentPosition(apagar) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+});

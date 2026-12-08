@@ -15,6 +15,8 @@ export default function FimDeJogo() {
   const mensagemFinal = useConteudo(s => s.mensagemFinal.trim());
 
   const comPontos = partida?.config.pontuacao.ativa ?? false;
+  // Encerrada sem nenhuma carta jogada: não tem o que comemorar.
+  const jogou = (partida?.historico.length ?? 0) > 0 || Object.values(partida?.placar ?? {}).some(v => v !== 0);
   const nomeDe = (id: string) => partida?.config.participantes.find(p => p.id === id)?.nome ?? '';
   // ordenação estável: em empate, mantém a ordem de jogo
   const ranking = partida
@@ -28,15 +30,17 @@ export default function FimDeJogo() {
 
   return (
     <main className="tela tela--fim">
-      <div className="festa" aria-hidden="true">
-        {CORACOES.map((c, i) => (
-          <span key={i} style={{ left: `${(i * 83) % 100}%`, animationDelay: `${(i % 6) * 0.35}s` }}>{c}</span>
-        ))}
-      </div>
+      {jogou && (
+        <div className="festa" aria-hidden="true">
+          {CORACOES.map((c, i) => (
+            <span key={i} style={{ left: `${(i * 83) % 100}%`, animationDelay: `${(i % 6) * 0.35}s` }}>{c}</span>
+          ))}
+        </div>
+      )}
 
       <div className="fim__miolo">
-        <span className="fim__coracao" aria-hidden="true">{comPontos ? '🏆' : '💜'}</span>
-        <h1 className="fim__titulo">{comPontos && ranking.length > 0 ? frase : 'Fim de jogo'}</h1>
+        <span className="fim__coracao" aria-hidden="true">{comPontos && jogou ? '🏆' : '💜'}</span>
+        <h1 className="fim__titulo">{comPontos && jogou && ranking.length > 0 ? frase : 'Fim de jogo'}</h1>
         {partida && (
           <p className="fim__resumo">
             {partida.historico.length} {partida.historico.length === 1 ? 'carta jogada' : 'cartas jogadas'} em{' '}
@@ -46,7 +50,7 @@ export default function FimDeJogo() {
 
         {mensagemFinal && <p className="fim__mensagem">{mensagemFinal}</p>}
 
-        {comPontos && (
+        {comPontos && jogou && (
           <ol className="ranking" aria-label="Ranking">
             {ranking.map(id => (
               <li key={id} className={(partida!.placar[id] ?? 0) === maior ? 'ranking__vencedor' : ''}>

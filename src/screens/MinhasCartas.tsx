@@ -298,10 +298,9 @@ export default function MinhasCartas() {
           <div className="painel__linha">
             <Chave rotulo="Categoria ativa" ligado={categoria.ativa}
               onMudar={ativa => salvarCategoria({ ...categoria, ativa })} />
-            <Botao variante="perigo" onClick={apagarCategoriaAtual}>Apagar categoria</Botao>
           </div>
 
-          <div className="pilulas" role="group" aria-label="Filtrar por nível">
+          <div className="pilulas pilulas--filtro" role="group" aria-label="Filtrar por nível">
             {(['todas', ...INTENSIDADES] as const).map(i => (
               <button key={i} type="button" aria-pressed={filtro === i}
                 className={`pilula pilula--${i}`} onClick={() => setFiltro(i)}>
@@ -360,6 +359,10 @@ export default function MinhasCartas() {
               ))}
             </ul>
           )}
+
+          <Botao variante="perigo" className="painel__apagar" onClick={apagarCategoriaAtual}>
+            Apagar categoria
+          </Botao>
         </section>
       ) : (
         <p className="vazio">Crie uma categoria para começar a escrever cartas.</p>
