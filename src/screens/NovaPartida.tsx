@@ -11,24 +11,42 @@ import type { Categoria, ConfigPartida, Intensidade } from '../types';
 const INTENSIDADES: Intensidade[] = ['leve', 'ousado', 'picante'];
 const PASSOS = ['Quem joga', 'Categorias', 'Sorteio', 'Regras', 'Resumo'];
 
-/** Pré-preenche com a última configuração, ajustada às categorias que existem hoje. */
+/** Favorito abre exatamente como foi salvo; só some o que foi apagado desde então. */
+function configDoFavorito(favorito: ConfigPartida, categorias: Categoria[]): ConfigPartida {
+  const existentes = new Set(categorias.map(c => c.id));
+  const porVez = favorito.porVez.tipo === 'receita'
+    ? {
+      tipo: 'receita' as const,
+      receita: Object.fromEntries(Object.entries(favorito.porVez.receita).filter(([id]) => existentes.has(id))),
+    }
+    : favorito.porVez;
+  return { ...favorito, categoriasAtivas: favorito.categoriasAtivas.filter(id => existentes.has(id)), porVez };
+}
+
+/**
+ * Pré-preenche com a última configuração. As categorias ligadas vêm sempre do
+ * "Categoria ativa" de Minhas Cartas (o padrão ao montar partida): assim uma categoria
+ * criada depois da última partida não fica esquecida desligada.
+ */
 function configInicial(
   ultimaConfig: ConfigPartida | null,
   ultimosParticipantes: ConfigPartida['participantes'],
   categorias: Categoria[],
 ): ConfigPartida {
-  const existentes = new Set(categorias.map(c => c.id));
+  const ativas = categorias.filter(c => c.ativa).map(c => c.id);
   if (ultimaConfig) {
-    const porVez = ultimaConfig.porVez.tipo === 'receita'
+    const anterior = ultimaConfig.porVez.tipo === 'receita' ? ultimaConfig.porVez.receita : null;
+    const porVez = anterior
       ? {
         tipo: 'receita' as const,
-        receita: Object.fromEntries(Object.entries(ultimaConfig.porVez.receita).filter(([id]) => existentes.has(id))),
+        // mantém as contagens escolhidas; categoria que não estava na receita entra com 1
+        receita: Object.fromEntries(ativas.map(id => [id, anterior[id] ?? 1])),
       }
       : ultimaConfig.porVez;
     return {
       ...ultimaConfig,
       participantes: ultimosParticipantes.length > 0 ? ultimosParticipantes : ultimaConfig.participantes,
-      categoriasAtivas: ultimaConfig.categoriasAtivas.filter(id => existentes.has(id)),
+      categoriasAtivas: ativas,
       porVez,
     };
   }
@@ -36,7 +54,7 @@ function configInicial(
     participantes: ultimosParticipantes,
     ordem: 'manual',
     rodadas: 3,
-    categoriasAtivas: categorias.filter(c => c.ativa).map(c => c.id),
+    categoriasAtivas: ativas,
     intensidades: [...INTENSIDADES],
     porVez: { tipo: 'aleatorio', quantidade: 1 },
     revelacao: 'individual',
@@ -83,7 +101,7 @@ export default function NovaPartida() {
 
   // Favorito escolhido na Home: abre direto no resumo, com as pessoas do favorito.
   const [config, setConfig] = useState(() => favoritoAberto
-    ? configInicial(favoritoAberto, favoritoAberto.participantes, categorias)
+    ? configDoFavorito(favoritoAberto, categorias)
     : configInicial(ultimaConfig, ultimosParticipantes, categorias));
   const [passo, setPasso] = useState(() => (favoritoAberto ? PASSOS.length - 1 : 0));
   useEffect(() => { useJogo.setState({ favoritoAberto: null }); }, []);
