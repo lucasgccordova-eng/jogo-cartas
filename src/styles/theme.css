@@ -660,7 +660,10 @@ button.carta { cursor: pointer; }
   position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0;
   overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
 }
-.carta__categoria { padding: 3px 10px; border-radius: var(--raio-p); }
+.carta__categoria {
+  padding: 3px 10px; border-radius: var(--raio-p);
+  min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
 .aba__cor {
   display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: middle;
   box-shadow: 0 0 0 1px rgb(255 255 255 / .35);

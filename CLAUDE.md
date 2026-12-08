@@ -16,6 +16,7 @@
 - Modo aleatório sem cartas suficientes: `faltaram` traz `categoriaId: '*'` (aviso "Acabaram as cartas").
 - Sortear novamente desfaz os pontos do resultado da carta trocada; placar pode ficar negativo.
 - Parte 2 (prompts 13 a 22): tudo no branch `novidades/parte-2`; merge na `main` e push só no fim, com aprovação do Lucas.
+- Parte 2: parar antes do Prompt 20 (preparar para a Play Store) até o Lucas pedir.
 
 ## Ambiente (Windows)
 
