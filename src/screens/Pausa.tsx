@@ -1,3 +1,4 @@
+import Icone from '../components/Icone';
 import { useState } from 'react';
 import Dialogo from '../components/Dialogo';
 import { Botao } from '../components/ui';
@@ -12,7 +13,7 @@ export default function Pausa({ onContinuar, onSair, onEncerrar }: {
   return (
     <Dialogo className="pausa" aria-label="Partida pausada">
       <div className="pausa__miolo">
-        <span className="pausa__icone" aria-hidden="true">⏸</span>
+        <Icone nome="pausar" className="pausa__icone" />
         <h1>Partida pausada</h1>
         <p>As cartas ficam escondidas até alguém tocar em Continuar.</p>
         <div className="pausa__acoes">

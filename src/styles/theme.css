@@ -36,10 +36,11 @@
   /* ---- Sombras e brilhos ---- */
   --sombra-carta: 0 18px 40px rgb(0 0 0 / .45);
   --contorno-verso: inset 0 0 0 2px rgb(var(--carta-rgb) / .25);
-  --brilho-picante: 0 0 34px rgb(var(--picante-rgb) / .45);
+  --brilho-picante: 0 0 36px rgb(var(--picante-rgb) / .6); /* só cartas picantes */
 
   /* ---- Tipografia ---- */
   --fonte: 'Fredoka', ui-rounded, system-ui, sans-serif;
+  --fonte-mao: 'Kalam', 'Segoe Print', 'Bradley Hand', cursive; /* bilhete escrito à mão: 12/12 e mensagem especial */
   --t-xs: 13px;
   --t-s: 15px;
   --t-m: 17px;
@@ -121,7 +122,7 @@ button, input, textarea { font: inherit; color: inherit; }
 /* ---------- Botões ---------- */
 .botao {
   border: 0;
-  border-radius: var(--raio-p);
+  border-radius: var(--raio-m); /* canto de carta */
   padding: 12px 22px;
   font-size: var(--t-m);
   font-weight: 500;
@@ -180,7 +181,6 @@ button, input, textarea { font: inherit; color: inherit; }
 .pilula--ousado[aria-pressed='true'] { background: var(--acento); border-color: var(--acento); }
 .pilula--picante[aria-pressed='true'] {
   background: var(--picante); border-color: var(--picante); color: var(--tinta);
-  box-shadow: 0 0 16px rgb(var(--picante-rgb) / .55);
 }
 
 /* filtro: chips menores e só contornados, para não parecer com as abas de categoria */
@@ -210,7 +210,7 @@ button, input, textarea { font: inherit; color: inherit; }
 }
 .aba {
   flex: none; display: inline-flex; align-items: center; gap: var(--e-2);
-  border: 0; border-radius: var(--raio-p); padding: 10px 16px; cursor: pointer;
+  border: 0; border-radius: var(--raio-m); padding: 10px 16px; cursor: pointer;
   background: var(--ameixa); color: var(--texto); font-size: var(--t-s);
 }
 .aba[aria-selected='true'] { background: var(--carta); color: var(--tinta); font-weight: 600; }
@@ -253,12 +253,12 @@ button, input, textarea { font: inherit; color: inherit; }
 .tela--abertura { justify-content: space-between; gap: var(--e-7); text-align: center; }
 .abertura__miolo { margin: auto 0; display: flex; flex-direction: column; align-items: center; gap: var(--e-2); }
 .abertura__data {
-  font-size: clamp(88px, 30vw, 140px); font-weight: 700; line-height: .95; letter-spacing: -.03em;
-  color: var(--carta);
+  font-family: var(--fonte-mao); font-size: clamp(96px, 32vw, 150px); font-weight: 700; line-height: .95;
+  color: var(--carta); transform-origin: 50% 60%; rotate: -4deg;
   text-shadow: 0 0 18px rgb(var(--picante-rgb) / .75), 0 0 56px rgb(var(--picante-rgb) / .45);
   animation: pulsar 2.8s ease-in-out infinite;
 }
-.abertura__frase { margin: 0; font-size: var(--t-xl); color: var(--acento); }
+.abertura__frase { margin: 0; font-family: var(--fonte-mao); font-size: var(--t-2xl); color: var(--acento); }
 @keyframes pulsar {
   0%, 100% { transform: scale(1); }
   50% { transform: scale(1.04); }
@@ -270,9 +270,9 @@ button, input, textarea { font: inherit; color: inherit; }
   display: flex; align-items: center; gap: var(--e-5); width: 100%; padding: 20px;
   border: 0; border-radius: var(--raio-g); cursor: pointer; text-align: left;
   font: inherit; color: var(--texto); background: var(--ameixa);
-  box-shadow: 0 0 0 2px var(--picante), 0 0 34px rgb(var(--picante-rgb) / .3);
+  box-shadow: inset 0 0 0 2px var(--borda-controle), var(--sombra-carta);
 }
-/* o tile já tem anel magenta: o foco usa lavanda, mais afastado, para se distinguir */
+/* foco em lavanda, afastado do contorno do tile */
 .jogo-tile:focus-visible { outline: 3px solid var(--carta); outline-offset: 5px; }
 .jogo-tile:active { transform: scale(.98); }
 .jogo-tile__leque { position: relative; flex: none; width: 76px; height: 84px; }
@@ -283,7 +283,7 @@ button, input, textarea { font: inherit; color: inherit; }
 }
 .jogo-tile__leque span:nth-child(1) { transform: rotate(-14deg); }
 .jogo-tile__leque span:nth-child(2) { transform: translateY(-4px); }
-.jogo-tile__leque span:nth-child(3) { transform: rotate(14deg); box-shadow: inset 0 0 0 1.5px var(--picante), 0 0 14px rgb(var(--picante-rgb) / .5); }
+.jogo-tile__leque span:nth-child(3) { transform: rotate(14deg); box-shadow: inset 0 0 0 1.5px var(--lilas), 0 6px 14px rgb(0 0 0 / .4); }
 .jogo-tile__texto { display: flex; flex-direction: column; gap: var(--e-1); }
 .jogo-tile__texto strong { font-size: var(--t-xl); font-weight: 700; }
 .jogo-tile__texto span { color: var(--lilas); font-size: var(--t-s); }
@@ -301,7 +301,7 @@ button, input, textarea { font: inherit; color: inherit; }
 }
 .leque__carta:nth-child(1) { transform: rotate(-14deg); }
 .leque__carta:nth-child(2) { transform: rotate(0deg) translateY(-12px); }
-.leque__carta:nth-child(3) { transform: rotate(14deg); box-shadow: var(--brilho-picante), var(--sombra-carta), inset 0 0 0 2px var(--picante); }
+.leque__carta:nth-child(3) { transform: rotate(14deg); box-shadow: var(--sombra-carta), inset 0 0 0 2px var(--lilas); }
 
 /* ---------- Carta (flip 3D) ---------- */
 .carta {
@@ -346,7 +346,7 @@ button.carta { cursor: pointer; }
 /* picante: borda magenta com brilho de vela */
 .carta--picante .carta__frente {
   background: linear-gradient(170deg, var(--carta-picante), var(--carta-picante-fim) 60%);
-  box-shadow: 0 0 0 3px var(--picante), 0 0 36px rgb(var(--picante-rgb) / .6), var(--sombra-carta);
+  box-shadow: 0 0 0 3px var(--picante), var(--brilho-picante), var(--sombra-carta);
 }
 .carta--picante .carta__nivel, .carta--picante .carta__pontos { color: var(--picante-forte); }
 
@@ -375,8 +375,12 @@ button.carta { cursor: pointer; }
 .lista-nomes__nome { flex: 1; font-size: var(--t-l); font-weight: 500; }
 .icone {
   width: 44px; height: 44px; border: 0; border-radius: 50%; cursor: pointer;
-  background: transparent; color: var(--lilas); font-size: var(--t-m);
+  display: inline-grid; place-items: center;
+  background: transparent; color: var(--lilas); font-size: var(--t-l);
 }
+.icone-svg { flex: none; width: 1em; height: 1em; vertical-align: -.15em; }
+.favoritos__estrela { color: var(--acento); }
+.placar-mini .icone-svg { color: var(--acento); }
 .icone:disabled { opacity: .25; cursor: default; }
 .icone--perigo { color: var(--perigo); }
 
@@ -418,6 +422,21 @@ button.carta { cursor: pointer; }
 .sem-cartas p { font-size: var(--t-l); margin: 0 0 8px; }
 .botao[aria-disabled='true'] { opacity: .6; }
 
+/* monte: a pilha de versos no meio da mesa, antes do sorteio */
+.monte {
+  position: relative; display: block; width: min(60vw, 220px); aspect-ratio: 2 / 3; margin: auto;
+  border: 0; padding: 0; background: none; cursor: pointer;
+}
+.monte__carta {
+  position: absolute; inset: 0; display: grid; place-items: center; border-radius: var(--raio-g);
+  background: var(--verso); box-shadow: var(--sombra-carta), var(--contorno-verso);
+  transition: transform .2s ease;
+}
+.monte__carta:nth-child(1) { transform: rotate(-7deg) translate(-8px, 8px); }
+.monte__carta:nth-child(2) { transform: rotate(5deg) translate(6px, 4px); }
+.monte:active .monte__carta:nth-child(3) { transform: translateY(-8px); }
+@media (prefers-reduced-motion: reduce) { .monte__carta { transition: none; } }
+
 /* ---------- Passe o celular ---------- */
 .tela--passe { justify-content: space-between; text-align: center; }
 .passe__miolo { margin: auto 0; display: flex; flex-direction: column; align-items: center; gap: var(--e-5); }
@@ -435,7 +454,7 @@ button.carta { cursor: pointer; }
   background: radial-gradient(120% 60% at 50% 0%, var(--ameixa-clara) 0%, transparent 60%), var(--fundo);
 }
 .pausa__miolo { width: 100%; max-width: 420px; text-align: center; display: flex; flex-direction: column; gap: var(--e-3); }
-.pausa__icone { font-size: 44px; /* ícone */ }
+.pausa__icone { font-size: 44px; /* ícone */ margin: 0 auto; color: var(--lilas); }
 .pausa__miolo h1 { font-size: var(--t-2xl); }
 .pausa__miolo p { margin: 0 0 12px; color: var(--lilas); }
 .pausa__acoes { display: flex; flex-direction: column; gap: var(--e-3); }
@@ -448,7 +467,7 @@ button.carta { cursor: pointer; }
 .fim__resumo { margin: 0; color: var(--lilas); }
 .fim__mensagem {
   margin: 4px 0; max-width: 22ch; text-align: center; white-space: pre-line;
-  font-size: var(--t-xl); font-weight: 600; line-height: 1.3; color: var(--acento);
+  font-family: var(--fonte-mao); font-size: var(--t-2xl); font-weight: 700; line-height: 1.2; color: var(--acento);
 }
 
 /* ---------- Chacoalhar / distribuir cartas ---------- */
@@ -471,9 +490,13 @@ button.carta { cursor: pointer; }
 
 .carta-acoes { display: flex; justify-content: center; gap: var(--e-2); margin-top: 14px; }
 .carta-acao {
+  display: inline-flex; align-items: center; gap: 6px;
   border: 2px solid var(--borda-controle); background: transparent; cursor: pointer;
-  border-radius: var(--raio-p); padding: 10px 16px; font-size: var(--t-s); color: var(--texto);
+  border-radius: var(--raio-m); padding: 10px 16px; font-size: var(--t-s); color: var(--texto);
 }
+.carta-acao--cumpriu .icone-svg { color: var(--sucesso); }
+.carta-acao--recusou .icone-svg { color: var(--perigo); }
+.carta-acao[aria-pressed='true'] .icone-svg { color: inherit; }
 .carta-acao--cumpriu[aria-pressed='true'] { background: var(--sucesso); border-color: var(--sucesso); color: var(--tinta); }
 .carta-acao--recusou[aria-pressed='true'] { background: var(--acento); border-color: var(--acento); color: var(--tinta); }
 .carta-acao--trocar { padding-inline: 14px; font-size: var(--t-m); }
@@ -555,6 +578,21 @@ button.carta { cursor: pointer; }
 /* o input de arquivo é invisível: o contorno de foco aparece no rótulo */
 .backup__importar:focus-within { outline: 3px solid var(--acento); outline-offset: 3px; }
 .escondido { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; pointer-events: none; }
-.confirmacao { display: flex; flex-direction: column; gap: var(--e-3); background: var(--ameixa); border-radius: var(--raio-g); padding: 18px 20px; box-shadow: inset 0 0 0 2px var(--picante); }
+.confirmacao { display: flex; flex-direction: column; gap: var(--e-3); background: var(--ameixa); border-radius: var(--raio-g); padding: 18px 20px; box-shadow: inset 0 0 0 2px var(--perigo); }
 .confirmacao p { margin: 0; }
-.botao--perigo-forte { background: var(--picante); color: var(--tinta); padding-inline: 22px; }
+.botao--perigo-forte { background: var(--perigo); color: var(--tinta); padding-inline: 22px; } /* perigo ≠ picante */
+
+/* ---------- Mesa (telas largas) ---------- */
+/* no computador, a coluna do jogo fica sobre um feltro ameixa, como uma mesa */
+@media (min-width: 720px) {
+  body {
+    background:
+      radial-gradient(120% 60% at 50% -10%, var(--luz) 0%, transparent 60%),
+      repeating-linear-gradient(45deg, rgb(255 255 255 / .02) 0 2px, transparent 2px 7px),
+      var(--fundo);
+  }
+  .tela {
+    background: rgb(var(--fundo-rgb) / .78);
+    box-shadow: 0 0 0 1px var(--borda-sutil), 0 30px 80px rgb(0 0 0 / .5);
+  }
+}

@@ -1,3 +1,4 @@
+import Icone from '../components/Icone';
 import Dialogo from '../components/Dialogo';
 import { useEffect, useRef, useState } from 'react';
 import CartaView from '../components/CartaView';
@@ -112,10 +113,10 @@ export default function Partida() {
         {comPontos && (
           <button type="button" className="placar-mini" aria-label={`Placar: ${partida.ordemTurnos.map(id => `${nomeDe(id)} ${partida.placar[id] ?? 0}`).join(', ')}`}
             onClick={() => setPlacarAberto(true)}>
-            <span aria-hidden="true">⭐ {partida.ordemTurnos.map(id => partida.placar[id] ?? 0).join(' × ')}</span>
+            <Icone nome="estrela" /> <span aria-hidden="true">{partida.ordemTurnos.map(id => partida.placar[id] ?? 0).join(' × ')}</span>
           </button>
         )}
-        <button type="button" className="icone icone--pausa" aria-label="Pausar" onClick={fazerPausa}>⏸</button>
+        <button type="button" className="icone icone--pausa" aria-label="Pausar" onClick={fazerPausa}><Icone nome="pausar" /></button>
       </header>
 
       <h1 className="partida__vez"><span>Vez de</span> {nome}</h1>
@@ -150,17 +151,17 @@ export default function Partida() {
                       <>
                         <button type="button" className="carta-acao carta-acao--cumpriu"
                           aria-pressed={item.resultado === 'cumpriu'} onClick={() => marcar(i, 'cumpriu')}>
-                          <span aria-hidden="true">✅</span> Cumpriu
+                          <Icone nome="cumpriu" /> Cumpriu
                         </button>
                         <button type="button" className="carta-acao carta-acao--recusou"
                           aria-pressed={item.resultado === 'recusou'} onClick={() => marcar(i, 'recusou')}>
-                          <span aria-hidden="true">❌</span> Recusou
+                          <Icone nome="recusou" /> Recusou
                         </button>
                       </>
                     )}
                     {podeTrocar && (
                       <button type="button" className="carta-acao carta-acao--trocar" aria-label="Sortear novamente esta carta"
-                        onClick={() => trocarCarta(i)}>🔄</button>
+                        onClick={() => trocarCarta(i)}><Icone nome="trocar" /></button>
                     )}
                   </div>
                 )}
@@ -168,6 +169,16 @@ export default function Partida() {
             ))}
           </div>
         </>
+      )}
+
+      {cartasDaVez.length === 0 && !semCartas && (
+        // O monte é um atalho de toque para o "Sortear" do rodapé (que continua sendo o botão de verdade):
+        // fora do Tab e escondido do leitor de tela, para não aparecer duas vezes.
+        <button type="button" className="monte" tabIndex={-1} aria-hidden="true" onClick={fazerSorteio}>
+          <span className="monte__carta" />
+          <span className="monte__carta" />
+          <span className="monte__carta"><span className="carta__selo">💜</span></span>
+        </button>
       )}
 
       {cartasDaVez.length === 0 && semCartas && (
@@ -206,7 +217,7 @@ export default function Partida() {
           !semCartas && (
             <>
               <Botao key="sortear" grande onClick={fazerSorteio}>Sortear</Botao>
-              <p className="dica-chacoalhar"><span aria-hidden="true">📳</span> Chacoalhe para sortear</p>
+              <p className="dica-chacoalhar"><Icone nome="chacoalhar" /> Chacoalhe para sortear</p>
             </>
           )
         ) : (

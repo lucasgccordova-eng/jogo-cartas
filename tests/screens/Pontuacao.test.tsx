@@ -72,7 +72,7 @@ test('recusar com prenda mostra aviso "Paga prenda! 😈" sem mudar o placar', (
   expect(useJogo.getState().partida!.placar.a).toBe(0);
 });
 
-test('botão 🔄 troca a carta e some ao atingir o limite', () => {
+test('botão Sortear novamente troca a carta e some ao atingir o limite', () => {
   comCartas();
   const antes = useJogo.getState().partida!.cartasDaVez[0].carta.id;
   fireEvent.click(screen.getByRole('button', { name: /Sortear novamente/ }));
@@ -114,4 +114,31 @@ test('o placar recebe o foco, prende o Tab e fecha com Esc devolvendo o foco', (
   fireEvent.keyDown(dialogo, { key: 'Escape' });
   expect(screen.queryByRole('dialog', { name: 'Placar' })).toBeNull();
   expect(document.activeElement).toBe(screen.getByRole('button', { name: /Placar/ }));
+});
+
+test('os botões da partida usam ícones desenhados, não emojis', () => {
+  comCartas({ sortearNovamente: { ativo: true, limitePorVez: 1 } });
+  const botoes = [
+    screen.getByRole('button', { name: 'Pausar' }),
+    screen.getByRole('button', { name: 'Sortear novamente esta carta' }),
+    screen.getAllByRole('button', { name: /Cumpriu/ })[0],
+    screen.getAllByRole('button', { name: /Recusou/ })[0],
+  ];
+  for (const botao of botoes) {
+    expect(botao.querySelector('svg')).not.toBeNull();
+    expect(botao.textContent).not.toMatch(/[⏸🔄✅❌⭐]/u);
+  }
+});
+
+test('antes de sortear, o monte fica no centro e tocar nele sorteia', () => {
+  useJogo.setState({ partida: iniciarPartida(config()), tela: 'partida' });
+  const { container } = render(<Partida />);
+  const monte = container.querySelector<HTMLButtonElement>('button.monte')!;
+  expect(monte).not.toBeNull();
+  expect(monte).toHaveAttribute('aria-hidden', 'true'); // atalho de toque; o botão Sortear continua lá
+  expect(monte.tabIndex).toBe(-1);
+
+  fireEvent.click(monte);
+  expect(useJogo.getState().partida!.cartasDaVez.length).toBeGreaterThan(0);
+  expect(container.querySelector('button.monte')).toBeNull();
 });

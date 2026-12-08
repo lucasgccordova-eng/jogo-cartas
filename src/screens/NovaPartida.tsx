@@ -1,3 +1,4 @@
+import Icone from '../components/Icone';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Botao, Chave, Contador, NOMES_INTENSIDADE } from '../components/ui';
 import { validarConfig } from '../engine/validacao';
@@ -179,10 +180,10 @@ export default function NovaPartida() {
           {participantes.map((p, i) => (
             <li key={p.id} className="lista-nomes__item">
               <span className="lista-nomes__nome">{p.nome}</span>
-              <button type="button" className="icone" aria-label={`Subir ${p.nome}`} disabled={i === 0} onClick={() => mover(i, -1)}>↑</button>
-              <button type="button" className="icone" aria-label={`Descer ${p.nome}`} disabled={i === participantes.length - 1} onClick={() => mover(i, 1)}>↓</button>
+              <button type="button" className="icone" aria-label={`Subir ${p.nome}`} disabled={i === 0} onClick={() => mover(i, -1)}><Icone nome="subir" /></button>
+              <button type="button" className="icone" aria-label={`Descer ${p.nome}`} disabled={i === participantes.length - 1} onClick={() => mover(i, 1)}><Icone nome="descer" /></button>
               <button type="button" className="icone icone--perigo" aria-label={`Remover ${p.nome}`}
-                onClick={() => mudar({ participantes: participantes.filter(x => x.id !== p.id) })}>✕</button>
+                onClick={() => mudar({ participantes: participantes.filter(x => x.id !== p.id) })}><Icone nome="fechar" /></button>
             </li>
           ))}
         </ol>
@@ -191,7 +192,7 @@ export default function NovaPartida() {
       <Botao variante="secundario" disabled={participantes.length < 2}
         onClick={embaralharOrdem}>Embaralhar ordem</Botao>
       {participantes.length >= 2 && (
-        <p className="dica-chacoalhar"><span aria-hidden="true">📳</span> Ou chacoalhe o celular</p>
+        <p className="dica-chacoalhar"><Icone nome="chacoalhar" /> Ou chacoalhe o celular</p>
       )}
 
       <Escolha rotulo="Ordem de jogo" valor={config.ordem} onMudar={ordem => mudar({ ordem })}

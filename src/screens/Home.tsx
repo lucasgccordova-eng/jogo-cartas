@@ -1,3 +1,4 @@
+import Icone from '../components/Icone';
 import { Botao } from '../components/ui';
 import { lembreteBackup } from '../lib/lembrete';
 import { useConteudo } from '../store/conteudo';
@@ -49,10 +50,10 @@ export default function Home() {
             {favoritos.map(f => (
               <li key={f.id} className="favoritos__item">
                 <button type="button" className="favoritos__abrir" onClick={() => abrirFavorito(f.id)}>
-                  <span aria-hidden="true">⭐</span> {f.nome}
+                  <Icone nome="estrela" className="favoritos__estrela" /> {f.nome}
                 </button>
                 <button type="button" className="icone icone--perigo" aria-label={`Apagar favorito ${f.nome}`}
-                  onClick={() => { if (window.confirm(`Apagar o favorito "${f.nome}"?`)) apagarFavorito(f.id); }}>✕</button>
+                  onClick={() => { if (window.confirm(`Apagar o favorito "${f.nome}"?`)) apagarFavorito(f.id); }}><Icone nome="fechar" /></button>
               </li>
             ))}
           </ul>
