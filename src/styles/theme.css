@@ -654,3 +654,35 @@ button.carta { cursor: pointer; }
 .memorias__item strong { font-size: var(--t-m); }
 .memorias__item span { font-size: var(--t-s); color: var(--lilas); }
 .memorias__item:focus-visible { outline: 3px solid var(--lilas); outline-offset: 2px; }
+
+/* ---------- Categorias: cor ---------- */
+.visualmente-oculto {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
+.carta__categoria { padding: 3px 10px; border-radius: var(--raio-p); }
+.aba__cor {
+  display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: middle;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / .35);
+}
+.campo__erro { margin: calc(-1 * var(--e-2)) 0 0; color: var(--perigo); font-size: var(--t-s); font-weight: 500; }
+.cores { border: 0; margin: 0; padding: 0; min-width: 0; }
+.cores legend { padding: 0; margin-bottom: var(--e-2); }
+.cores__lista { display: flex; flex-wrap: wrap; gap: var(--e-2); }
+.cor-amostra { position: relative; display: inline-flex; cursor: pointer; }
+.cor-amostra input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.cor-amostra__bola {
+  width: 44px; height: 44px; border-radius: 50%;
+  box-shadow: inset 0 0 0 2px rgb(255 255 255 / .25);
+}
+.cor-amostra--personalizada .cor-amostra__bola {
+  background: conic-gradient(#f48fb1, #ffd54f, #80cbc4, #283593, #9c4dcc, #f48fb1);
+}
+.cor-amostra input:checked + .cor-amostra__bola { box-shadow: 0 0 0 3px var(--fundo), 0 0 0 5px var(--branco); }
+.cor-amostra input:focus-visible + .cor-amostra__bola { outline: 3px solid var(--lilas); outline-offset: 5px; }
+.cores__personalizada { display: flex; align-items: center; gap: var(--e-3); margin-top: var(--e-3); color: var(--texto); }
+.cores__personalizada input {
+  width: 64px; height: 44px; padding: 0; border: 2px solid var(--borda-controle); border-radius: var(--raio-s); background: none;
+}
+.categoria-previa .carta { max-width: 190px; }
+.categoria-previa .carta__texto { font-size: var(--t-m); }

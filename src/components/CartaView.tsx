@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import type { Carta, Categoria } from '../types';
 import { NOMES_INTENSIDADE } from './ui';
+import { corDoTexto } from '../lib/cores';
 
 /**
  * Carta com flip 3D. Virada para baixo, só o verso existe no DOM:
@@ -33,7 +34,8 @@ export default function CartaView({ carta, texto = carta.texto, categoria, revel
         {revelada && (
           <>
             <div className="carta__topo">
-              <span className="carta__categoria">
+              <span className="carta__categoria"
+                style={categoria ? { backgroundColor: categoria.cor, color: corDoTexto(categoria.cor) } : undefined}>
                 <span aria-hidden="true">{categoria?.emoji}</span> {categoria?.nome}
               </span>
               <span className="carta__nivel">

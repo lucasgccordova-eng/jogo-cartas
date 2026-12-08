@@ -202,7 +202,7 @@ export default function NovaPartida() {
     <Bloco key="p2">
       <div className="lista-chaves">
         {categorias.map(c => (
-          <Chave key={c.id} rotulo={<><span aria-hidden="true">{c.emoji}</span> {c.nome}</>}
+          <Chave key={c.id} rotulo={<><span className="aba__cor" style={{ background: c.cor }} aria-hidden="true" /><span aria-hidden="true">{c.emoji}</span> {c.nome}</>}
             ligado={config.categoriasAtivas.includes(c.id)} onMudar={l => alternarCategoria(c.id, l)} />
         ))}
       </div>

@@ -1,10 +1,12 @@
 import { useId, useState } from 'react';
+import CartaView from '../components/CartaView';
 import Dialogo from '../components/Dialogo';
 import { Botao, Chave, Contador, NOMES_INTENSIDADE } from '../components/ui';
 import { PONTOS_PADRAO } from '../data/seed';
 import { preencherMarcadores } from '../engine/marcadores';
 import { exportarConteudo, importarConteudo } from '../lib/backup';
 import { cartasDoTexto } from '../lib/colar';
+import { PALETA } from '../lib/cores';
 import { lembreteBackup } from '../lib/lembrete';
 import { rotuloTempo } from '../lib/cronometro';
 import { novoId } from '../lib/random';
@@ -239,25 +241,79 @@ function FormColar({ categoria, onSalvar, onCancelar }: {
   );
 }
 
-function FormCategoria({ onSalvar, onCancelar }: {
-  onSalvar: (nome: string, emoji: string) => void;
+type DadosCategoria = Pick<Categoria, 'nome' | 'emoji' | 'cor'>;
+
+/** Criar ou editar categoria: nome, emoji e cor, com prévia ao vivo da carta. */
+function FormCategoria({ inicial, outrosNomes, onSalvar, onCancelar }: {
+  inicial?: Categoria;
+  /** Nomes das outras categorias (para não repetir). */
+  outrosNomes: string[];
+  onSalvar: (dados: DadosCategoria) => void;
   onCancelar: () => void;
 }) {
-  const [nome, setNome] = useState('');
-  const [emoji, setEmoji] = useState('💜');
+  const [nome, setNome] = useState(inicial?.nome ?? '');
+  const [emoji, setEmoji] = useState(inicial?.emoji ?? '💜');
+  const [cor, setCor] = useState<string>(inicial?.cor ?? PALETA[0].cor);
+  const [personalizada, setPersonalizada] = useState(!PALETA.some(p => p.cor === cor));
+  const [erro, setErro] = useState('');
+  const titulo = inicial ? 'Editar categoria' : 'Nova categoria';
+
+  function salvar() {
+    const limpo = nome.trim();
+    const normal = (t: string) => t.trim().toLocaleLowerCase('pt-BR');
+    if (!limpo) return setErro('Dê um nome para a categoria.');
+    if (outrosNomes.some(n => normal(n) === normal(limpo))) return setErro('Já existe uma categoria com esse nome.');
+    onSalvar({ nome: limpo, emoji: emoji.trim() || '💜', cor });
+  }
+
+  const exemplo: Carta = { id: 'previa', categoriaId: 'previa', texto: 'Assim fica uma carta desta categoria', intensidade: 'leve', pontos: 1, ativa: true };
+  const previa: Categoria = { id: 'previa', nome: nome.trim() || 'Categoria', emoji: emoji.trim() || '💜', cor, ativa: true };
+
   return (
-    <form className="form-carta" onSubmit={e => { e.preventDefault(); if (nome.trim()) onSalvar(nome.trim(), emoji.trim() || '💜'); }}>
+    <form className="form-carta" aria-label={titulo} onSubmit={e => { e.preventDefault(); salvar(); }}>
       <label className="campo">
         <span>Nome da categoria</span>
-        <input value={nome} autoFocus onChange={e => setNome(e.target.value)} placeholder="Ex.: Lembranças" />
+        <input value={nome} autoFocus onChange={e => { setNome(e.target.value); setErro(''); }} placeholder="Ex.: Lembranças"
+          aria-invalid={erro !== ''} />
       </label>
+      {erro && <p className="campo__erro" role="alert">{erro}</p>}
       <label className="campo campo--curto">
         <span>Emoji</span>
         <input value={emoji} onChange={e => setEmoji(e.target.value)} maxLength={4} />
       </label>
+
+      <fieldset className="campo cores">
+        <legend>Cor</legend>
+        <div className="cores__lista">
+          {PALETA.map(p => (
+            <label key={p.cor} className="cor-amostra" title={p.nome}>
+              <input type="radio" name="cor" checked={!personalizada && cor === p.cor}
+                onChange={() => { setPersonalizada(false); setCor(p.cor); }} />
+              <span className="cor-amostra__bola" style={{ background: p.cor }} aria-hidden="true" />
+              <span className="visualmente-oculto">{p.nome}</span>
+            </label>
+          ))}
+          <label className="cor-amostra cor-amostra--personalizada">
+            <input type="radio" name="cor" checked={personalizada} onChange={() => setPersonalizada(true)} />
+            <span className="cor-amostra__bola" aria-hidden="true" />
+            <span className="visualmente-oculto">Personalizada</span>
+          </label>
+        </div>
+        {personalizada && (
+          <label className="cores__personalizada">
+            <input type="color" value={cor} aria-label="Escolher cor personalizada" onChange={e => setCor(e.target.value)} />
+            <span>{cor}</span>
+          </label>
+        )}
+      </fieldset>
+
+      <div className="categoria-previa" aria-label="Prévia da categoria" role="group">
+        <CartaView carta={exemplo} categoria={previa} revelada mostrarPontos={false} />
+      </div>
+
       <div className="form-carta__acoes">
         <Botao variante="fantasma" onClick={onCancelar}>Cancelar</Botao>
-        <Botao type="submit" disabled={!nome.trim()}>Criar categoria</Botao>
+        <Botao type="submit">{inicial ? 'Salvar categoria' : 'Criar categoria'}</Botao>
       </div>
     </form>
   );
@@ -274,6 +330,7 @@ export default function MinhasCartas() {
   const [filtro, setFiltro] = useState<Intensidade | 'todas'>('todas');
   const [editando, setEditando] = useState<Carta | null>(null);
   const [criandoCategoria, setCriandoCategoria] = useState(false);
+  const [editandoCategoria, setEditandoCategoria] = useState(false);
   const [colando, setColando] = useState(false);
 
   const categoria = categorias.find(c => c.id === selecionada) ?? categorias[0];
@@ -312,23 +369,26 @@ export default function MinhasCartas() {
             type="button"
             aria-selected={c.id === categoria?.id}
             className={`aba${c.ativa ? '' : ' esmaecida'}`}
-            onClick={() => { setSelecionada(c.id); setEditando(null); setColando(false); }}
+            onClick={() => { setSelecionada(c.id); setEditando(null); setColando(false); setEditandoCategoria(false); }}
           >
+            <span className="aba__cor" style={{ background: c.cor }} aria-hidden="true" />
             <span aria-hidden="true">{c.emoji}</span> {c.nome}
             <span className="aba__conta">{cartas.filter(x => x.categoriaId === c.id).length}</span>
           </button>
         ))}
-        <button type="button" className="aba aba--nova" onClick={() => setCriandoCategoria(true)}>
-          + Categoria
+        <button type="button" className="aba aba--nova"
+          onClick={() => { setCriandoCategoria(true); setEditandoCategoria(false); }}>
+          <span aria-hidden="true">+</span> Nova categoria
         </button>
       </div>
 
       {criandoCategoria && (
         <FormCategoria
+          outrosNomes={categorias.map(c => c.nome)}
           onCancelar={() => setCriandoCategoria(false)}
-          onSalvar={(nome, emoji) => {
+          onSalvar={dados => {
             const id = `cat-${novoId()}`;
-            salvarCategoria({ id, nome, emoji, cor: '#b99be0', ativa: true });
+            salvarCategoria({ id, ...dados, ativa: true });
             setSelecionada(id);
             setCriandoCategoria(false);
           }}
@@ -340,7 +400,22 @@ export default function MinhasCartas() {
           <div className="painel__linha">
             <Chave rotulo="Categoria ativa" ligado={categoria.ativa}
               onMudar={ativa => salvarCategoria({ ...categoria, ativa })} />
+            {!editandoCategoria && (
+              <button type="button" className="link" onClick={() => { setEditandoCategoria(true); setCriandoCategoria(false); }}>
+                Editar categoria
+              </button>
+            )}
           </div>
+
+          {editandoCategoria && (
+            <FormCategoria
+              key={categoria.id}
+              inicial={categoria}
+              outrosNomes={categorias.filter(c => c.id !== categoria.id).map(c => c.nome)}
+              onCancelar={() => setEditandoCategoria(false)}
+              onSalvar={dados => { salvarCategoria({ ...categoria, ...dados }); setEditandoCategoria(false); }}
+            />
+          )}
 
           <div className="pilulas pilulas--filtro" role="group" aria-label="Filtrar por nível">
             {(['todas', ...INTENSIDADES] as const).map(i => (
