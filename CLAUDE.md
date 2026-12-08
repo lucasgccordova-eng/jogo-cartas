@@ -11,6 +11,9 @@
 ## Decisões tomadas
 
 - Tarefa 1: não fazer o commit intermediário `chore: projeto vite` do Passo 1; só o commit do fim da tarefa (`feat: tipos, seed e deploy`).
+- Tarefa 4: a `tela` atual NÃO é persistida; o app sempre abre na Home, que mostra "Continuar partida" se houver partida salva (segue o design).
+- Modo aleatório sem cartas suficientes: `faltaram` traz `categoriaId: '*'` (aviso "Acabaram as cartas").
+- Sortear novamente desfaz os pontos do resultado da carta trocada; placar pode ficar negativo.
 
 ## Ambiente (Windows)
 

@@ -1,0 +1,112 @@
+import { create } from 'zustand';
+import { persist } from 'zustand/middleware';
+import * as motor from '../engine/partida';
+import { sortearVez, trocarCarta, type Faltou } from '../engine/sorteio';
+import { useConteudo } from './conteudo';
+import type { ConfigPartida, EstadoPartida, Favorito, Participante, Resultado } from '../types';
+
+export type Tela = 'home' | 'cartas' | 'nova' | 'partida' | 'passe' | 'fim';
+
+interface EstadoJogo {
+  tela: Tela; // não é persistida: o app sempre abre na Home
+  partida: EstadoPartida | null;
+  favoritos: Favorito[];
+  ultimosParticipantes: Participante[];
+  ultimaConfig: ConfigPartida | null;
+
+  ir(tela: Tela): void;
+  iniciar(config: ConfigPartida): void;
+  /** Sorteia as cartas da vez; ignorado se já houver cartas ou se não estiver jogando. */
+  sortear(): Faltou[];
+  revelar(indice: number): void;
+  registrarResultado(indice: number, resultado: Resultado): void;
+  /** "Sortear novamente" uma carta; false se não houver alternativa ou limite atingido. */
+  trocar(indice: number): boolean;
+  avancarVez(): void;
+  encerrar(): void;
+  pausar(): void;
+  continuar(): void;
+}
+
+type Dados = Pick<EstadoJogo, 'partida' | 'favoritos' | 'ultimosParticipantes' | 'ultimaConfig'>;
+
+export const useJogo = create<EstadoJogo>()(
+  persist(
+    (set, get) => {
+      /** Aplica uma função do motor na partida atual (se houver). */
+      const naPartida = (f: (p: EstadoPartida) => EstadoPartida) => {
+        const { partida } = get();
+        if (partida) set({ partida: f(partida) });
+      };
+
+      return {
+        tela: 'home',
+        partida: null,
+        favoritos: [],
+        ultimosParticipantes: [],
+        ultimaConfig: null,
+
+        ir: tela => set({ tela }),
+
+        iniciar: config => set({
+          partida: motor.iniciarPartida(config),
+          ultimaConfig: config,
+          ultimosParticipantes: config.participantes,
+          tela: 'passe',
+        }),
+
+        sortear: () => {
+          const { partida } = get();
+          if (!partida || partida.status !== 'jogando' || partida.cartasDaVez.length > 0) return [];
+          const r = sortearVez(
+            useConteudo.getState().cartas, partida.config, partida.historico, motor.participanteDaVez(partida));
+          set({ partida: motor.aplicarSorteio(partida, r.cartas) });
+          return r.faltaram;
+        },
+
+        revelar: indice => naPartida(p => motor.revelar(p, indice)),
+        registrarResultado: (indice, resultado) => naPartida(p => motor.registrarResultado(p, indice, resultado)),
+
+        trocar: indice => {
+          const { partida } = get();
+          if (!partida || !motor.podeSortearNovamente(partida)) return false;
+          const nova = trocarCarta(
+            useConteudo.getState().cartas, partida.config, partida.historico,
+            motor.participanteDaVez(partida), partida.cartasDaVez.map(x => x.carta), indice);
+          if (!nova) return false;
+          set({ partida: motor.trocarNaVez(partida, indice, nova) });
+          return true;
+        },
+
+        avancarVez: () => {
+          naPartida(motor.avancarVez);
+          set({ tela: get().partida?.status === 'terminada' ? 'fim' : 'passe' });
+        },
+        encerrar: () => {
+          naPartida(motor.encerrar);
+          set({ tela: 'fim' });
+        },
+        pausar: () => naPartida(motor.pausar),
+        continuar: () => naPartida(motor.continuar),
+      };
+    },
+    {
+      name: 'jogo',
+      version: 1,
+      partialize: (s): Dados => ({
+        partida: s.partida,
+        favoritos: s.favoritos,
+        ultimosParticipantes: s.ultimosParticipantes,
+        ultimaConfig: s.ultimaConfig,
+      }),
+      // Ao reabrir o app, uma partida que estava "jogando" volta pausada (cartas escondidas).
+      merge: (salvo, atual) => {
+        const dados = (salvo ?? {}) as Partial<Dados>;
+        const partida = dados.partida?.status === 'jogando'
+          ? { ...dados.partida, status: 'pausada' as const }
+          : dados.partida ?? null;
+        return { ...atual, ...dados, partida, tela: 'home' };
+      },
+    },
+  ),
+);
