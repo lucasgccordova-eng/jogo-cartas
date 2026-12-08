@@ -16,6 +16,9 @@ interface EstadoConteudo {
   /** Texto especial mostrado na tela de fim de jogo ('' = nenhum). */
   mensagemFinal: string;
   salvarMensagemFinal(texto: string): void;
+  /** Quando o último backup foi baixado (ISO), ou null se nunca. */
+  ultimoBackup: string | null;
+  marcarBackup(quando: string): void;
 }
 
 /** Cria ou substitui pelo id. */
@@ -43,6 +46,8 @@ export const useConteudo = create<EstadoConteudo>()(
       substituirTudo: (categorias, cartas) => set({ categorias, cartas }),
       mensagemFinal: '',
       salvarMensagemFinal: mensagemFinal => set({ mensagemFinal }),
+      ultimoBackup: null,
+      marcarBackup: ultimoBackup => set({ ultimoBackup }),
     }),
     { name: 'conteudo', version: 1 },
   ),

@@ -1,4 +1,6 @@
 import { Botao } from '../components/ui';
+import { lembreteBackup } from '../lib/lembrete';
+import { useConteudo } from '../store/conteudo';
 import { useJogo } from '../store/jogo';
 
 export default function Home() {
@@ -8,6 +10,7 @@ export default function Home() {
   const abrirFavorito = useJogo(s => s.abrirFavorito);
   const apagarFavorito = useJogo(s => s.apagarFavorito);
   const temPartida = partida !== null && partida.status !== 'terminada';
+  const backup = lembreteBackup(useConteudo(s => s.ultimoBackup));
 
   return (
     <main className="tela tela--home">
@@ -31,6 +34,10 @@ export default function Home() {
         </Botao>
         <Botao variante="fantasma" onClick={() => ir('cartas')}>Minhas cartas</Botao>
       </nav>
+
+      {backup.atrasado && (
+        <p className="home__lembrete">{backup.texto} Baixe um em Minhas cartas para não perder nada.</p>
+      )}
 
       {favoritos.length > 0 && (
         <section className="favoritos" aria-label="Favoritos">

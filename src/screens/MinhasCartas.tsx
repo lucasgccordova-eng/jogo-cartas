@@ -3,6 +3,7 @@ import { Botao, Chave, Contador, NOMES_INTENSIDADE } from '../components/ui';
 import { PONTOS_PADRAO } from '../data/seed';
 import { exportarConteudo, importarConteudo } from '../lib/backup';
 import { cartasDoTexto } from '../lib/colar';
+import { lembreteBackup } from '../lib/lembrete';
 import { novoId } from '../lib/random';
 import { useConteudo } from '../store/conteudo';
 import { useJogo } from '../store/jogo';
@@ -20,9 +21,11 @@ function baixarArquivo(nome: string, conteudo: string) {
 }
 
 /** Exportar e importar as cartas (backup e troca de temas). */
-function Backup({ categorias, cartas, onSubstituir }: {
+function Backup({ categorias, cartas, ultimoBackup, onBaixado, onSubstituir }: {
   categorias: Categoria[];
   cartas: Carta[];
+  ultimoBackup: string | null;
+  onBaixado: (quando: string) => void;
   onSubstituir: (categorias: Categoria[], cartas: Carta[]) => void;
 }) {
   const [importado, setImportado] = useState<{ categorias: Categoria[]; cartas: Carta[]; arquivo: string } | null>(null);
@@ -44,12 +47,15 @@ function Backup({ categorias, cartas, onSubstituir }: {
   function baixar() {
     const hoje = new Date().toISOString().slice(0, 10);
     baixarArquivo(`cartas-backup-${hoje}.json`, exportarConteudo(categorias, cartas));
+    onBaixado(new Date().toISOString());
   }
+  const lembrete = lembreteBackup(ultimoBackup);
 
   return (
     <section className="backup" aria-label="Backup">
       <h2 className="backup__titulo">Backup e temas</h2>
       <p className="backup__dica">Baixe um arquivo com todas as cartas, ou importe um para trocar o tema.</p>
+      <p className={`backup__ultimo${lembrete.atrasado ? ' backup__ultimo--atrasado' : ''}`}>{lembrete.texto}</p>
       <div className="backup__botoes">
         <Botao variante="secundario" onClick={baixar}>Baixar backup</Botao>
         <label className="botao botao--secundario backup__importar">
@@ -216,7 +222,7 @@ function FormCategoria({ onSalvar, onCancelar }: {
 export default function MinhasCartas() {
   const {
     categorias, cartas, salvarCategoria, apagarCategoria, salvarCarta, apagarCarta, alternarCarta, substituirTudo,
-    mensagemFinal, salvarMensagemFinal,
+    mensagemFinal, salvarMensagemFinal, ultimoBackup, marcarBackup,
   } = useConteudo();
   const ir = useJogo(s => s.ir);
 
@@ -359,7 +365,8 @@ export default function MinhasCartas() {
 
       <MensagemFinal texto={mensagemFinal} onMudar={salvarMensagemFinal} />
 
-      <Backup categorias={categorias} cartas={cartas} onSubstituir={(novasCategorias, novasCartas) => {
+      <Backup categorias={categorias} cartas={cartas} ultimoBackup={ultimoBackup} onBaixado={marcarBackup}
+        onSubstituir={(novasCategorias, novasCartas) => {
         substituirTudo(novasCategorias, novasCartas);
         setSelecionada(novasCategorias[0]?.id ?? '');
         setEditando(null);

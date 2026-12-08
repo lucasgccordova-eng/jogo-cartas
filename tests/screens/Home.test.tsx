@@ -2,6 +2,7 @@ import { beforeEach, expect, test } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
 import Home from '../../src/screens/Home';
 import { useJogo } from '../../src/store/jogo';
+import { useConteudo } from '../../src/store/conteudo';
 import { iniciarPartida, encerrar, pausar } from '../../src/engine/partida';
 import type { ConfigPartida } from '../../src/types';
 
@@ -40,4 +41,16 @@ test('a Home lista os favoritos e tocar em um abre a nova partida', () => {
   render(<Home />);
   fireEvent.click(screen.getByRole('button', { name: 'Noite picante' }));
   expect(useJogo.getState().tela).toBe('nova');
+});
+
+test('a Home lembra do backup quando faz 7 dias ou mais', () => {
+  const oitoDias = new Date(Date.now() - 8 * 24 * 60 * 60 * 1000).toISOString();
+  useConteudo.setState({ ultimoBackup: oitoDias });
+  const { unmount } = render(<Home />);
+  expect(screen.getByText(/Seu último backup foi há 8 dias/)).toBeInTheDocument();
+  unmount();
+
+  useConteudo.setState({ ultimoBackup: new Date().toISOString() });
+  render(<Home />);
+  expect(screen.queryByText(/último backup/)).toBeNull();
 });

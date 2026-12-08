@@ -443,6 +443,12 @@ button.carta { cursor: pointer; }
 .backup { display: flex; flex-direction: column; gap: 12px; margin-top: 16px; padding-top: 20px; border-top: 1px solid rgba(185, 155, 224, .15); }
 .backup__titulo { font-size: 20px; }
 .backup__dica { margin: 0; color: var(--lilas); font-size: 15px; }
+.backup__ultimo { margin: 0; font-size: 15px; font-weight: 600; }
+.backup__ultimo--atrasado { color: var(--acento); }
+.home__lembrete {
+  margin: 0; padding: 12px 16px; border-radius: var(--raio-m);
+  background: rgba(255, 143, 192, .12); color: var(--acento); font-size: 15px; text-align: center;
+}
 .backup__botoes { display: flex; gap: 10px; flex-wrap: wrap; }
 .backup__importar { display: inline-flex; align-items: center; }
 .escondido { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; pointer-events: none; }

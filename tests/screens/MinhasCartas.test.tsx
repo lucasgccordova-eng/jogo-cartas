@@ -1,4 +1,4 @@
-import { beforeEach, expect, test } from 'vitest';
+import { beforeEach, expect, test, vi } from 'vitest';
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import MinhasCartas from '../../src/screens/MinhasCartas';
 import { useConteudo } from '../../src/store/conteudo';
@@ -77,4 +77,16 @@ test('escrever a mensagem do fim de jogo salva no conteúdo', () => {
   render(<MinhasCartas />);
   fireEvent.change(screen.getByLabelText('Mensagem do fim de jogo'), { target: { value: 'Feliz 1 ano 💜' } });
   expect(useConteudo.getState().mensagemFinal).toBe('Feliz 1 ano 💜');
+});
+
+test('baixar backup guarda a data e a seção mostra quando foi o último', () => {
+  useConteudo.setState({ ultimoBackup: null });
+  URL.createObjectURL = vi.fn(() => 'blob:x');
+  URL.revokeObjectURL = vi.fn();
+  render(<MinhasCartas />);
+  expect(screen.getByText('Você ainda não fez nenhum backup.')).toBeInTheDocument();
+
+  fireEvent.click(screen.getByRole('button', { name: 'Baixar backup' }));
+  expect(useConteudo.getState().ultimoBackup).not.toBeNull();
+  expect(screen.getByText('Seu último backup foi hoje.')).toBeInTheDocument();
 });
