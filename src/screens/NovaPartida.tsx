@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { Botao, Chave, Contador, NOMES_INTENSIDADE } from '../components/ui';
 import { validarConfig } from '../engine/validacao';
 import { useShake } from '../hooks/useShake';
@@ -79,11 +79,17 @@ function Bloco({ titulo, children }: { titulo?: string; children: ReactNode }) {
 export default function NovaPartida() {
   const categorias = useConteudo(s => s.categorias);
   const cartas = useConteudo(s => s.cartas);
-  const { ultimaConfig, ultimosParticipantes, iniciar, ir } = useJogo();
+  const { ultimaConfig, ultimosParticipantes, favoritoAberto, iniciar, ir, salvarFavorito } = useJogo();
 
-  const [config, setConfig] = useState(() => configInicial(ultimaConfig, ultimosParticipantes, categorias));
-  const [passo, setPasso] = useState(0);
+  // Favorito escolhido na Home: abre direto no resumo, com as pessoas do favorito.
+  const [config, setConfig] = useState(() => favoritoAberto
+    ? configInicial(favoritoAberto, favoritoAberto.participantes, categorias)
+    : configInicial(ultimaConfig, ultimosParticipantes, categorias));
+  const [passo, setPasso] = useState(() => (favoritoAberto ? PASSOS.length - 1 : 0));
+  useEffect(() => { useJogo.setState({ favoritoAberto: null }); }, []);
   const [nome, setNome] = useState('');
+  const [nomeFavorito, setNomeFavorito] = useState<string | null>(null); // null = formulário fechado
+  const [favoritoSalvo, setFavoritoSalvo] = useState(false);
 
   const mudar = (parcial: Partial<ConfigPartida>) => setConfig(c => ({ ...c, ...parcial }));
   const erros = validarConfig(config, cartas);
@@ -265,6 +271,27 @@ export default function NovaPartida() {
         <dt>Pontos</dt>
         <dd>{config.pontuacao.ativa ? 'Valendo' : 'Só diversão'}</dd>
       </dl>
+
+      {nomeFavorito === null ? (
+        favoritoSalvo
+          ? <p className="dica-chacoalhar">Salvo nos favoritos 💜</p>
+          : <Botao variante="secundario" onClick={() => setNomeFavorito('')}>Salvar como favorito</Botao>
+      ) : (
+        <form className="linha-nome" onSubmit={e => {
+          e.preventDefault();
+          if (!nomeFavorito.trim()) return;
+          salvarFavorito(nomeFavorito.trim(), config);
+          setNomeFavorito(null);
+          setFavoritoSalvo(true);
+        }}>
+          <label className="campo linha-nome__campo">
+            <span>Nome do favorito</span>
+            <input value={nomeFavorito} autoFocus placeholder="Ex.: Noite de sexta"
+              onChange={e => setNomeFavorito(e.target.value)} />
+          </label>
+          <Botao type="submit" disabled={!nomeFavorito.trim()}>Salvar</Botao>
+        </form>
+      )}
     </Bloco>,
   ];
 

@@ -1,5 +1,5 @@
 import { beforeEach, expect, test } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import Home from '../../src/screens/Home';
 import { useJogo } from '../../src/store/jogo';
 import { iniciarPartida, encerrar, pausar } from '../../src/engine/partida';
@@ -33,4 +33,11 @@ test('Continuar partida aparece só com partida não terminada', () => {
   useJogo.setState({ partida: encerrar(iniciarPartida(config)) });
   render(<Home />);
   expect(screen.queryByRole('button', { name: /Continuar partida/ })).toBeNull();
+});
+
+test('a Home lista os favoritos e tocar em um abre a nova partida', () => {
+  useJogo.getState().salvarFavorito('Noite picante', config);
+  render(<Home />);
+  fireEvent.click(screen.getByRole('button', { name: 'Noite picante' }));
+  expect(useJogo.getState().tela).toBe('nova');
 });

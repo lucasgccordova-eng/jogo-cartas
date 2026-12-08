@@ -4,6 +4,9 @@ import { useJogo } from '../store/jogo';
 export default function Home() {
   const partida = useJogo(s => s.partida);
   const ir = useJogo(s => s.ir);
+  const favoritos = useJogo(s => s.favoritos);
+  const abrirFavorito = useJogo(s => s.abrirFavorito);
+  const apagarFavorito = useJogo(s => s.apagarFavorito);
   const temPartida = partida !== null && partida.status !== 'terminada';
 
   return (
@@ -28,6 +31,23 @@ export default function Home() {
         </Botao>
         <Botao variante="fantasma" onClick={() => ir('cartas')}>Minhas cartas</Botao>
       </nav>
+
+      {favoritos.length > 0 && (
+        <section className="favoritos" aria-label="Favoritos">
+          <h2 className="favoritos__titulo">Favoritos</h2>
+          <ul className="favoritos__lista">
+            {favoritos.map(f => (
+              <li key={f.id} className="favoritos__item">
+                <button type="button" className="favoritos__abrir" onClick={() => abrirFavorito(f.id)}>
+                  <span aria-hidden="true">⭐</span> {f.nome}
+                </button>
+                <button type="button" className="icone icone--perigo" aria-label={`Apagar favorito ${f.nome}`}
+                  onClick={() => { if (window.confirm(`Apagar o favorito "${f.nome}"?`)) apagarFavorito(f.id); }}>✕</button>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
     </main>
   );
 }

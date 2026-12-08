@@ -423,3 +423,13 @@ button.carta { cursor: pointer; }
   .festa { display: none; }
   .toast { animation: none; }
 }
+
+/* ---------- Favoritos (Home) ---------- */
+.favoritos { display: flex; flex-direction: column; gap: 10px; }
+.favoritos__titulo { font-size: 18px; color: var(--lilas); font-weight: 500; }
+.favoritos__lista { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.favoritos__item { display: flex; align-items: center; gap: 4px; background: var(--ameixa); border-radius: var(--raio-m); padding-right: 6px; }
+.favoritos__abrir {
+  flex: 1; text-align: left; border: 0; background: none; cursor: pointer;
+  padding: 14px 16px; font-size: 17px; font-weight: 500;
+}

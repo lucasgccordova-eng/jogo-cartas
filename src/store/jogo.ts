@@ -2,6 +2,7 @@ import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import * as motor from '../engine/partida';
 import { sortearVez, trocarCarta, type Faltou } from '../engine/sorteio';
+import { novoId } from '../lib/random';
 import { useConteudo } from './conteudo';
 import type { ConfigPartida, EstadoPartida, Favorito, Participante, Resultado } from '../types';
 
@@ -13,8 +14,16 @@ interface EstadoJogo {
   favoritos: Favorito[];
   ultimosParticipantes: Participante[];
   ultimaConfig: ConfigPartida | null;
+  /** Favorito escolhido na Home, a abrir no resumo da Nova Partida (não é persistido). */
+  favoritoAberto: ConfigPartida | null;
 
   ir(tela: Tela): void;
+  salvarFavorito(nome: string, config: ConfigPartida): void;
+  apagarFavorito(id: string): void;
+  /** Config do favorito, ou null se ele não existe mais. Nunca lança erro. */
+  carregarFavorito(id: string): ConfigPartida | null;
+  /** Abre a Nova Partida direto no resumo com a config do favorito. */
+  abrirFavorito(id: string): void;
   iniciar(config: ConfigPartida): void;
   /** Sorteia as cartas da vez; ignorado se já houver cartas ou se não estiver jogando. */
   sortear(): Faltou[];
@@ -46,8 +55,18 @@ export const useJogo = create<EstadoJogo>()(
         favoritos: [],
         ultimosParticipantes: [],
         ultimaConfig: null,
+        favoritoAberto: null,
 
         ir: tela => set({ tela }),
+
+        salvarFavorito: (nome, config) =>
+          set(s => ({ favoritos: [...s.favoritos, { id: novoId(), nome, config }] })),
+        apagarFavorito: id => set(s => ({ favoritos: s.favoritos.filter(f => f.id !== id) })),
+        carregarFavorito: id => get().favoritos.find(f => f.id === id)?.config ?? null,
+        abrirFavorito: id => {
+          const config = get().carregarFavorito(id);
+          if (config) set({ favoritoAberto: config, tela: 'nova' });
+        },
 
         iniciar: config => set({
           partida: motor.iniciarPartida(config),
@@ -107,7 +126,7 @@ export const useJogo = create<EstadoJogo>()(
         const partida = dados.partida?.status === 'jogando'
           ? { ...dados.partida, status: 'pausada' as const }
           : dados.partida ?? null;
-        return { ...atual, ...dados, partida, tela: 'home' };
+        return { ...atual, ...dados, partida, tela: 'home', favoritoAberto: null };
       },
     },
   ),

@@ -68,3 +68,28 @@ test('Começar com config válida cria partida e vai para a tela passe', () => {
   expect(tela).toBe('passe');
   expect(partida?.ordemTurnos).toEqual(['a', 'b']);
 });
+
+test('abrir um favorito vai direto pro resumo; se faltar alguém, Começar pede revisão', () => {
+  useJogo.getState().salvarFavorito('Só eu', {
+    participantes: [A], ordem: 'manual', rodadas: 3, categoriasAtivas: ['cat-desafios'], intensidades: ['leve'],
+    porVez: { tipo: 'aleatorio', quantidade: 1 }, revelacao: 'lote', repetirMesmaPessoa: true, repetirEntrePessoas: true,
+    sortearNovamente: { ativo: false, limitePorVez: 1 }, pontuacao: { ativa: false, aoRecusar: 'nada' },
+  });
+  useJogo.getState().abrirFavorito(useJogo.getState().favoritos[0].id);
+  render(<NovaPartida />);
+  expect(screen.getByRole('heading', { name: 'Resumo' })).toBeInTheDocument();
+  expect(screen.getByRole('button', { name: 'Começar' })).toBeDisabled();
+  expect(screen.getByText('Adicione pelo menos 2 participantes.')).toBeInTheDocument();
+});
+
+test('no resumo, "Salvar como favorito" guarda a configuração com o nome dado', () => {
+  comParticipantes([A, B]);
+  render(<NovaPartida />);
+  irParaPasso(5);
+  fireEvent.click(screen.getByRole('button', { name: 'Salvar como favorito' }));
+  fireEvent.change(screen.getByLabelText('Nome do favorito'), { target: { value: 'Noite de sexta' } });
+  fireEvent.click(screen.getByRole('button', { name: 'Salvar' }));
+  const [favorito] = useJogo.getState().favoritos;
+  expect(favorito.nome).toBe('Noite de sexta');
+  expect(favorito.config.participantes).toEqual([A, B]);
+});
