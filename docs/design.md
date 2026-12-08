@@ -217,3 +217,30 @@ Esboço da tela de partida:
 - Limiar exato do chacoalhar (calibrar no aparelho).
 - Biblioteca de arrastar para ordenar (ou setas ↑↓ se for mais rápido).
 - Textos de interface e microanimações.
+
+## 14. Novidades pós-aniversário
+
+Prompts em `docs/prompts-parte-2.md` (13 a 22). Desenvolvidas no branch `novidades/parte-2`; só vão para a `main` no fim, depois de conferidas no celular.
+
+- **4. {outro} e {eu} nas cartas** — no sorteio, `{eu}` vira quem joga e `{outro}` outra pessoa (sempre a mesma dentro da carta); o texto fica gravado em `textoFinal` e não muda ao pausar.
+- **5. Cronômetro nos desafios** — carta pode ter `tempoSegundos`; contagem pelo relógio real, pausa junto com a partida, vibra no fim.
+- **6. Memórias da noite** — o histórico passa a guardar rodada, quem jogou, categoria, texto e resultado; no fim dá para compartilhar ou guardar (até 50 noites).
+- **7. Editar categoria e escolher a cor** — nome, emoji e cor (10 prontas + personalizada), texto legível pelo contraste; a cor da categoria fica no selo, a do nível no brilho.
+- **8. Temas prontos para importar** — Natal, Viagem e Festa com amigos (sem picante), no formato do backup; adicionar às cartas ou substituir tudo.
+- **9. Sons opcionais** — desligados por padrão, gerados com Web Audio (sem arquivos), numa tela de Configurações.
+
+### O que muda no código
+
+- `types.ts`: `Carta.tempoSegundos?`; `CartaDaVez.textoFinal`; `Historico` ganha `rodada`, `nome`, `categoria` (nome + emoji) e `textoFinal`; tipos novos `Memoria`, `Tema` e `Preferencias`.
+- Motor: `aplicarSorteio` e `trocarNaVez` preenchem `textoFinal` (`engine/marcadores.ts`); `avancarVez` grava o histórico completo. `sortearVez` e `trocarCarta` não mudam (só usam `cartaId` e `participanteId`).
+- Telas: `CartaView` mostra `textoFinal`; editor de carta (dica, prévia, tempo); editor de categoria; telas novas Temas, Memórias e Configurações.
+- Backup: `importarConteudo` aceita `tempoSegundos` opcional; o formato continua `versao: 1`.
+- Stores novos com chaves próprias: `memorias` e `preferencias`. `conteudo` ganha `temasImportados`.
+
+### Migração dos dados salvos
+
+- `conteudo`: só campos opcionais ou novos com valor padrão; o merge do Zustand mantém o que está salvo e completa o resto. Não precisa de migração.
+- `jogo`: passa de `version: 1` para `2` com `migrate`, sem apagar nada:
+  - cartas da vez sem `textoFinal` recebem o `texto` da própria cópia da carta;
+  - histórico antigo: `nome` vem dos participantes da config; `rodada` é recontada pela ordem dos turnos; `textoFinal` e `categoria` vêm do conteúdo atual se a carta ainda existir, senão ficam como "(carta antiga)".
+  - Partidas e favoritos continuam funcionando; teste com um estado v1 salvo antes de trocar.
