@@ -1,6 +1,6 @@
 import { embaralhar } from '../lib/random';
 import { preencherMarcadores } from './marcadores';
-import type { Carta, CartaDaVez, ConfigPartida, EstadoPartida, Resultado, Rng } from '../types';
+import type { Carta, CartaDaVez, Categoria, ConfigPartida, EstadoPartida, Historico, Resultado, Rng } from '../types';
 
 export function iniciarPartida(config: ConfigPartida, rng: Rng = Math.random): EstadoPartida {
   const ids = config.participantes.map(p => p.id);
@@ -87,12 +87,23 @@ export function trocarNaVez(estado: EstadoPartida, indice: number, nova: Carta, 
   };
 }
 
-export function avancarVez(estado: EstadoPartida): EstadoPartida {
+/** Registro de uma carta jogada, com cópias de tudo o que as memórias da noite mostram. */
+function paraHistorico(estado: EstadoPartida, item: CartaDaVez, categorias: Categoria[]): Historico {
   const participanteId = participanteDaVez(estado);
-  const historico = [
-    ...estado.historico,
-    ...estado.cartasDaVez.map(x => ({ participanteId, cartaId: x.carta.id, resultado: x.resultado })),
-  ];
+  const categoria = categorias.find(c => c.id === item.carta.categoriaId);
+  return {
+    participanteId,
+    cartaId: item.carta.id,
+    resultado: item.resultado,
+    rodada: estado.rodadaAtual,
+    nome: estado.config.participantes.find(p => p.id === participanteId)?.nome ?? '',
+    categoria: categoria ? { nome: categoria.nome, emoji: categoria.emoji } : { nome: '', emoji: '🃏' },
+    textoFinal: item.textoFinal,
+  };
+}
+
+export function avancarVez(estado: EstadoPartida, categorias: Categoria[] = []): EstadoPartida {
+  const historico = [...estado.historico, ...estado.cartasDaVez.map(x => paraHistorico(estado, x, categorias))];
   const base = { ...estado, historico, cartasDaVez: [], sorteiosNovamenteUsados: 0 };
 
   const proxima = estado.vezAtual + 1;
@@ -108,8 +119,10 @@ export function permitirRepeticao(estado: EstadoPartida): EstadoPartida {
   return { ...estado, config: { ...estado.config, repetirMesmaPessoa: true, repetirEntrePessoas: true } };
 }
 
-export function encerrar(estado: EstadoPartida): EstadoPartida {
-  return { ...estado, status: 'terminada' };
+/** Termina a partida; cartas já viradas na mesa contam como jogadas. */
+export function encerrar(estado: EstadoPartida, categorias: Categoria[] = []): EstadoPartida {
+  const viradas = estado.cartasDaVez.filter(x => x.revelada).map(x => paraHistorico(estado, x, categorias));
+  return { ...estado, historico: [...estado.historico, ...viradas], cartasDaVez: [], status: 'terminada' };
 }
 
 export function pausar(estado: EstadoPartida): EstadoPartida {

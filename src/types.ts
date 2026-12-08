@@ -53,6 +53,11 @@ export type Historico = {
   participanteId: string;
   cartaId: string;
   resultado?: Resultado;
+  // Para as memórias da noite (cópias: sobrevivem a edição/remoção da carta e da categoria).
+  rodada: number;
+  nome: string;
+  categoria: { nome: string; emoji: string };
+  textoFinal: string;
 };
 
 export interface CartaDaVez {
@@ -72,4 +77,21 @@ export interface EstadoPartida {
   historico: Historico[];
   placar: Record<string, number>;
   status: 'jogando' | 'pausada' | 'terminada';
+}
+
+export interface CartaDaMemoria {
+  rodada: number;
+  nome: string;
+  categoria: { nome: string; emoji: string };
+  texto: string;
+  resultado?: Resultado;
+}
+
+/** Uma noite guardada: cópia de tudo, não depende das cartas nem da partida. */
+export interface Memoria {
+  id: string;
+  data: string; // ISO
+  participantes: string[];
+  placar: { nome: string; pontos: number }[] | null; // null = jogaram sem pontuação
+  cartas: CartaDaMemoria[];
 }

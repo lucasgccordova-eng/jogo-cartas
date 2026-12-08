@@ -240,7 +240,7 @@ Prompts em `docs/prompts-parte-2.md` (13 a 22). Desenvolvidas no branch `novidad
 ### Migração dos dados salvos
 
 - `conteudo`: só campos opcionais ou novos com valor padrão; o merge do Zustand mantém o que está salvo e completa o resto. Não precisa de migração.
-- `jogo`: passa de `version: 1` para `2` com `migrate`, sem apagar nada:
-  - cartas da vez sem `textoFinal` recebem o `texto` da própria cópia da carta;
-  - histórico antigo: `nome` vem dos participantes da config; `rodada` é recontada pela ordem dos turnos; `textoFinal` e `categoria` vêm do conteúdo atual se a carta ainda existir, senão ficam como "(carta antiga)".
+- `jogo`: passa de `version: 1` para `3` com `migrate`, sem apagar nada:
+  - v2 (Prompt 14): cartas da vez sem `textoFinal` recebem o `texto` da própria cópia da carta;
+  - v3 (Prompt 16): histórico antigo: `nome` vem dos participantes da config; `rodada` é recontada pela ordem dos turnos; `textoFinal` e `categoria` vêm do conteúdo atual se a carta ainda existir, senão ficam como "(carta antiga)".
   - Partidas e favoritos continuam funcionando; teste com um estado v1 salvo antes de trocar.

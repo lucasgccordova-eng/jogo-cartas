@@ -620,3 +620,37 @@ button.carta { cursor: pointer; }
     box-shadow: 0 0 0 1px var(--borda-sutil), 0 30px 80px rgb(0 0 0 / .5);
   }
 }
+
+/* ---------- Memórias da noite ---------- */
+.tela--memorias { gap: var(--e-4); }
+.memoria { display: flex; flex-direction: column; gap: var(--e-4); }
+.memoria__cabeca {
+  margin: 0; display: flex; flex-direction: column; gap: var(--e-1);
+  font-family: var(--fonte-mao); font-size: var(--t-xl); color: var(--carta);
+}
+.memoria__cabeca span + span { font-family: var(--fonte); font-size: var(--t-m); color: var(--lilas); }
+.memoria__placar { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--e-2); }
+.memoria__placar li {
+  display: flex; gap: var(--e-2); align-items: baseline;
+  padding: 8px 14px; border-radius: var(--raio-p); background: var(--ameixa);
+}
+.memoria__rodada-titulo { margin: 0 0 var(--e-2); font-size: var(--t-m); font-weight: 600; color: var(--lilas); }
+.memoria__cartas { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--e-2); }
+.memoria__carta {
+  display: flex; gap: var(--e-3); align-items: flex-start;
+  padding: 12px 14px; border-radius: var(--raio-m); background: var(--ameixa);
+}
+.memoria__resultado { font-size: var(--t-l); line-height: 1.2; }
+.memoria__quem { font-size: var(--t-xs); color: var(--lilas); }
+.memoria__texto { margin: 2px 0 0; font-size: var(--t-m); }
+.memoria__acoes { display: flex; flex-direction: column; gap: var(--e-3); margin-top: auto; }
+.memoria__aviso { margin: 0; text-align: center; color: var(--carta); font-size: var(--t-s); }
+.memorias__lista { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--e-2); }
+.memorias__item {
+  width: 100%; min-height: 64px; display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
+  padding: 12px 16px; border: 0; border-radius: var(--raio-m); cursor: pointer;
+  background: var(--ameixa); color: var(--texto); font: inherit; text-align: left;
+}
+.memorias__item strong { font-size: var(--t-m); }
+.memorias__item span { font-size: var(--t-s); color: var(--lilas); }
+.memorias__item:focus-visible { outline: 3px solid var(--lilas); outline-offset: 2px; }

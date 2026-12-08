@@ -85,3 +85,17 @@ test('partida salva na versão 1 (sem textoFinal) é migrada sem perder nada', a
   p.cartasDaVez.forEach(x => expect(x.textoFinal).toBe(x.carta.texto));
   expect(useJogo.getState().ultimaConfig).toEqual(config);
 });
+
+test('partida salva na versão 2 (histórico só com ids) é migrada com o histórico completo', async () => {
+  useJogo.getState().iniciar(config);
+  const atual = JSON.parse(localStorage.getItem('jogo')!);
+  const carta = CARTAS_EXEMPLO[0];
+  const partida = { ...atual.state.partida, historico: [{ participanteId: 'a', cartaId: carta.id, resultado: 'cumpriu' }] };
+  useJogo.setState(useJogo.getInitialState(), true);
+  localStorage.setItem('jogo', JSON.stringify({ version: 2, state: { ...atual.state, partida } }));
+  await useJogo.persist.rehydrate();
+
+  expect(useJogo.getState().partida!.historico[0]).toMatchObject({
+    participanteId: 'a', cartaId: carta.id, resultado: 'cumpriu', rodada: 1, nome: 'A', textoFinal: carta.texto,
+  });
+});

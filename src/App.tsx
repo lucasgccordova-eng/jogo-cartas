@@ -3,6 +3,7 @@ import { useWakeLock } from './hooks/useWakeLock';
 import { Abertura, Jogos } from './screens/Abertura';
 import FimDeJogo from './screens/FimDeJogo';
 import Home from './screens/Home';
+import Memorias from './screens/Memorias';
 import MinhasCartas from './screens/MinhasCartas';
 import NovaPartida from './screens/NovaPartida';
 import Partida from './screens/Partida';
@@ -32,6 +33,7 @@ export default function App() {
     case 'passe': return <PasseCelular />;
     case 'partida': return <Partida />;
     case 'fim': return <FimDeJogo />;
+    case 'memorias': return <Memorias />;
     default: return <Home />;
   }
 }

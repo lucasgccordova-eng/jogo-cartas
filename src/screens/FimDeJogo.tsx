@@ -1,10 +1,40 @@
+import { useState } from 'react';
+import CompartilharMemoria from '../components/CompartilharMemoria';
+import MemoriaView from '../components/MemoriaView';
 import { Botao } from '../components/ui';
+import { juntarNomes, montarMemoria } from '../lib/memorias';
 import { useConteudo } from '../store/conteudo';
 import { useJogo } from '../store/jogo';
+import { LIMITE_MEMORIAS, useMemorias } from '../store/memorias';
+import type { EstadoPartida } from '../types';
 
-/** "A", "A e B", "A, B e C". */
-function juntarNomes(nomes: string[]): string {
-  return nomes.length <= 1 ? nomes.join('') : `${nomes.slice(0, -1).join(', ')} e ${nomes[nomes.length - 1]}`;
+/** As memórias da partida que acabou: ver, compartilhar e guardar. */
+function MemoriasDaNoite({ partida, onVoltar }: { partida: EstadoPartida; onVoltar: () => void }) {
+  const [memoria] = useState(() => montarMemoria(partida));
+  const guardar = useMemorias(s => s.guardar);
+  const guardada = useMemorias(s => s.memorias.some(m => m.id === memoria.id));
+  const [cheio, setCheio] = useState(false);
+
+  return (
+    <main className="tela tela--memorias">
+      <header className="barra">
+        <Botao variante="fantasma" onClick={onVoltar} aria-label="Voltar para o fim de jogo">‹ Voltar</Botao>
+        <h1 className="barra__titulo">Memórias da noite</h1>
+      </header>
+      <MemoriaView memoria={memoria} />
+      {cheio && (
+        <p className="memoria__aviso" role="status">
+          Você já tem {LIMITE_MEMORIAS} noites guardadas. Apague alguma em Memórias para guardar esta.
+        </p>
+      )}
+      <nav className="memoria__acoes">
+        <CompartilharMemoria memoria={memoria} />
+        <Botao variante="secundario" disabled={guardada} onClick={() => setCheio(!guardar(memoria))}>
+          {guardada ? 'Guardada' : 'Guardar'}
+        </Botao>
+      </nav>
+    </main>
+  );
 }
 
 const CORACOES = ['💜', '💗', '✨', '💜', '💖', '✨', '💜', '💗', '💖', '✨', '💜', '💗'];
@@ -13,6 +43,7 @@ export default function FimDeJogo() {
   const { partida, ultimaConfig, iniciar, ir } = useJogo();
   const config = ultimaConfig ?? partida?.config;
   const mensagemFinal = useConteudo(s => s.mensagemFinal.trim());
+  const [vendoMemorias, setVendoMemorias] = useState(false);
 
   const comPontos = partida?.config.pontuacao.ativa ?? false;
   // Encerrada sem nenhuma carta jogada: não tem o que comemorar.
@@ -27,6 +58,10 @@ export default function FimDeJogo() {
   const frase = vencedores.length > 1
     ? `Empate! ${juntarNomes(vencedores)} venceram!`
     : `${vencedores[0]} venceu!`;
+
+  if (vendoMemorias && partida) {
+    return <MemoriasDaNoite partida={partida} onVoltar={() => setVendoMemorias(false)} />;
+  }
 
   return (
     <main className="tela tela--fim">
@@ -64,6 +99,9 @@ export default function FimDeJogo() {
       <nav className="home__acoes">
         {config && (
           <Botao grande onClick={() => iniciar(config)}>Jogar de novo</Botao>
+        )}
+        {jogou && partida && partida.historico.length > 0 && (
+          <Botao variante="secundario" onClick={() => setVendoMemorias(true)}>Ver memórias da noite</Botao>
         )}
         <Botao variante="fantasma" onClick={() => ir('home')}>Início</Botao>
       </nav>

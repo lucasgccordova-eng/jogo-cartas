@@ -4,9 +4,10 @@ import * as motor from '../engine/partida';
 import { sortearVez, trocarCarta, type Faltou } from '../engine/sorteio';
 import { novoId } from '../lib/random';
 import { useConteudo } from './conteudo';
+import { completarHistorico } from './migracao';
 import type { ConfigPartida, EstadoPartida, Favorito, Participante, Resultado } from '../types';
 
-export type Tela = 'abertura' | 'jogos' | 'home' | 'cartas' | 'nova' | 'partida' | 'passe' | 'fim';
+export type Tela = 'abertura' | 'jogos' | 'home' | 'cartas' | 'nova' | 'partida' | 'passe' | 'fim' | 'memorias';
 
 interface EstadoJogo {
   tela: Tela; // não é persistida: o app sempre abre no 12/12
@@ -99,12 +100,12 @@ export const useJogo = create<EstadoJogo>()(
         },
 
         avancarVez: () => {
-          naPartida(motor.avancarVez);
+          naPartida(p => motor.avancarVez(p, useConteudo.getState().categorias));
           set({ tela: get().partida?.status === 'terminada' ? 'fim' : 'passe' });
         },
         permitirRepeticao: () => naPartida(motor.permitirRepeticao),
         encerrar: () => {
-          naPartida(motor.encerrar);
+          naPartida(p => motor.encerrar(p, useConteudo.getState().categorias));
           set({ tela: 'fim' });
         },
         pausar: () => naPartida(motor.pausar),
@@ -113,15 +114,19 @@ export const useJogo = create<EstadoJogo>()(
     },
     {
       name: 'jogo',
-      version: 2,
-      // v1 → v2: cartas da vez ganham textoFinal (o texto da própria cópia da carta).
+      version: 3,
+      // Nenhuma migração apaga dados: só completa o que as versões novas precisam.
       migrate: (salvo, versao) => {
         const dados = (salvo ?? {}) as Partial<Dados>;
-        if (versao < 2 && dados.partida) {
-          dados.partida = {
-            ...dados.partida,
-            cartasDaVez: dados.partida.cartasDaVez.map(x => ({ ...x, textoFinal: x.textoFinal ?? x.carta.texto })),
-          };
+        const p = dados.partida;
+        if (p && versao < 2) {
+          // v2: cartas da vez ganham textoFinal (o texto da própria cópia da carta).
+          p.cartasDaVez = p.cartasDaVez.map(x => ({ ...x, textoFinal: x.textoFinal ?? x.carta.texto }));
+        }
+        if (p && versao < 3) {
+          // v3: o histórico guarda o que as memórias da noite mostram.
+          const { cartas, categorias } = useConteudo.getState();
+          p.historico = completarHistorico(p.historico, p.ordemTurnos, p.config.participantes, cartas, categorias);
         }
         return dados as Dados;
       },

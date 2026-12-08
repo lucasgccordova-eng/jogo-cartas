@@ -107,10 +107,11 @@ describe('vez e rodadas', () => {
   test('avancarVez move as cartas da vez para o histórico e limpa cartasDaVez', () => {
     const e = avancarVez(registrarResultado(comCartas(config()), 0, 'cumpriu'));
     expect(e.cartasDaVez).toEqual([]);
-    expect(e.historico).toEqual([
-      { participanteId: 'a', cartaId: 'x', resultado: 'cumpriu' },
-      { participanteId: 'a', cartaId: 'y', resultado: undefined },
-    ]);
+    expect(e.historico.map(h => ({ participanteId: h.participanteId, cartaId: h.cartaId, resultado: h.resultado })))
+      .toEqual([
+        { participanteId: 'a', cartaId: 'x', resultado: 'cumpriu' },
+        { participanteId: 'a', cartaId: 'y', resultado: undefined },
+      ]);
     expect(participanteDaVez(e)).toBe('b');
     expect(e.sorteiosNovamenteUsados).toBe(0);
   });
@@ -167,5 +168,38 @@ describe('textoFinal ({outro} e {eu})', () => {
     let e = aplicarSorteio(iniciarPartida(cfg2()), [marcada]);
     e = registrarResultado(revelar(continuar(pausar(e)), 0), 0, 'cumpriu');
     expect(e.cartasDaVez[0].textoFinal).toBe('Lucas beija Bia');
+  });
+});
+
+describe('histórico completo (memórias da noite)', () => {
+  const categorias = [{ id: 'cat-desafios', nome: 'Desafios', emoji: '🔥', cor: '#f0f', ativa: true }];
+
+  test('avancarVez grava rodada, nome, categoria, texto final e resultado', () => {
+    let e = aplicarSorteio(iniciarPartida(config()), [{ ...c('x'), texto: '{eu} canta' }]);
+    e = avancarVez(registrarResultado(e, 0, 'recusou'), categorias);
+    expect(e.historico[0]).toEqual({
+      participanteId: 'a', cartaId: 'x', resultado: 'recusou',
+      rodada: 1, nome: 'A', categoria: { nome: 'Desafios', emoji: '🔥' }, textoFinal: 'A canta',
+    });
+  });
+
+  test('a rodada gravada acompanha a rodada da partida', () => {
+    let e = iniciarPartida(config());
+    for (let i = 0; i < 3; i++) e = avancarVez(aplicarSorteio(e, [c('x')]), categorias);
+    e = avancarVez(aplicarSorteio(e, [c('y')]), categorias);
+    expect(e.historico.map(h => h.rodada)).toEqual([1, 1, 1, 2]);
+  });
+
+  test('categoria que não existe mais fica sem nome', () => {
+    const e = avancarVez(comCartas(config()), []);
+    expect(e.historico[0].categoria).toEqual({ nome: '', emoji: '🃏' });
+  });
+
+  test('encerrar com cartas viradas na mesa grava essas cartas no histórico', () => {
+    let e = comCartas(config()); // revelação individual: nenhuma virada ainda
+    e = revelar(e, 0);
+    e = encerrar(e, categorias);
+    expect(e.historico.map(h => h.cartaId)).toEqual(['x']);
+    expect(e.cartasDaVez).toEqual([]);
   });
 });
