@@ -1,0 +1,141 @@
+import { describe, expect, test } from 'vitest';
+import {
+  aplicarSorteio, avancarVez, continuar, encerrar, iniciarPartida, participanteDaVez, pausar,
+  podeSortearNovamente, registrarResultado, revelar, trocarNaVez,
+} from '../../src/engine/partida';
+import type { Carta, ConfigPartida, Intensidade } from '../../src/types';
+
+function c(id: string, intensidade: Intensidade = 'leve', pontos = 1): Carta {
+  return { id, categoriaId: 'cat-desafios', texto: id, intensidade, pontos, ativa: true };
+}
+
+function config(extra: Partial<ConfigPartida> = {}): ConfigPartida {
+  return {
+    participantes: [{ id: 'a', nome: 'A' }, { id: 'b', nome: 'B' }, { id: 'c', nome: 'C' }],
+    ordem: 'manual',
+    rodadas: null,
+    categoriasAtivas: ['cat-desafios'],
+    intensidades: ['leve', 'ousado', 'picante'],
+    porVez: { tipo: 'aleatorio', quantidade: 2 },
+    revelacao: 'individual',
+    repetirMesmaPessoa: true,
+    repetirEntrePessoas: true,
+    sortearNovamente: { ativo: true, limitePorVez: 1 },
+    pontuacao: { ativa: true, aoRecusar: 'perdePontos' },
+    ...extra,
+  };
+}
+
+const comCartas = (cfg: ConfigPartida) =>
+  aplicarSorteio(iniciarPartida(cfg), [c('x', 'picante', 3), c('y', 'leve', 1)]);
+
+describe('início', () => {
+  test('ordem manual mantém a ordem; ordem aleatória embaralha com o rng', () => {
+    expect(iniciarPartida(config()).ordemTurnos).toEqual(['a', 'b', 'c']);
+    const aleatoria = iniciarPartida(config({ ordem: 'aleatoria' }), () => 0);
+    expect([...aleatoria.ordemTurnos].sort()).toEqual(['a', 'b', 'c']);
+    expect(aleatoria.ordemTurnos).not.toEqual(['a', 'b', 'c']);
+  });
+
+  test('placar começa com 0 para todos', () => {
+    const e = iniciarPartida(config());
+    expect(e.placar).toEqual({ a: 0, b: 0, c: 0 });
+    expect(e.status).toBe('jogando');
+    expect(e.rodadaAtual).toBe(1);
+    expect(participanteDaVez(e)).toBe('a');
+  });
+});
+
+describe('cartas da vez e pontos', () => {
+  test('aplicarSorteio em lote deixa todas reveladas; individual deixa todas viradas', () => {
+    expect(comCartas(config({ revelacao: 'lote' })).cartasDaVez.every(x => x.revelada)).toBe(true);
+    const individual = comCartas(config());
+    expect(individual.cartasDaVez.every(x => !x.revelada)).toBe(true);
+    expect(revelar(individual, 1).cartasDaVez.map(x => x.revelada)).toEqual([false, true]);
+  });
+
+  test('cumpriu soma pontos da carta; recusou com perdePontos subtrai', () => {
+    let e = comCartas(config());
+    e = registrarResultado(e, 0, 'cumpriu');
+    expect(e.placar.a).toBe(3);
+    e = registrarResultado(e, 1, 'recusou');
+    expect(e.placar.a).toBe(2);
+  });
+
+  test('recusou com prenda ou nada não mexe no placar', () => {
+    for (const aoRecusar of ['prenda', 'nada'] as const) {
+      const e = registrarResultado(comCartas(config({ pontuacao: { ativa: true, aoRecusar } })), 0, 'recusou');
+      expect(e.placar.a).toBe(0);
+      expect(e.cartasDaVez[0].resultado).toBe('recusou');
+    }
+  });
+
+  test('trocar cumpriu→recusou recalcula o placar corretamente', () => {
+    let e = registrarResultado(comCartas(config()), 0, 'cumpriu');
+    e = registrarResultado(e, 0, 'recusou');
+    expect(e.placar.a).toBe(-3);
+    e = registrarResultado(e, 0, 'cumpriu');
+    expect(e.placar.a).toBe(3);
+  });
+
+  test('pontuação desligada: placar não muda', () => {
+    const e = registrarResultado(
+      comCartas(config({ pontuacao: { ativa: false, aoRecusar: 'perdePontos' } })), 0, 'cumpriu');
+    expect(e.placar.a).toBe(0);
+  });
+
+  test('trocarNaVez incrementa o contador; podeSortearNovamente false ao atingir o limite ou com sortearNovamente.ativo=false', () => {
+    let e = comCartas(config());
+    expect(podeSortearNovamente(e)).toBe(true);
+    e = trocarNaVez(e, 0, c('z'));
+    expect(e.cartasDaVez[0].carta.id).toBe('z');
+    expect(e.sorteiosNovamenteUsados).toBe(1);
+    expect(podeSortearNovamente(e)).toBe(false);
+    expect(podeSortearNovamente(comCartas(config({ sortearNovamente: { ativo: false, limitePorVez: 5 } })))).toBe(false);
+  });
+});
+
+describe('vez e rodadas', () => {
+  test('avancarVez move as cartas da vez para o histórico e limpa cartasDaVez', () => {
+    const e = avancarVez(registrarResultado(comCartas(config()), 0, 'cumpriu'));
+    expect(e.cartasDaVez).toEqual([]);
+    expect(e.historico).toEqual([
+      { participanteId: 'a', cartaId: 'x', resultado: 'cumpriu' },
+      { participanteId: 'a', cartaId: 'y', resultado: undefined },
+    ]);
+    expect(participanteDaVez(e)).toBe('b');
+    expect(e.sorteiosNovamenteUsados).toBe(0);
+  });
+
+  test('avancarVez no último jogador passa para a próxima rodada', () => {
+    let e = iniciarPartida(config());
+    e = avancarVez(avancarVez(avancarVez(e)));
+    expect(e.rodadaAtual).toBe(2);
+    expect(participanteDaVez(e)).toBe('a');
+  });
+
+  test('rodadas=2: depois da última vez da rodada 2, status = terminada', () => {
+    let e = iniciarPartida(config({ rodadas: 2 }));
+    for (let i = 0; i < 5; i++) e = avancarVez(e);
+    expect(e.status).toBe('jogando');
+    e = avancarVez(e);
+    expect(e.status).toBe('terminada');
+  });
+
+  test('rodadas=null nunca termina sozinha; encerrar() termina', () => {
+    let e = iniciarPartida(config());
+    for (let i = 0; i < 30; i++) e = avancarVez(e);
+    expect(e.status).toBe('jogando');
+    expect(encerrar(e).status).toBe('terminada');
+  });
+
+  test('pausar/continuar alternam o status sem mexer em cartasDaVez', () => {
+    const e = comCartas(config());
+    const pausada = pausar(e);
+    expect(pausada.status).toBe('pausada');
+    expect(pausada.cartasDaVez).toEqual(e.cartasDaVez);
+    const de_volta = continuar(pausada);
+    expect(de_volta.status).toBe('jogando');
+    expect(de_volta.cartasDaVez).toEqual(e.cartasDaVez);
+  });
+});
