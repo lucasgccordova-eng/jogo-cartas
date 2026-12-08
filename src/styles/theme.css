@@ -344,3 +344,15 @@ button.carta { cursor: pointer; }
 .fim__coracao { font-size: 72px; filter: drop-shadow(0 0 24px rgba(255, 46, 154, .6)); }
 .fim__titulo { font-size: 44px; font-weight: 700; }
 .fim__resumo { margin: 0; color: var(--lilas); }
+
+/* ---------- Chacoalhar / distribuir cartas ---------- */
+.dica-chacoalhar { margin: 0; text-align: center; color: var(--lilas); font-size: 15px; }
+.mesa--distribuindo .mesa__lugar { animation: distribuir .55s cubic-bezier(.3, 1.4, .5, 1) both; }
+@keyframes distribuir {
+  0% { transform: translateY(-70px) rotate(-14deg) scale(.8); opacity: 0; }
+  55% { transform: translateY(8px) rotate(4deg) scale(1.02); opacity: 1; }
+  100% { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mesa--distribuindo .mesa__lugar { animation: none; }
+}

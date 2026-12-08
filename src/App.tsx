@@ -1,3 +1,4 @@
+import { useWakeLock } from './hooks/useWakeLock';
 import FimDeJogo from './screens/FimDeJogo';
 import Home from './screens/Home';
 import MinhasCartas from './screens/MinhasCartas';
@@ -8,6 +9,7 @@ import { useJogo } from './store/jogo';
 
 export default function App() {
   const tela = useJogo(s => s.tela);
+  useWakeLock(tela === 'partida' || tela === 'passe'); // tela não apaga durante a partida
   switch (tela) {
     case 'cartas': return <MinhasCartas />;
     case 'nova': return <NovaPartida />;

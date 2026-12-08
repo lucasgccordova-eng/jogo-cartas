@@ -1,7 +1,9 @@
 import { useState, type ReactNode } from 'react';
 import { Botao, Chave, Contador, NOMES_INTENSIDADE } from '../components/ui';
 import { validarConfig } from '../engine/validacao';
+import { useShake } from '../hooks/useShake';
 import { embaralhar, novoId } from '../lib/random';
+import { vibrar } from '../lib/vibrar';
 import { useConteudo } from '../store/conteudo';
 import { useJogo } from '../store/jogo';
 import type { Categoria, ConfigPartida, Intensidade } from '../types';
@@ -103,6 +105,13 @@ export default function NovaPartida() {
     mudar({ participantes: lista });
   }
 
+  function embaralharOrdem() {
+    setConfig(c => ({ ...c, participantes: embaralhar(c.participantes) }));
+    vibrar(40);
+  }
+  // No passo "Quem joga", chacoalhar = embaralhar a ordem.
+  useShake(embaralharOrdem, passo === 0 && participantes.length >= 2);
+
   // ---------- Passo 2: categorias e intensidades ----------
   function alternarCategoria(id: string, ligada: boolean) {
     mudar({
@@ -155,7 +164,10 @@ export default function NovaPartida() {
       )}
 
       <Botao variante="secundario" disabled={participantes.length < 2}
-        onClick={() => mudar({ participantes: embaralhar(participantes) })}>Embaralhar ordem</Botao>
+        onClick={embaralharOrdem}>Embaralhar ordem</Botao>
+      {participantes.length >= 2 && (
+        <p className="dica-chacoalhar"><span aria-hidden="true">📳</span> Ou chacoalhe o celular</p>
+      )}
 
       <Escolha rotulo="Ordem de jogo" valor={config.ordem} onMudar={ordem => mudar({ ordem })}
         opcoes={[{ valor: 'manual', nome: 'Como está na lista' }, { valor: 'aleatoria', nome: 'Sortear ao começar' }]} />

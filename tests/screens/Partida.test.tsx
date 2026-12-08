@@ -139,3 +139,37 @@ test('a tela de passe mostra o nome da vez e nunca mostra cartas', () => {
   fireEvent.click(screen.getByRole('button', { name: 'Sou eu' }));
   expect(useJogo.getState().tela).toBe('partida');
 });
+
+/** Simula um chacoalho: dois picos fortes separados por uma amostra fraca. */
+function chacoalhar() {
+  const evento = (x: number) => Object.assign(new Event('devicemotion'), {
+    acceleration: { x, y: 0, z: 0 }, accelerationIncludingGravity: null,
+  });
+  act(() => {
+    window.dispatchEvent(evento(25));
+    window.dispatchEvent(evento(0));
+    window.dispatchEvent(evento(25));
+  });
+}
+
+test('chacoalhar sorteia; pausada ou com cartas na mesa, chacoalhar é ignorado', () => {
+  Object.assign(window, { DeviceMotionEvent: class {} });
+  try {
+    comecar({ revelacao: 'lote' });
+    useJogo.getState().pausar();
+    const { rerender } = render(<Partida />);
+    chacoalhar();
+    expect(useJogo.getState().partida!.cartasDaVez).toHaveLength(0); // pausada: nada
+
+    act(() => useJogo.getState().continuar());
+    rerender(<Partida />);
+    chacoalhar();
+    const sorteadas = useJogo.getState().partida!.cartasDaVez;
+    expect(sorteadas).toHaveLength(2); // rodando e sem cartas: sorteia
+
+    chacoalhar();
+    expect(useJogo.getState().partida!.cartasDaVez).toBe(sorteadas); // já tem cartas: nada muda
+  } finally {
+    delete (window as { DeviceMotionEvent?: unknown }).DeviceMotionEvent;
+  }
+});
