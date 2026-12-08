@@ -37,6 +37,7 @@ export default function Home() {
           Nova partida
         </Botao>
         <Botao variante="fantasma" onClick={() => ir('cartas')}>Minhas cartas</Botao>
+        <Botao variante="fantasma" onClick={() => ir('temas')}>Temas</Botao>
         <Botao variante="fantasma" onClick={() => ir('memorias')}>Memórias</Botao>
       </nav>
 

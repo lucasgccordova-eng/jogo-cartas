@@ -1,0 +1,235 @@
+{
+  "id": "natal",
+  "nome": "Natal",
+  "emoji": "🎄",
+  "descricao": "Clima romântico e divertido de fim de ano.",
+  "versao": 1,
+  "categorias": [
+    {
+      "id": "natal-perguntas",
+      "nome": "Perguntas de Natal",
+      "emoji": "🎄",
+      "cor": "#8e244d",
+      "ativa": true
+    },
+    {
+      "id": "natal-desafios",
+      "nome": "Desafios de Natal",
+      "emoji": "🎁",
+      "cor": "#ffd54f",
+      "ativa": true
+    },
+    {
+      "id": "natal-fim-de-ano",
+      "nome": "Fim de ano",
+      "emoji": "✨",
+      "cor": "#d1c4e9",
+      "ativa": true
+    }
+  ],
+  "cartas": [
+    {
+      "id": "natal-1",
+      "categoriaId": "natal-perguntas",
+      "texto": "Qual é a sua memória de Natal favorita da infância?",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "natal-2",
+      "categoriaId": "natal-perguntas",
+      "texto": "Que presente você nunca esqueceu, e quem te deu?",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "natal-3",
+      "categoriaId": "natal-perguntas",
+      "texto": "Que tradição de fim de ano você quer que a gente crie juntos?",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "natal-4",
+      "categoriaId": "natal-perguntas",
+      "texto": "Se o nosso Natal virasse filme, qual seria o título?",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "natal-5",
+      "categoriaId": "natal-perguntas",
+      "texto": "Qual comida da ceia você comeria o ano inteiro?",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "natal-6",
+      "categoriaId": "natal-perguntas",
+      "texto": "Que música natalina te coloca no clima na hora?",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "natal-7",
+      "categoriaId": "natal-perguntas",
+      "texto": "Em que momento deste ano você mais se sentiu em casa?",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "natal-8",
+      "categoriaId": "natal-perguntas",
+      "texto": "Que presente você queria ganhar de {outro}, mas teria vergonha de pedir?",
+      "intensidade": "ousado",
+      "pontos": 2,
+      "ativa": true
+    },
+    {
+      "id": "natal-9",
+      "categoriaId": "natal-perguntas",
+      "texto": "Em que momento deste ano você mais teve vontade de beijar {outro}?",
+      "intensidade": "ousado",
+      "pontos": 2,
+      "ativa": true
+    },
+    {
+      "id": "natal-10",
+      "categoriaId": "natal-perguntas",
+      "texto": "Se o Papai Noel lesse seus pensamentos sobre {outro} agora, você continuaria na lista dos bonzinhos?",
+      "intensidade": "ousado",
+      "pontos": 2,
+      "ativa": true
+    },
+    {
+      "id": "natal-11",
+      "categoriaId": "natal-desafios",
+      "texto": "Cante um trecho de música de Natal do jeito mais dramático que conseguir.",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true,
+      "tempoSegundos": 30
+    },
+    {
+      "id": "natal-12",
+      "categoriaId": "natal-desafios",
+      "texto": "Imite o Papai Noel chegando atrasado na ceia.",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "natal-13",
+      "categoriaId": "natal-desafios",
+      "texto": "Desenhe uma árvore de Natal de olhos fechados.",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true,
+      "tempoSegundos": 30
+    },
+    {
+      "id": "natal-14",
+      "categoriaId": "natal-desafios",
+      "texto": "Embrulhe um objeto qualquer da casa como se fosse um presente chique e entregue para {outro} com um discurso.",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "natal-15",
+      "categoriaId": "natal-desafios",
+      "texto": "Diga três coisas pelas quais você é grato neste ano, sem nenhuma óbvia.",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "natal-16",
+      "categoriaId": "natal-desafios",
+      "texto": "Dê em {outro} um beijo de presente embaixo de um visco imaginário.",
+      "intensidade": "ousado",
+      "pontos": 2,
+      "ativa": true
+    },
+    {
+      "id": "natal-17",
+      "categoriaId": "natal-desafios",
+      "texto": "Faça uma massagem nos ombros de {outro} no ritmo de uma música natalina.",
+      "intensidade": "ousado",
+      "pontos": 2,
+      "ativa": true,
+      "tempoSegundos": 60
+    },
+    {
+      "id": "natal-18",
+      "categoriaId": "natal-desafios",
+      "texto": "Escreva no celular um bilhete de Natal romântico para {outro} e leia em voz alta.",
+      "intensidade": "ousado",
+      "pontos": 2,
+      "ativa": true
+    },
+    {
+      "id": "natal-19",
+      "categoriaId": "natal-desafios",
+      "texto": "Escolha um lugar da casa para ser o cantinho do visco e prove que ele funciona.",
+      "intensidade": "ousado",
+      "pontos": 2,
+      "ativa": true
+    },
+    {
+      "id": "natal-20",
+      "categoriaId": "natal-fim-de-ano",
+      "texto": "Qual foi a melhor coisa que a gente fez juntos este ano?",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "natal-21",
+      "categoriaId": "natal-fim-de-ano",
+      "texto": "Conte uma meta para o ano que vem em que você quer a ajuda de {outro}.",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "natal-22",
+      "categoriaId": "natal-fim-de-ano",
+      "texto": "Se pudesse repetir um dia deste ano, qual seria?",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "natal-23",
+      "categoriaId": "natal-fim-de-ano",
+      "texto": "O que você quer deixar para trás quando o ano virar?",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "natal-24",
+      "categoriaId": "natal-fim-de-ano",
+      "texto": "Faça uma promessa ousada de ano novo só para {outro}.",
+      "intensidade": "ousado",
+      "pontos": 2,
+      "ativa": true
+    },
+    {
+      "id": "natal-25",
+      "categoriaId": "natal-fim-de-ano",
+      "texto": "Onde você quer estar à meia-noite do próximo réveillon, e fazendo o quê?",
+      "intensidade": "ousado",
+      "pontos": 2,
+      "ativa": true
+    }
+  ]
+}

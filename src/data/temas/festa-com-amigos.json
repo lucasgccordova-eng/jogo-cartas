@@ -1,0 +1,243 @@
+{
+  "id": "festa-com-amigos",
+  "nome": "Festa com amigos",
+  "emoji": "🎉",
+  "descricao": "Para jogar em grupo: quebra-gelo, competição e surpresas.",
+  "versao": 1,
+  "categorias": [
+    {
+      "id": "festa-com-amigos-quebra-gelo",
+      "nome": "Quebra-gelo",
+      "emoji": "🧊",
+      "cor": "#f48fb1",
+      "ativa": true
+    },
+    {
+      "id": "festa-com-amigos-competicao",
+      "nome": "Competição em grupo",
+      "emoji": "🏆",
+      "cor": "#9c4dcc",
+      "ativa": true
+    },
+    {
+      "id": "festa-com-amigos-surpresa",
+      "nome": "Surpresa",
+      "emoji": "🎲",
+      "cor": "#e040fb",
+      "ativa": true
+    }
+  ],
+  "cartas": [
+    {
+      "id": "festa-com-amigos-1",
+      "categoriaId": "festa-com-amigos-quebra-gelo",
+      "texto": "Conte como você conheceu {outro}. Depois, {outro} conta a própria versão.",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "festa-com-amigos-2",
+      "categoriaId": "festa-com-amigos-quebra-gelo",
+      "texto": "Qual foi a sua primeira impressão de {outro}?",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "festa-com-amigos-3",
+      "categoriaId": "festa-com-amigos-quebra-gelo",
+      "texto": "Invente um apelido para {outro} que vai valer até o fim da festa.",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "festa-com-amigos-4",
+      "categoriaId": "festa-com-amigos-quebra-gelo",
+      "texto": "Qual música tem a cara de {outro}?",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "festa-com-amigos-5",
+      "categoriaId": "festa-com-amigos-quebra-gelo",
+      "texto": "Conte a história mais engraçada que você já viveu com alguém desta roda.",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "festa-com-amigos-6",
+      "categoriaId": "festa-com-amigos-quebra-gelo",
+      "texto": "Se {outro} fosse personagem de filme, qual seria?",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "festa-com-amigos-7",
+      "categoriaId": "festa-com-amigos-quebra-gelo",
+      "texto": "Mostre um talento escondido que ninguém aqui conhece.",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "festa-com-amigos-8",
+      "categoriaId": "festa-com-amigos-quebra-gelo",
+      "texto": "Conte a maior vergonha que você já passou numa festa.",
+      "intensidade": "ousado",
+      "pontos": 2,
+      "ativa": true
+    },
+    {
+      "id": "festa-com-amigos-9",
+      "categoriaId": "festa-com-amigos-quebra-gelo",
+      "texto": "Conte como foi o pior encontro da sua vida.",
+      "intensidade": "ousado",
+      "pontos": 2,
+      "ativa": true
+    },
+    {
+      "id": "festa-com-amigos-10",
+      "categoriaId": "festa-com-amigos-quebra-gelo",
+      "texto": "Sem pensar: quem desta roda seria seu parceiro de crime perfeito?",
+      "intensidade": "ousado",
+      "pontos": 2,
+      "ativa": true
+    },
+    {
+      "id": "festa-com-amigos-11",
+      "categoriaId": "festa-com-amigos-competicao",
+      "texto": "{eu} e {outro} se olham nos olhos: quem rir primeiro perde.",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true,
+      "tempoSegundos": 60
+    },
+    {
+      "id": "festa-com-amigos-12",
+      "categoriaId": "festa-com-amigos-competicao",
+      "texto": "Fale o máximo de nomes de frutas que conseguir.",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true,
+      "tempoSegundos": 30
+    },
+    {
+      "id": "festa-com-amigos-13",
+      "categoriaId": "festa-com-amigos-competicao",
+      "texto": "Par ou ímpar com {outro}: quem perder imita um bicho escolhido por quem ganhou.",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "festa-com-amigos-14",
+      "categoriaId": "festa-com-amigos-competicao",
+      "texto": "Faça {outro} adivinhar um filme só com mímica.",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true,
+      "tempoSegundos": 60
+    },
+    {
+      "id": "festa-com-amigos-15",
+      "categoriaId": "festa-com-amigos-competicao",
+      "texto": "Diga \"o rato roeu a roupa do rei de Roma\" três vezes seguidas sem errar.",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "festa-com-amigos-16",
+      "categoriaId": "festa-com-amigos-competicao",
+      "texto": "Faça três perguntas sobre {outro} para a roda: quem acertar mais ganha um ponto extra.",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "festa-com-amigos-17",
+      "categoriaId": "festa-com-amigos-competicao",
+      "texto": "Cante o refrão de uma música escolhida por {outro} sem errar a letra.",
+      "intensidade": "ousado",
+      "pontos": 2,
+      "ativa": true
+    },
+    {
+      "id": "festa-com-amigos-18",
+      "categoriaId": "festa-com-amigos-competicao",
+      "texto": "Eu nunca: diga algo que você nunca fez. Quem já fez conta a história.",
+      "intensidade": "ousado",
+      "pontos": 2,
+      "ativa": true
+    },
+    {
+      "id": "festa-com-amigos-19",
+      "categoriaId": "festa-com-amigos-competicao",
+      "texto": "Imite alguém desta roda até descobrirem quem é.",
+      "intensidade": "ousado",
+      "pontos": 2,
+      "ativa": true
+    },
+    {
+      "id": "festa-com-amigos-20",
+      "categoriaId": "festa-com-amigos-surpresa",
+      "texto": "Troque de lugar com {outro} até a sua próxima vez.",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "festa-com-amigos-21",
+      "categoriaId": "festa-com-amigos-surpresa",
+      "texto": "Elogie cada pessoa da roda com uma palavra só.",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "festa-com-amigos-22",
+      "categoriaId": "festa-com-amigos-surpresa",
+      "texto": "Faça um brinde especial para {outro}.",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "festa-com-amigos-23",
+      "categoriaId": "festa-com-amigos-surpresa",
+      "texto": "Conte uma curiosidade aleatória que ninguém pediu para saber.",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "festa-com-amigos-24",
+      "categoriaId": "festa-com-amigos-surpresa",
+      "texto": "Fale com sotaque até a sua próxima vez.",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "festa-com-amigos-25",
+      "categoriaId": "festa-com-amigos-surpresa",
+      "texto": "Deixe {outro} escrever o seu próximo status, que fica no ar por uma hora.",
+      "intensidade": "ousado",
+      "pontos": 2,
+      "ativa": true
+    },
+    {
+      "id": "festa-com-amigos-26",
+      "categoriaId": "festa-com-amigos-surpresa",
+      "texto": "Mande um áudio de 10 segundos para a última pessoa com quem você conversou dizendo \"pensei em você\".",
+      "intensidade": "ousado",
+      "pontos": 2,
+      "ativa": true
+    }
+  ]
+}

@@ -8,6 +8,7 @@ import MinhasCartas from './screens/MinhasCartas';
 import NovaPartida from './screens/NovaPartida';
 import Partida from './screens/Partida';
 import PasseCelular from './screens/PasseCelular';
+import Temas from './screens/Temas';
 import { useJogo } from './store/jogo';
 
 export default function App() {
@@ -34,6 +35,7 @@ export default function App() {
     case 'partida': return <Partida />;
     case 'fim': return <FimDeJogo />;
     case 'memorias': return <Memorias />;
+    case 'temas': return <Temas />;
     default: return <Home />;
   }
 }

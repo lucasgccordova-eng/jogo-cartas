@@ -1,0 +1,227 @@
+{
+  "id": "viagem",
+  "nome": "Viagem",
+  "emoji": "🧳",
+  "descricao": "Sonhos, lugares, memórias e desafios para fazer na estrada.",
+  "versao": 1,
+  "categorias": [
+    {
+      "id": "viagem-sonhos",
+      "nome": "Sonhos de viagem",
+      "emoji": "🗺️",
+      "cor": "#283593",
+      "ativa": true
+    },
+    {
+      "id": "viagem-estrada",
+      "nome": "Na estrada",
+      "emoji": "🚗",
+      "cor": "#80cbc4",
+      "ativa": true
+    },
+    {
+      "id": "viagem-memorias",
+      "nome": "Memórias de viagem",
+      "emoji": "📸",
+      "cor": "#ff8a80",
+      "ativa": true
+    }
+  ],
+  "cartas": [
+    {
+      "id": "viagem-1",
+      "categoriaId": "viagem-sonhos",
+      "texto": "Se você pudesse acordar amanhã em qualquer lugar do mundo, onde seria?",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "viagem-2",
+      "categoriaId": "viagem-sonhos",
+      "texto": "Praia, montanha ou cidade grande: qual você escolhe, e por quê?",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "viagem-3",
+      "categoriaId": "viagem-sonhos",
+      "texto": "Qual comida típica de outro país você mais quer provar?",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "viagem-4",
+      "categoriaId": "viagem-sonhos",
+      "texto": "Que lugar você sonha conhecer desde criança?",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "viagem-5",
+      "categoriaId": "viagem-sonhos",
+      "texto": "Viagem planejada nos mínimos detalhes ou sem roteiro nenhum?",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "viagem-6",
+      "categoriaId": "viagem-sonhos",
+      "texto": "Que país tem a cara da história de vocês?",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "viagem-7",
+      "categoriaId": "viagem-sonhos",
+      "texto": "Como seria a lua de mel dos seus sonhos, sem limite de dinheiro?",
+      "intensidade": "ousado",
+      "pontos": 2,
+      "ativa": true
+    },
+    {
+      "id": "viagem-8",
+      "categoriaId": "viagem-sonhos",
+      "texto": "Em que lugar do mundo você mais queria beijar {outro}?",
+      "intensidade": "ousado",
+      "pontos": 2,
+      "ativa": true
+    },
+    {
+      "id": "viagem-9",
+      "categoriaId": "viagem-sonhos",
+      "texto": "Qual a coisa mais ousada que você toparia fazer numa viagem com {outro}?",
+      "intensidade": "ousado",
+      "pontos": 2,
+      "ativa": true
+    },
+    {
+      "id": "viagem-10",
+      "categoriaId": "viagem-estrada",
+      "texto": "Escolha a próxima música e convença todo mundo de que ela é a trilha sonora da viagem.",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "viagem-11",
+      "categoriaId": "viagem-estrada",
+      "texto": "Descreva a paisagem lá fora como se fosse narrador de documentário.",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true,
+      "tempoSegundos": 60
+    },
+    {
+      "id": "viagem-12",
+      "categoriaId": "viagem-estrada",
+      "texto": "Ensine uma palavra em outra língua e use numa frase sobre {outro}.",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "viagem-13",
+      "categoriaId": "viagem-estrada",
+      "texto": "Tire a foto mais criativa que conseguir de {outro}.",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true,
+      "tempoSegundos": 60
+    },
+    {
+      "id": "viagem-14",
+      "categoriaId": "viagem-estrada",
+      "texto": "Monte em voz alta o roteiro de um dia perfeito aqui.",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true,
+      "tempoSegundos": 30
+    },
+    {
+      "id": "viagem-15",
+      "categoriaId": "viagem-estrada",
+      "texto": "Prove uma comida do lugar que você nunca comeu antes.",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "viagem-16",
+      "categoriaId": "viagem-estrada",
+      "texto": "Dê um beijo em {outro} no lugar mais bonito por onde vocês passarem hoje.",
+      "intensidade": "ousado",
+      "pontos": 2,
+      "ativa": true
+    },
+    {
+      "id": "viagem-17",
+      "categoriaId": "viagem-estrada",
+      "texto": "Escreva um cartão-postal romântico para {outro} e leia em voz alta.",
+      "intensidade": "ousado",
+      "pontos": 2,
+      "ativa": true
+    },
+    {
+      "id": "viagem-18",
+      "categoriaId": "viagem-estrada",
+      "texto": "Escolha um lugar desta viagem para ser só de vocês e conte por quê.",
+      "intensidade": "ousado",
+      "pontos": 2,
+      "ativa": true
+    },
+    {
+      "id": "viagem-19",
+      "categoriaId": "viagem-memorias",
+      "texto": "Qual foi a viagem mais divertida que você já fez?",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "viagem-20",
+      "categoriaId": "viagem-memorias",
+      "texto": "Qual foi o maior perrengue de viagem que você já passou?",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "viagem-21",
+      "categoriaId": "viagem-memorias",
+      "texto": "Que lugar te surpreendeu mais do que você esperava?",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "viagem-22",
+      "categoriaId": "viagem-memorias",
+      "texto": "Qual foi o melhor momento desta viagem até agora?",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "viagem-23",
+      "categoriaId": "viagem-memorias",
+      "texto": "Que momento desta viagem você vai lembrar com um sorrisinho daqui a anos?",
+      "intensidade": "ousado",
+      "pontos": 2,
+      "ativa": true
+    },
+    {
+      "id": "viagem-24",
+      "categoriaId": "viagem-memorias",
+      "texto": "O que você quer repetir com {outro} quando vocês voltarem para cá?",
+      "intensidade": "ousado",
+      "pontos": 2,
+      "ativa": true
+    }
+  ]
+}

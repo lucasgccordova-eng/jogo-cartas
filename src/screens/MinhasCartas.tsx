@@ -4,7 +4,8 @@ import Dialogo from '../components/Dialogo';
 import { Botao, Chave, Contador, NOMES_INTENSIDADE } from '../components/ui';
 import { PONTOS_PADRAO } from '../data/seed';
 import { preencherMarcadores } from '../engine/marcadores';
-import { exportarConteudo, importarConteudo } from '../lib/backup';
+import { importarConteudo } from '../lib/backup';
+import { baixarBackup } from '../lib/baixar';
 import { cartasDoTexto } from '../lib/colar';
 import { PALETA } from '../lib/cores';
 import { lembreteBackup } from '../lib/lembrete';
@@ -21,15 +22,6 @@ const TEMPOS = [15, 30, 60, 120];
 
 /** Nomes de exemplo para a prévia de {eu} e {outro} no editor. */
 const EXEMPLO = [{ id: 'eu', nome: 'Ana' }, { id: 'outro', nome: 'Leo' }];
-
-function baixarArquivo(nome: string, conteudo: string) {
-  const url = URL.createObjectURL(new Blob([conteudo], { type: 'application/json' }));
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = nome;
-  link.click();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-}
 
 /** Exportar e importar as cartas (backup e troca de temas). */
 function Backup({ categorias, cartas, ultimoBackup, onBaixado, onSubstituir }: {
@@ -56,10 +48,9 @@ function Backup({ categorias, cartas, ultimoBackup, onBaixado, onSubstituir }: {
   }
 
   function baixar() {
-    const hoje = new Date().toISOString().slice(0, 10);
-    baixarArquivo(`cartas-backup-${hoje}.json`, exportarConteudo(categorias, cartas));
-    onBaixado(new Date().toISOString());
+    onBaixado(baixarBackup(categorias, cartas));
   }
+  const ir = useJogo(s => s.ir);
   const lembrete = lembreteBackup(ultimoBackup);
 
   return (
@@ -68,6 +59,7 @@ function Backup({ categorias, cartas, ultimoBackup, onBaixado, onSubstituir }: {
       <p className="backup__dica">Baixe um arquivo com todas as cartas, ou importe um para trocar o tema.</p>
       <p className={`backup__ultimo${lembrete.atrasado ? ' backup__ultimo--atrasado' : ''}`}>{lembrete.texto}</p>
       <div className="backup__botoes">
+        <Botao variante="secundario" onClick={() => ir('temas')}>Temas prontos</Botao>
         <Botao variante="secundario" onClick={baixar}>Baixar backup</Botao>
         <label className="botao botao--secundario backup__importar">
           Importar

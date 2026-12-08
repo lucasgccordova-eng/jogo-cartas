@@ -19,6 +19,9 @@ interface EstadoConteudo {
   /** Quando o último backup foi baixado (ISO), ou null se nunca. */
   ultimoBackup: string | null;
   marcarBackup(quando: string): void;
+  /** Ids dos temas prontos já importados (podem ser importados de novo). */
+  temasImportados: string[];
+  marcarTemaImportado(id: string): void;
 }
 
 /** Cria ou substitui pelo id. */
@@ -48,6 +51,10 @@ export const useConteudo = create<EstadoConteudo>()(
       salvarMensagemFinal: mensagemFinal => set({ mensagemFinal }),
       ultimoBackup: null,
       marcarBackup: ultimoBackup => set({ ultimoBackup }),
+      temasImportados: [],
+      marcarTemaImportado: id => set(s => ({
+        temasImportados: s.temasImportados.includes(id) ? s.temasImportados : [...s.temasImportados, id],
+      })),
     }),
     { name: 'conteudo', version: 1 },
   ),

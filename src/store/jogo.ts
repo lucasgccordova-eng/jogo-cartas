@@ -7,7 +7,7 @@ import { useConteudo } from './conteudo';
 import { completarHistorico } from './migracao';
 import type { ConfigPartida, EstadoPartida, Favorito, Participante, Resultado } from '../types';
 
-export type Tela = 'abertura' | 'jogos' | 'home' | 'cartas' | 'nova' | 'partida' | 'passe' | 'fim' | 'memorias';
+export type Tela = 'abertura' | 'jogos' | 'home' | 'cartas' | 'nova' | 'partida' | 'passe' | 'fim' | 'memorias' | 'temas';
 
 interface EstadoJogo {
   tela: Tela; // não é persistida: o app sempre abre no 12/12
