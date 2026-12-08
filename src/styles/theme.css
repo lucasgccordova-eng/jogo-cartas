@@ -703,3 +703,10 @@ button.carta { cursor: pointer; }
 .tema__importado { color: var(--sucesso); font-weight: 600; }
 .folha__miolo h2 { margin: 0; }
 .folha__miolo p { margin: 0; }
+
+/* ---------- Configurações ---------- */
+.barra__fim { margin-left: auto; }
+.campo input[type='range'] {
+  padding: 0; border: 0; background: none; height: 44px; accent-color: var(--acento);
+}
+.campo input[type='range']:disabled { opacity: .45; }

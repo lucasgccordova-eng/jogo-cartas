@@ -17,6 +17,9 @@ export default function Home() {
     <main className="tela tela--home">
       <header className="barra">
         <Botao variante="fantasma" onClick={() => ir('jogos')} aria-label="Voltar para a escolha do jogo">‹ Jogos</Botao>
+        <button type="button" className="icone barra__fim" aria-label="Configurações" onClick={() => ir('config')}>
+          <Icone nome="engrenagem" />
+        </button>
       </header>
       <div className="leque" aria-hidden="true">
         <span className="leque__carta" />

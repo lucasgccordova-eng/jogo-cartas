@@ -3,6 +3,7 @@ import Icone from './Icone';
 import { useCronometro } from '../hooks/useCronometro';
 import { formatarTempo, rotuloTempo, type Cronometro } from '../lib/cronometro';
 import { vibrar } from '../lib/vibrar';
+import { tocarSom } from '../lib/sons';
 
 const URGENTE_MS = 5000;
 
@@ -10,7 +11,7 @@ const URGENTE_MS = 5000;
 export default function CronometroView({ cronometro, segundos }: { cronometro: Cronometro; segundos: number }) {
   const aoTerminar = useCallback(() => {
     vibrar([200, 100, 200, 100, 400]);
-    // Ponto de chamada do som do fim (Prompt 19: sons opcionais).
+    tocarSom('cronometro');
   }, []);
   const c = useCronometro(cronometro, aoTerminar);
   const total = segundos * 1000;

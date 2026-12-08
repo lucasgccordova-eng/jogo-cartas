@@ -8,6 +8,7 @@ import { Botao } from '../components/ui';
 import { participanteDaVez, podeSortearNovamente } from '../engine/partida';
 import { useShake } from '../hooks/useShake';
 import { vibrar } from '../lib/vibrar';
+import { tocarSom } from '../lib/sons';
 import { TODAS_CATEGORIAS, type Faltou } from '../engine/sorteio';
 import { useConteudo } from '../store/conteudo';
 import { useJogo } from '../store/jogo';
@@ -66,6 +67,7 @@ export default function Partida() {
       setProximaTravada(true);
       setDistribuindo(true);
       vibrar([60, 40, 60]);
+      tocarSom('embaralhar');
     }
   }
 
@@ -113,7 +115,10 @@ export default function Partida() {
 
   function marcar(indice: number, resultado: 'cumpriu' | 'recusou') {
     registrarResultado(indice, resultado);
-    if (resultado === 'recusou' && config.pontuacao.aoRecusar === 'prenda') mostrarAviso('Paga prenda! 😈');
+    if (resultado === 'recusou' && config.pontuacao.aoRecusar === 'prenda') {
+      mostrarAviso('Paga prenda! 😈');
+      tocarSom('prenda');
+    }
   }
 
   function trocarCarta(indice: number) {
@@ -157,7 +162,7 @@ export default function Partida() {
                   texto={item.textoFinal}
                   categoria={categorias.find(c => c.id === item.carta.categoriaId)}
                   revelada={item.revelada}
-                  onRevelar={() => revelar(i)}
+                  onRevelar={() => { revelar(i); tocarSom('virar'); }}
                   mostrarPontos={comPontos}
                 />
                 {item.revelada && (item.carta.tempoSegundos ?? 0) > 0 && (

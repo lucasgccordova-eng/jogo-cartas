@@ -1,8 +1,9 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import CompartilharMemoria from '../components/CompartilharMemoria';
 import MemoriaView from '../components/MemoriaView';
 import { Botao } from '../components/ui';
 import { juntarNomes, montarMemoria } from '../lib/memorias';
+import { tocarSom } from '../lib/sons';
 import { useConteudo } from '../store/conteudo';
 import { useJogo } from '../store/jogo';
 import { LIMITE_MEMORIAS, useMemorias } from '../store/memorias';
@@ -48,6 +49,10 @@ export default function FimDeJogo() {
   const comPontos = partida?.config.pontuacao.ativa ?? false;
   // Encerrada sem nenhuma carta jogada: não tem o que comemorar.
   const jogou = (partida?.historico.length ?? 0) > 0 || Object.values(partida?.placar ?? {}).some(v => v !== 0);
+  const comemorou = useRef(false);
+  useEffect(() => {
+    if (jogou && !comemorou.current) { comemorou.current = true; tocarSom('vitoria'); }
+  }, [jogou]);
   const nomeDe = (id: string) => partida?.config.participantes.find(p => p.id === id)?.nome ?? '';
   // ordenação estável: em empate, mantém a ordem de jogo
   const ranking = partida
