@@ -1,5 +1,5 @@
 import { beforeEach, expect, test } from 'vitest';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import MinhasCartas from '../../src/screens/MinhasCartas';
 import { useConteudo } from '../../src/store/conteudo';
 import { CARTAS_EXEMPLO, CATEGORIAS_PADRAO } from '../../src/data/seed';
@@ -19,6 +19,22 @@ test('criar uma carta na categoria Desafios faz ela aparecer na lista dessa cate
   expect(screen.getByText('Cantar uma música pra mim')).toBeInTheDocument();
   const salva = useConteudo.getState().cartas.find(c => c.texto === 'Cantar uma música pra mim');
   expect(salva?.categoriaId).toBe('cat-desafios');
+});
+
+test('colar várias cartas adiciona uma por linha na categoria e no nível escolhidos', () => {
+  render(<MinhasCartas />);
+  fireEvent.click(screen.getByRole('tab', { name: /Desafios/ }));
+  fireEvent.click(screen.getByRole('button', { name: 'Colar várias' }));
+  fireEvent.change(screen.getByLabelText('Uma carta por linha'), {
+    target: { value: 'Dançar sem música\n\nImitar um bicho' },
+  });
+  fireEvent.click(within(screen.getByRole('group', { name: 'Nível das cartas' })).getByRole('button', { name: 'Picante' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Adicionar 2 cartas' }));
+
+  expect(screen.getByText('Dançar sem música')).toBeInTheDocument();
+  const novas = useConteudo.getState().cartas.filter(c => ['Dançar sem música', 'Imitar um bicho'].includes(c.texto));
+  expect(novas).toHaveLength(2);
+  expect(novas.every(c => c.categoriaId === 'cat-desafios' && c.intensidade === 'picante')).toBe(true);
 });
 
 test('desativar categoria a mostra esmaecida', () => {

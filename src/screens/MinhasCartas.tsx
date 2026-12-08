@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Botao, Chave, Contador, NOMES_INTENSIDADE } from '../components/ui';
 import { PONTOS_PADRAO } from '../data/seed';
 import { exportarConteudo, importarConteudo } from '../lib/backup';
+import { cartasDoTexto } from '../lib/colar';
 import { novoId } from '../lib/random';
 import { useConteudo } from '../store/conteudo';
 import { useJogo } from '../store/jogo';
@@ -130,6 +131,50 @@ function FormCarta({ inicial, onSalvar, onCancelar }: {
   );
 }
 
+/** Colar várias cartas de uma vez: uma por linha, todas no mesmo nível. */
+function FormColar({ categoria, onSalvar, onCancelar }: {
+  categoria: Categoria;
+  onSalvar: (cartas: Carta[]) => void;
+  onCancelar: () => void;
+}) {
+  const [texto, setTexto] = useState('');
+  const [intensidade, setIntensidade] = useState<Intensidade>('leve');
+  const novas = cartasDoTexto(texto, categoria.id, intensidade);
+  const rotulo = novas.length === 1 ? 'Adicionar 1 carta' : `Adicionar ${novas.length} cartas`;
+
+  return (
+    <form className="form-carta" onSubmit={e => { e.preventDefault(); if (novas.length > 0) onSalvar(novas); }}>
+      <label className="campo">
+        <span>Uma carta por linha</span>
+        <textarea
+          rows={6}
+          value={texto}
+          autoFocus
+          placeholder={'Conte seu sonho mais estranho\nImite meu jeito de rir\nQual foi nosso melhor encontro?'}
+          onChange={e => setTexto(e.target.value)}
+        />
+      </label>
+
+      <div className="campo">
+        <span>Nível de todas</span>
+        <div className="pilulas" role="group" aria-label="Nível das cartas">
+          {INTENSIDADES.map(i => (
+            <button key={i} type="button" aria-pressed={intensidade === i}
+              className={`pilula pilula--${i}`} onClick={() => setIntensidade(i)}>
+              {NOMES_INTENSIDADE[i]}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className="form-carta__acoes">
+        <Botao variante="fantasma" onClick={onCancelar}>Cancelar</Botao>
+        <Botao type="submit" disabled={novas.length === 0}>{rotulo}</Botao>
+      </div>
+    </form>
+  );
+}
+
 function FormCategoria({ onSalvar, onCancelar }: {
   onSalvar: (nome: string, emoji: string) => void;
   onCancelar: () => void;
@@ -164,6 +209,7 @@ export default function MinhasCartas() {
   const [filtro, setFiltro] = useState<Intensidade | 'todas'>('todas');
   const [editando, setEditando] = useState<Carta | null>(null);
   const [criandoCategoria, setCriandoCategoria] = useState(false);
+  const [colando, setColando] = useState(false);
 
   const categoria = categorias.find(c => c.id === selecionada) ?? categorias[0];
   const daCategoria = cartas.filter(c => c.categoriaId === categoria?.id);
@@ -201,7 +247,7 @@ export default function MinhasCartas() {
             type="button"
             aria-selected={c.id === categoria?.id}
             className={`aba${c.ativa ? '' : ' esmaecida'}`}
-            onClick={() => { setSelecionada(c.id); setEditando(null); }}
+            onClick={() => { setSelecionada(c.id); setEditando(null); setColando(false); }}
           >
             <span aria-hidden="true">{c.emoji}</span> {c.nome}
             <span className="aba__conta">{cartas.filter(x => x.categoriaId === c.id).length}</span>
@@ -248,8 +294,17 @@ export default function MinhasCartas() {
               onCancelar={() => setEditando(null)}
               onSalvar={carta => { salvarCarta(carta); setEditando(null); }}
             />
+          ) : colando ? (
+            <FormColar
+              categoria={categoria}
+              onCancelar={() => setColando(false)}
+              onSalvar={novas => { novas.forEach(salvarCarta); setColando(false); }}
+            />
           ) : (
-            <Botao grande onClick={novaCarta}>Nova carta</Botao>
+            <div className="painel__novas">
+              <Botao grande onClick={novaCarta}>Nova carta</Botao>
+              <Botao variante="secundario" onClick={() => setColando(true)}>Colar várias</Botao>
+            </div>
           )}
 
           {visiveis.length === 0 ? (

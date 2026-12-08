@@ -160,6 +160,7 @@ button, input, textarea { font: inherit; color: inherit; }
 
 .painel { display: flex; flex-direction: column; gap: 16px; }
 .painel__linha { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.painel__novas { display: grid; gap: 8px; }
 
 /* ---------- Lista de cartas (editor) ---------- */
 .lista-cartas { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
