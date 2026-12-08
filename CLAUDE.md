@@ -3,6 +3,7 @@
 - Responda sempre em português.
 - Siga o `docs/plano.md` tarefa por tarefa, sem pular nem adiantar tarefas.
 - Spec de design: `docs/design.md`.
+- Os prompts de cada tarefa estão em `docs/prompts.md`. Antes de começar, diga sempre qual prompt está fazendo (ex.: "Prompt 5: Visual e Minhas Cartas") e siga também os pedidos extras dele.
 - Testes primeiro: escreva o teste, rode e veja falhar, implemente, rode e veja passar.
 - Faça um commit no fim de cada tarefa com a mensagem indicada no plano.
 - Não adicione bibliotecas além das listadas no plano sem perguntar.

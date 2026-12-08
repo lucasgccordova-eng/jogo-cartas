@@ -1,5 +1,10 @@
 import { expect, test } from 'vitest';
-import { embaralhar, sortearN } from '../../src/lib/random';
+import { embaralhar, novoId, sortearN } from '../../src/lib/random';
+
+test('novoId gera ids diferentes a cada chamada', () => {
+  const ids = new Set(Array.from({ length: 50 }, () => novoId()));
+  expect(ids.size).toBe(50);
+});
 
 test('embaralhar devolve uma permutação sem alterar a entrada', () => {
   const entrada = [1, 2, 3, 4, 5];
