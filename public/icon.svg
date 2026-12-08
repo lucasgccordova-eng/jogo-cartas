@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Versão vetorial (favicon) do mesmo desenho; os PNGs são gerados por scripts/gerar-icones.py -->
+  <rect width="512" height="512" fill="#1f0d29"/>
+  <rect x="117.8" y="107.5" width="215" height="317.4" rx="30.7" fill="#5b2a70" transform="rotate(-14 225.3 266.2)"/>
+  <rect x="174.1" y="92.2" width="215" height="317.4" rx="30.7" fill="#ece2fb" transform="rotate(6 281.6 250.9)"/>
+  <path d="M281.6 300 C 210 255, 222 196, 256 196 C 270 196, 279 205, 281.6 214 C 284 205, 293 196, 307 196 C 341 196, 353 255, 281.6 300 Z" fill="#ff2e9a"/>
+</svg>
