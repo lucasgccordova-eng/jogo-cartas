@@ -80,7 +80,7 @@ function Backup({ categorias, cartas, ultimoBackup, onBaixado, onSubstituir }: {
           <p className="backup__dica">Se quiser guardar as atuais, baixe um backup antes.</p>
           <div className="form-carta__acoes">
             <Botao variante="fantasma" onClick={() => setImportado(null)}>Cancelar</Botao>
-            <Botao variante="perigo" className="botao--confirmar" onClick={() => {
+            <Botao variante="perigo-forte" onClick={() => {
               onSubstituir(importado.categorias, importado.cartas);
               setImportado(null);
               setFeito(true);

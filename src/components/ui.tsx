@@ -1,6 +1,6 @@
 import type { ButtonHTMLAttributes, ReactNode } from 'react';
 
-type Variante = 'primario' | 'secundario' | 'fantasma' | 'perigo';
+type Variante = 'primario' | 'secundario' | 'fantasma' | 'perigo' | 'perigo-forte';
 
 export function Botao({
   variante = 'primario', grande = false, className = '', ...resto

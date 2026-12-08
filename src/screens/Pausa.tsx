@@ -21,7 +21,7 @@ export default function Pausa({ onContinuar, onSair, onEncerrar }: {
             <div className="confirmacao" role="group" aria-label="Confirmar encerramento">
               <p><strong>Encerrar e ver o resultado?</strong></p>
               <div className="pausa__acoes">
-                <Botao variante="perigo" className="botao--confirmar" onClick={onEncerrar}>Sim, encerrar</Botao>
+                <Botao variante="perigo-forte" onClick={onEncerrar}>Sim, encerrar</Botao>
                 <Botao variante="fantasma" onClick={() => setConfirmando(false)}>Não, continuar jogando</Botao>
               </div>
             </div>
