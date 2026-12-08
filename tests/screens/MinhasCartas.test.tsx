@@ -71,3 +71,10 @@ test('importar arquivo inválido mostra o erro e não mexe nas cartas', async ()
   expect(await screen.findByText(/Arquivo inválido/)).toBeInTheDocument();
   expect(useConteudo.getState().cartas).toEqual(CARTAS_EXEMPLO);
 });
+
+test('escrever a mensagem do fim de jogo salva no conteúdo', () => {
+  useConteudo.setState({ mensagemFinal: '' });
+  render(<MinhasCartas />);
+  fireEvent.change(screen.getByLabelText('Mensagem do fim de jogo'), { target: { value: 'Feliz 1 ano 💜' } });
+  expect(useConteudo.getState().mensagemFinal).toBe('Feliz 1 ano 💜');
+});

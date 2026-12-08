@@ -13,6 +13,9 @@ interface EstadoConteudo {
   apagarCarta(id: string): void;
   alternarCarta(id: string): void;
   substituirTudo(categorias: Categoria[], cartas: Carta[]): void;
+  /** Texto especial mostrado na tela de fim de jogo ('' = nenhum). */
+  mensagemFinal: string;
+  salvarMensagemFinal(texto: string): void;
 }
 
 /** Cria ou substitui pelo id. */
@@ -38,6 +41,8 @@ export const useConteudo = create<EstadoConteudo>()(
         cartas: s.cartas.map(c => (c.id === id ? { ...c, ativa: !c.ativa } : c)),
       })),
       substituirTudo: (categorias, cartas) => set({ categorias, cartas }),
+      mensagemFinal: '',
+      salvarMensagemFinal: mensagemFinal => set({ mensagemFinal }),
     }),
     { name: 'conteudo', version: 1 },
   ),

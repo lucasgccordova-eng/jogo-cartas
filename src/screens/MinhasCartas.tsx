@@ -86,6 +86,20 @@ function Backup({ categorias, cartas, onSubstituir }: {
   );
 }
 
+/** Texto especial que aparece na tela de fim de jogo. */
+function MensagemFinal({ texto, onMudar }: { texto: string; onMudar: (texto: string) => void }) {
+  return (
+    <section className="backup" aria-label="Mensagem especial">
+      <h2 className="backup__titulo">Mensagem especial</h2>
+      <label className="campo">
+        <span className="backup__dica">Aparece na tela de fim de jogo, junto com o vencedor.</span>
+        <textarea rows={2} value={texto} aria-label="Mensagem do fim de jogo"
+          placeholder="Ex.: Feliz 1 ano, meu amor 💜" onChange={e => onMudar(e.target.value)} />
+      </label>
+    </section>
+  );
+}
+
 function FormCarta({ inicial, onSalvar, onCancelar }: {
   inicial: Carta;
   onSalvar: (carta: Carta) => void;
@@ -202,6 +216,7 @@ function FormCategoria({ onSalvar, onCancelar }: {
 export default function MinhasCartas() {
   const {
     categorias, cartas, salvarCategoria, apagarCategoria, salvarCarta, apagarCarta, alternarCarta, substituirTudo,
+    mensagemFinal, salvarMensagemFinal,
   } = useConteudo();
   const ir = useJogo(s => s.ir);
 
@@ -341,6 +356,8 @@ export default function MinhasCartas() {
       ) : (
         <p className="vazio">Crie uma categoria para começar a escrever cartas.</p>
       )}
+
+      <MensagemFinal texto={mensagemFinal} onMudar={salvarMensagemFinal} />
 
       <Backup categorias={categorias} cartas={cartas} onSubstituir={(novasCategorias, novasCartas) => {
         substituirTudo(novasCategorias, novasCartas);

@@ -1,4 +1,5 @@
 import { Botao } from '../components/ui';
+import { useConteudo } from '../store/conteudo';
 import { useJogo } from '../store/jogo';
 
 /** "A", "A e B", "A, B e C". */
@@ -11,6 +12,7 @@ const CORACOES = ['💜', '💗', '✨', '💜', '💖', '✨', '💜', '💗', 
 export default function FimDeJogo() {
   const { partida, ultimaConfig, iniciar, ir } = useJogo();
   const config = ultimaConfig ?? partida?.config;
+  const mensagemFinal = useConteudo(s => s.mensagemFinal.trim());
 
   const comPontos = partida?.config.pontuacao.ativa ?? false;
   const nomeDe = (id: string) => partida?.config.participantes.find(p => p.id === id)?.nome ?? '';
@@ -41,6 +43,8 @@ export default function FimDeJogo() {
             {partida.rodadaAtual} {partida.rodadaAtual === 1 ? 'rodada' : 'rodadas'}.
           </p>
         )}
+
+        {mensagemFinal && <p className="fim__mensagem">{mensagemFinal}</p>}
 
         {comPontos && (
           <ol className="ranking" aria-label="Ranking">
