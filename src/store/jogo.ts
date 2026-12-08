@@ -23,6 +23,7 @@ interface EstadoJogo {
   /** "Sortear novamente" uma carta; false se não houver alternativa ou limite atingido. */
   trocar(indice: number): boolean;
   avancarVez(): void;
+  permitirRepeticao(): void;
   encerrar(): void;
   pausar(): void;
   continuar(): void;
@@ -82,6 +83,7 @@ export const useJogo = create<EstadoJogo>()(
           naPartida(motor.avancarVez);
           set({ tela: get().partida?.status === 'terminada' ? 'fim' : 'passe' });
         },
+        permitirRepeticao: () => naPartida(motor.permitirRepeticao),
         encerrar: () => {
           naPartida(motor.encerrar);
           set({ tela: 'fim' });

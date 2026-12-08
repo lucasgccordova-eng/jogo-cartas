@@ -1,8 +1,16 @@
 import { describe, expect, test } from 'vitest';
 import {
   aplicarSorteio, avancarVez, continuar, encerrar, iniciarPartida, participanteDaVez, pausar,
-  podeSortearNovamente, registrarResultado, revelar, trocarNaVez,
+  permitirRepeticao, podeSortearNovamente, registrarResultado, revelar, trocarNaVez,
 } from '../../src/engine/partida';
+
+test('permitirRepeticao liga as duas chaves de repetição só na config da partida', () => {
+  const cfg = config({ repetirMesmaPessoa: false, repetirEntrePessoas: false });
+  const e = permitirRepeticao(iniciarPartida(cfg));
+  expect(e.config.repetirMesmaPessoa).toBe(true);
+  expect(e.config.repetirEntrePessoas).toBe(true);
+  expect(cfg.repetirMesmaPessoa).toBe(false); // a config original não muda
+});
 import type { Carta, ConfigPartida, Intensidade } from '../../src/types';
 
 function c(id: string, intensidade: Intensidade = 'leve', pontos = 1): Carta {

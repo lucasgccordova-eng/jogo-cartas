@@ -94,6 +94,11 @@ export function avancarVez(estado: EstadoPartida): EstadoPartida {
   return { ...base, vezAtual: 0, rodadaAtual: estado.rodadaAtual + 1 };
 }
 
+/** Quando o monte acaba: libera repetição só nesta partida (a config salva não muda). */
+export function permitirRepeticao(estado: EstadoPartida): EstadoPartida {
+  return { ...estado, config: { ...estado.config, repetirMesmaPessoa: true, repetirEntrePessoas: true } };
+}
+
 export function encerrar(estado: EstadoPartida): EstadoPartida {
   return { ...estado, status: 'terminada' };
 }

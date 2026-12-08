@@ -292,3 +292,55 @@ button.carta { cursor: pointer; }
 .rodape { margin-top: auto; display: flex; flex-direction: column; gap: 12px; position: sticky; bottom: 0; padding-top: 12px; background: linear-gradient(transparent, var(--fundo) 30%); }
 .rodape__botoes { display: flex; align-items: center; gap: 8px; }
 .erros { margin: 0; padding: 12px 16px 12px 32px; border-radius: var(--raio-m); background: rgba(255, 46, 154, .14); color: #ffb3d6; }
+
+/* ---------- Partida ---------- */
+.partida__topo { display: flex; align-items: center; justify-content: space-between; }
+.partida__rodada { color: var(--lilas); font-weight: 500; }
+.icone--pausa { width: 48px; height: 48px; background: var(--ameixa); color: var(--texto); font-size: 20px; }
+.partida__vez { font-size: 38px; font-weight: 700; }
+.partida__vez span { display: block; font-size: 17px; font-weight: 500; color: var(--lilas); }
+
+.mesa { display: flex; justify-content: center; }
+.mesa__lugar { width: 100%; max-width: 300px; }
+.mesa--varias {
+  justify-content: flex-start; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory;
+  margin-inline: -20px; padding: 8px 20px 16px; scrollbar-width: none;
+}
+.mesa--varias .mesa__lugar { flex: none; width: 78%; scroll-snap-align: center; }
+
+.aviso {
+  list-style: none; margin: 0; padding: 12px 16px; border-radius: var(--raio-m);
+  background: rgba(255, 143, 192, .14); color: #ffc2dc;
+}
+.sem-cartas { display: flex; flex-direction: column; gap: 12px; text-align: center; margin: auto 0; }
+.sem-cartas p { font-size: 20px; margin: 0 0 8px; }
+.botao[aria-disabled='true'] { opacity: .6; }
+
+/* ---------- Passe o celular ---------- */
+.tela--passe { justify-content: space-between; text-align: center; }
+.passe__miolo { margin: auto 0; display: flex; flex-direction: column; align-items: center; gap: 20px; }
+.passe__verso {
+  width: 140px; aspect-ratio: 2 / 3; border-radius: 22px; display: grid; place-items: center;
+  background: var(--verso); transform: rotate(-6deg);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, .45), inset 0 0 0 2px rgba(236, 226, 251, .25);
+}
+.passe__titulo { font-size: 34px; font-weight: 700; max-width: 14ch; }
+.passe__dica { margin: 0; color: var(--lilas); }
+
+/* ---------- Pausa (cobre tudo) ---------- */
+.pausa {
+  position: fixed; inset: 0; z-index: 10; display: grid; place-items: center; padding: 24px;
+  background: radial-gradient(120% 60% at 50% 0%, #4a2558 0%, transparent 60%), var(--fundo);
+}
+.pausa__miolo { width: 100%; max-width: 420px; text-align: center; display: flex; flex-direction: column; gap: 14px; }
+.pausa__icone { font-size: 44px; }
+.pausa__miolo h1 { font-size: 32px; }
+.pausa__miolo p { margin: 0 0 12px; color: var(--lilas); }
+.pausa__acoes { display: flex; flex-direction: column; gap: 10px; }
+
+/* ---------- Fim de jogo ---------- */
+.tela--fim { justify-content: space-between; text-align: center; }
+.fim__miolo { margin: auto 0; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.fim__coracao { font-size: 72px; filter: drop-shadow(0 0 24px rgba(255, 46, 154, .6)); }
+.fim__titulo { font-size: 44px; font-weight: 700; }
+.fim__resumo { margin: 0; color: var(--lilas); }
