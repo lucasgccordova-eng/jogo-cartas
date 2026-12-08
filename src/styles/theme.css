@@ -251,3 +251,44 @@ button.carta { cursor: pointer; }
 @media (prefers-reduced-motion: reduce) {
   .carta__miolo, .botao, .chave__bolinha { transition: none; }
 }
+
+/* ---------- Nova partida (assistente) ---------- */
+.tela__subtitulo { font-size: 30px; font-weight: 700; }
+.passos { display: flex; gap: 6px; }
+.passos__ponto { flex: 1; height: 6px; border-radius: var(--raio-p); background: var(--ameixa-clara); }
+.passos__ponto--feito { background: var(--lilas); }
+.passos__ponto--atual { background: var(--acento); }
+
+.bloco { display: flex; flex-direction: column; gap: 18px; }
+
+.linha-nome { display: flex; align-items: flex-end; gap: 10px; }
+.linha-nome__campo { flex: 1; }
+
+.lista-nomes { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; counter-reset: vez; }
+.lista-nomes__item {
+  display: flex; align-items: center; gap: 4px; counter-increment: vez;
+  background: var(--ameixa); border-radius: var(--raio-m); padding: 8px 8px 8px 16px;
+}
+.lista-nomes__item::before { content: counter(vez); color: var(--lilas); width: 1.6em; font-weight: 600; }
+.lista-nomes__nome { flex: 1; font-size: 19px; font-weight: 500; }
+.icone {
+  width: 40px; height: 40px; border: 0; border-radius: 50%; cursor: pointer;
+  background: transparent; color: var(--lilas); font-size: 18px;
+}
+.icone:disabled { opacity: .25; cursor: default; }
+.icone--perigo { color: #ff9db8; }
+
+.lista-chaves { display: flex; flex-direction: column; }
+.lista-chaves .chave { justify-content: space-between; padding: 10px 0; border-bottom: 1px solid rgba(185, 155, 224, .15); }
+.bloco > .chave { justify-content: space-between; text-align: left; }
+
+.receita { display: flex; flex-direction: column; gap: 10px; background: var(--ameixa); border-radius: var(--raio-g); padding: 16px 20px; }
+.receita__total { margin: 4px 0 0; text-align: right; font-weight: 600; color: var(--acento); }
+
+.resumo { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 12px 16px; background: var(--ameixa); border-radius: var(--raio-g); padding: 20px; }
+.resumo dt { color: var(--lilas); font-size: 15px; }
+.resumo dd { margin: 0; }
+
+.rodape { margin-top: auto; display: flex; flex-direction: column; gap: 12px; position: sticky; bottom: 0; padding-top: 12px; background: linear-gradient(transparent, var(--fundo) 30%); }
+.rodape__botoes { display: flex; align-items: center; gap: 8px; }
+.erros { margin: 0; padding: 12px 16px 12px 32px; border-radius: var(--raio-m); background: rgba(255, 46, 154, .14); color: #ffb3d6; }

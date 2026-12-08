@@ -1,0 +1,294 @@
+import { useState, type ReactNode } from 'react';
+import { Botao, Chave, Contador, NOMES_INTENSIDADE } from '../components/ui';
+import { validarConfig } from '../engine/validacao';
+import { embaralhar, novoId } from '../lib/random';
+import { useConteudo } from '../store/conteudo';
+import { useJogo } from '../store/jogo';
+import type { Categoria, ConfigPartida, Intensidade } from '../types';
+
+const INTENSIDADES: Intensidade[] = ['leve', 'ousado', 'picante'];
+const PASSOS = ['Quem joga', 'Categorias', 'Sorteio', 'Regras', 'Resumo'];
+
+/** Pré-preenche com a última configuração, ajustada às categorias que existem hoje. */
+function configInicial(
+  ultimaConfig: ConfigPartida | null,
+  ultimosParticipantes: ConfigPartida['participantes'],
+  categorias: Categoria[],
+): ConfigPartida {
+  const existentes = new Set(categorias.map(c => c.id));
+  if (ultimaConfig) {
+    const porVez = ultimaConfig.porVez.tipo === 'receita'
+      ? {
+        tipo: 'receita' as const,
+        receita: Object.fromEntries(Object.entries(ultimaConfig.porVez.receita).filter(([id]) => existentes.has(id))),
+      }
+      : ultimaConfig.porVez;
+    return {
+      ...ultimaConfig,
+      participantes: ultimosParticipantes.length > 0 ? ultimosParticipantes : ultimaConfig.participantes,
+      categoriasAtivas: ultimaConfig.categoriasAtivas.filter(id => existentes.has(id)),
+      porVez,
+    };
+  }
+  return {
+    participantes: ultimosParticipantes,
+    ordem: 'manual',
+    rodadas: 3,
+    categoriasAtivas: categorias.filter(c => c.ativa).map(c => c.id),
+    intensidades: [...INTENSIDADES],
+    porVez: { tipo: 'aleatorio', quantidade: 1 },
+    revelacao: 'individual',
+    repetirMesmaPessoa: false,
+    repetirEntrePessoas: false,
+    sortearNovamente: { ativo: true, limitePorVez: 1 },
+    pontuacao: { ativa: true, aoRecusar: 'nada' },
+  };
+}
+
+/** Grupo de pílulas de escolha única. */
+function Escolha<T extends string>({ rotulo, valor, opcoes, onMudar }: {
+  rotulo: string;
+  valor: T;
+  opcoes: { valor: T; nome: string }[];
+  onMudar: (valor: T) => void;
+}) {
+  return (
+    <div className="campo">
+      <span>{rotulo}</span>
+      <div className="pilulas" role="group" aria-label={rotulo}>
+        {opcoes.map(o => (
+          <button key={o.valor} type="button" className="pilula" aria-pressed={valor === o.valor}
+            onClick={() => onMudar(o.valor)}>{o.nome}</button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function Bloco({ titulo, children }: { titulo?: string; children: ReactNode }) {
+  return (
+    <section className="bloco">
+      {titulo && <h2 className="bloco__titulo">{titulo}</h2>}
+      {children}
+    </section>
+  );
+}
+
+export default function NovaPartida() {
+  const categorias = useConteudo(s => s.categorias);
+  const cartas = useConteudo(s => s.cartas);
+  const { ultimaConfig, ultimosParticipantes, iniciar, ir } = useJogo();
+
+  const [config, setConfig] = useState(() => configInicial(ultimaConfig, ultimosParticipantes, categorias));
+  const [passo, setPasso] = useState(0);
+  const [nome, setNome] = useState('');
+
+  const mudar = (parcial: Partial<ConfigPartida>) => setConfig(c => ({ ...c, ...parcial }));
+  const erros = validarConfig(config, cartas);
+  const ativas = categorias.filter(c => config.categoriasAtivas.includes(c.id));
+
+  // ---------- Passo 1: participantes ----------
+  const participantes = config.participantes;
+  function adicionar() {
+    const limpo = nome.trim();
+    if (!limpo) return;
+    mudar({ participantes: [...participantes, { id: novoId(), nome: limpo }] });
+    setNome('');
+  }
+  function mover(i: number, delta: number) {
+    const j = i + delta;
+    if (j < 0 || j >= participantes.length) return;
+    const lista = [...participantes];
+    [lista[i], lista[j]] = [lista[j], lista[i]];
+    mudar({ participantes: lista });
+  }
+
+  // ---------- Passo 2: categorias e intensidades ----------
+  function alternarCategoria(id: string, ligada: boolean) {
+    mudar({
+      categoriasAtivas: ligada
+        ? categorias.filter(c => c.id === id || config.categoriasAtivas.includes(c.id)).map(c => c.id)
+        : config.categoriasAtivas.filter(x => x !== id),
+    });
+  }
+  function alternarIntensidade(i: Intensidade) {
+    const tem = config.intensidades.includes(i);
+    mudar({ intensidades: tem ? config.intensidades.filter(x => x !== i) : INTENSIDADES.filter(x => x === i || config.intensidades.includes(x)) });
+  }
+
+  // ---------- Passo 3: sorteio ----------
+  const receita = config.porVez.tipo === 'receita' ? config.porVez.receita : {};
+  const totalReceita = ativas.reduce((soma, c) => soma + (receita[c.id] ?? 0), 0);
+  function mudarModo(tipo: 'aleatorio' | 'receita') {
+    if (tipo === config.porVez.tipo) return;
+    mudar({
+      porVez: tipo === 'aleatorio'
+        ? { tipo, quantidade: 1 }
+        : { tipo, receita: Object.fromEntries(ativas.map(c => [c.id, 1])) },
+    });
+  }
+
+  const telas = [
+    <Bloco key="p1">
+      <form className="linha-nome" onSubmit={e => { e.preventDefault(); adicionar(); }}>
+        <label className="campo linha-nome__campo">
+          <span>Nome</span>
+          <input value={nome} onChange={e => setNome(e.target.value)} placeholder="Quem vai jogar?" />
+        </label>
+        <Botao type="submit" disabled={!nome.trim()}>Adicionar</Botao>
+      </form>
+
+      {participantes.length === 0 ? (
+        <p className="vazio">Adicione pelo menos duas pessoas.</p>
+      ) : (
+        <ol className="lista-nomes">
+          {participantes.map((p, i) => (
+            <li key={p.id} className="lista-nomes__item">
+              <span className="lista-nomes__nome">{p.nome}</span>
+              <button type="button" className="icone" aria-label={`Subir ${p.nome}`} disabled={i === 0} onClick={() => mover(i, -1)}>↑</button>
+              <button type="button" className="icone" aria-label={`Descer ${p.nome}`} disabled={i === participantes.length - 1} onClick={() => mover(i, 1)}>↓</button>
+              <button type="button" className="icone icone--perigo" aria-label={`Remover ${p.nome}`}
+                onClick={() => mudar({ participantes: participantes.filter(x => x.id !== p.id) })}>✕</button>
+            </li>
+          ))}
+        </ol>
+      )}
+
+      <Botao variante="secundario" disabled={participantes.length < 2}
+        onClick={() => mudar({ participantes: embaralhar(participantes) })}>Embaralhar ordem</Botao>
+
+      <Escolha rotulo="Ordem de jogo" valor={config.ordem} onMudar={ordem => mudar({ ordem })}
+        opcoes={[{ valor: 'manual', nome: 'Como está na lista' }, { valor: 'aleatoria', nome: 'Sortear ao começar' }]} />
+    </Bloco>,
+
+    <Bloco key="p2">
+      <div className="lista-chaves">
+        {categorias.map(c => (
+          <Chave key={c.id} rotulo={<><span aria-hidden="true">{c.emoji}</span> {c.nome}</>}
+            ligado={config.categoriasAtivas.includes(c.id)} onMudar={l => alternarCategoria(c.id, l)} />
+        ))}
+      </div>
+      <div className="campo">
+        <span>Intensidades</span>
+        <div className="pilulas" role="group" aria-label="Intensidades">
+          {INTENSIDADES.map(i => (
+            <button key={i} type="button" className={`pilula pilula--${i}`} aria-pressed={config.intensidades.includes(i)}
+              onClick={() => alternarIntensidade(i)}>{NOMES_INTENSIDADE[i]}</button>
+          ))}
+        </div>
+      </div>
+    </Bloco>,
+
+    <Bloco key="p3">
+      <Escolha rotulo="Como sortear" valor={config.porVez.tipo} onMudar={mudarModo}
+        opcoes={[{ valor: 'aleatorio', nome: 'Aleatório' }, { valor: 'receita', nome: 'Receita' }]} />
+
+      {config.porVez.tipo === 'aleatorio' ? (
+        <Contador rotulo="Cartas por vez" valor={config.porVez.quantidade} min={1} max={10}
+          onMudar={quantidade => mudar({ porVez: { tipo: 'aleatorio', quantidade } })} />
+      ) : (
+        <div className="receita">
+          {ativas.length === 0 && <p className="vazio">Ligue alguma categoria no passo anterior.</p>}
+          {ativas.map(c => (
+            <Contador key={c.id} rotulo={c.nome} valor={receita[c.id] ?? 0} min={0} max={5}
+              onMudar={n => mudar({ porVez: { tipo: 'receita', receita: { ...receita, [c.id]: n } } })} />
+          ))}
+          <p className="receita__total">Total: {totalReceita} {totalReceita === 1 ? 'carta' : 'cartas'} por vez</p>
+        </div>
+      )}
+
+      <Escolha rotulo="Revelar as cartas" valor={config.revelacao} onMudar={revelacao => mudar({ revelacao })}
+        opcoes={[{ valor: 'individual', nome: 'Uma por uma' }, { valor: 'lote', nome: 'Todas juntas' }]} />
+
+      <Chave rotulo="Pode sortear de novo uma carta" ligado={config.sortearNovamente.ativo}
+        onMudar={ativo => mudar({ sortearNovamente: { ...config.sortearNovamente, ativo } })} />
+      {config.sortearNovamente.ativo && (
+        <Contador rotulo="Trocas por vez" valor={config.sortearNovamente.limitePorVez} min={1} max={5}
+          onMudar={limitePorVez => mudar({ sortearNovamente: { ...config.sortearNovamente, limitePorVez } })} />
+      )}
+    </Bloco>,
+
+    <Bloco key="p4">
+      <Chave rotulo="Mesma carta pode voltar para a mesma pessoa" ligado={config.repetirMesmaPessoa}
+        onMudar={repetirMesmaPessoa => mudar({ repetirMesmaPessoa })} />
+      <Chave rotulo="Carta de uma pessoa pode sair para outra" ligado={config.repetirEntrePessoas}
+        onMudar={repetirEntrePessoas => mudar({ repetirEntrePessoas })} />
+
+      <Chave rotulo="Sem limite de rodadas" ligado={config.rodadas === null}
+        onMudar={semLimite => mudar({ rodadas: semLimite ? null : 3 })} />
+      {config.rodadas !== null && (
+        <Contador rotulo="Rodadas" valor={config.rodadas} min={1} max={30} onMudar={rodadas => mudar({ rodadas })} />
+      )}
+
+      <Chave rotulo="Contar pontos" ligado={config.pontuacao.ativa}
+        onMudar={ativa => mudar({ pontuacao: { ...config.pontuacao, ativa } })} />
+      {config.pontuacao.ativa && (
+        <Escolha rotulo="Quem recusa uma carta" valor={config.pontuacao.aoRecusar}
+          onMudar={aoRecusar => mudar({ pontuacao: { ...config.pontuacao, aoRecusar } })}
+          opcoes={[
+            { valor: 'perdePontos', nome: 'Perde os pontos' },
+            { valor: 'prenda', nome: 'Paga prenda' },
+            { valor: 'nada', nome: 'Nada acontece' },
+          ]} />
+      )}
+    </Bloco>,
+
+    <Bloco key="p5">
+      <dl className="resumo">
+        <dt>Quem joga</dt>
+        <dd>{participantes.map(p => p.nome).join(', ') || 'Ninguém ainda'}{config.ordem === 'aleatoria' ? ' (ordem sorteada)' : ''}</dd>
+        <dt>Categorias</dt>
+        <dd>{ativas.map(c => `${c.emoji} ${c.nome}`).join(', ') || 'Nenhuma'}</dd>
+        <dt>Intensidades</dt>
+        <dd>{config.intensidades.map(i => NOMES_INTENSIDADE[i]).join(', ') || 'Nenhuma'}</dd>
+        <dt>Por vez</dt>
+        <dd>
+          {config.porVez.tipo === 'aleatorio'
+            ? `${config.porVez.quantidade} ${config.porVez.quantidade === 1 ? 'carta aleatória' : 'cartas aleatórias'}`
+            : ativas.filter(c => (receita[c.id] ?? 0) > 0).map(c => `${receita[c.id]} ${c.nome}`).join(' + ') || 'Nenhuma carta'}
+          {config.revelacao === 'individual' ? ', reveladas uma por uma' : ', reveladas juntas'}
+        </dd>
+        <dt>Rodadas</dt>
+        <dd>{config.rodadas === null ? 'Sem limite' : config.rodadas}</dd>
+        <dt>Pontos</dt>
+        <dd>{config.pontuacao.ativa ? 'Valendo' : 'Só diversão'}</dd>
+      </dl>
+    </Bloco>,
+  ];
+
+  const ultimo = passo === PASSOS.length - 1;
+
+  return (
+    <main className="tela tela--nova">
+      <header className="barra">
+        <Botao variante="fantasma" onClick={() => ir('home')} aria-label="Voltar para o início">‹ Início</Botao>
+        <h1 className="barra__titulo">Nova partida</h1>
+      </header>
+
+      <div className="passos" aria-label={`Passo ${passo + 1} de ${PASSOS.length}`}>
+        {PASSOS.map((p, i) => (
+          <span key={p} className={`passos__ponto${i === passo ? ' passos__ponto--atual' : ''}${i < passo ? ' passos__ponto--feito' : ''}`} />
+        ))}
+      </div>
+      <h2 className="tela__subtitulo">{PASSOS[passo]}</h2>
+
+      {telas[passo]}
+
+      <footer className="rodape">
+        {ultimo && erros.length > 0 && (
+          <ul className="erros" role="alert">
+            {erros.map(e => <li key={e}>{e}</li>)}
+          </ul>
+        )}
+        <div className="rodape__botoes">
+          {passo > 0 && <Botao variante="fantasma" onClick={() => setPasso(passo - 1)}>Voltar</Botao>}
+          {ultimo ? (
+            <Botao grande disabled={erros.length > 0} onClick={() => iniciar(config)}>Começar</Botao>
+          ) : (
+            <Botao grande onClick={() => setPasso(passo + 1)}>Avançar</Botao>
+          )}
+        </div>
+      </footer>
+    </main>
+  );
+}
