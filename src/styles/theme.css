@@ -1,0 +1,11 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap');
+
+:root {
+  --fundo: #2a1433;   /* ameixa escuro / roxo profundo */
+  --carta: #e6dcf7;   /* lilás/lavanda claro */
+  --acento: #ff5fa2;  /* rosa quente */
+  --picante: #e0249a; /* magenta */
+  --texto: #f6effb;
+
+  --fonte-titulo: 'Fredoka', system-ui, sans-serif;
+}

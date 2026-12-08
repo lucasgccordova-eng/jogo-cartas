@@ -1,0 +1,20 @@
+# Jogo de Cartas do Casal — Regras do projeto
+
+- Responda sempre em português.
+- Siga o `docs/plano.md` tarefa por tarefa, sem pular nem adiantar tarefas.
+- Spec de design: `docs/design.md`.
+- Testes primeiro: escreva o teste, rode e veja falhar, implemente, rode e veja passar.
+- Faça um commit no fim de cada tarefa com a mensagem indicada no plano.
+- Não adicione bibliotecas além das listadas no plano sem perguntar.
+- Se algo do plano estiver errado ou impossível, pare e pergunte em vez de improvisar.
+
+## Decisões tomadas
+
+- Tarefa 1: não fazer o commit intermediário `chore: projeto vite` do Passo 1; só o commit do fim da tarefa (`feat: tipos, seed e deploy`).
+
+## Ambiente (Windows)
+
+- O projeto fica em `C:\dev\jogo-cartas`, fora do OneDrive, para o `node_modules` não ser sincronizado.
+- Shell padrão é Windows PowerShell 5.1: não existe `&&`; use `;` com `if ($?) { ... }`, ou rode pelo Git Bash.
+- A política de execução está `Restricted`: chame `npm.cmd` / `npx.cmd` em vez de `npm` / `npx` no PowerShell.
+- O projeto Vite é criado direto nesta pasta (não numa subpasta `jogo-cartas/`).
