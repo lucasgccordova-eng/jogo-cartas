@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import CartaView from '../components/CartaView';
 import { Botao } from '../components/ui';
-import { participanteDaVez } from '../engine/partida';
+import { participanteDaVez, podeSortearNovamente } from '../engine/partida';
 import { useShake } from '../hooks/useShake';
 import { vibrar } from '../lib/vibrar';
 import { TODAS_CATEGORIAS, type Faltou } from '../engine/sorteio';
@@ -10,9 +10,13 @@ import { useJogo } from '../store/jogo';
 import Pausa from './Pausa';
 
 const TRAVA_PROXIMA_MS = 800;
+const TEMPO_AVISO_MS = 2500;
 
 export default function Partida() {
-  const { partida, sortear, revelar, avancarVez, permitirRepeticao, pausar, continuar, encerrar, ir } = useJogo();
+  const {
+    partida, sortear, revelar, registrarResultado, trocar, avancarVez, permitirRepeticao,
+    pausar, continuar, encerrar, ir,
+  } = useJogo();
   const categorias = useConteudo(s => s.categorias);
 
   const [faltaram, setFaltaram] = useState<Faltou[]>([]);
@@ -26,6 +30,14 @@ export default function Partida() {
     return () => clearTimeout(t);
   }, [proximaTravada]);
   const [distribuindo, setDistribuindo] = useState(false);
+  const [placarAberto, setPlacarAberto] = useState(false);
+  const [aviso, setAviso] = useState<{ texto: string; id: number } | null>(null);
+  useEffect(() => {
+    if (!aviso) return;
+    const t = setTimeout(() => setAviso(null), TEMPO_AVISO_MS);
+    return () => clearTimeout(t);
+  }, [aviso]);
+  const mostrarAviso = (texto: string) => setAviso({ texto, id: Date.now() });
 
   function fazerSorteio() {
     if (sorteando.current) return;
@@ -79,11 +91,29 @@ export default function Partida() {
     : `Rodada ${partida.rodadaAtual} de ${config.rodadas}`;
 
   const nomeCategoria = (id: string) => categorias.find(c => c.id === id)?.nome ?? 'uma categoria';
+  const nomeDe = (id: string) => config.participantes.find(p => p.id === id)?.nome ?? '';
+  const comPontos = config.pontuacao.ativa;
+  const podeTrocar = podeSortearNovamente(partida);
+
+  function marcar(indice: number, resultado: 'cumpriu' | 'recusou') {
+    registrarResultado(indice, resultado);
+    if (resultado === 'recusou' && config.pontuacao.aoRecusar === 'prenda') mostrarAviso('Paga prenda! 😈');
+  }
+
+  function trocarCarta(indice: number) {
+    if (!trocar(indice)) mostrarAviso('Não tem outra carta para trocar 🙈');
+  }
 
   return (
     <main className="tela tela--partida">
       <header className="partida__topo">
         <span className="partida__rodada">{rodada}</span>
+        {comPontos && (
+          <button type="button" className="placar-mini" aria-label={`Placar: ${partida.ordemTurnos.map(id => `${nomeDe(id)} ${partida.placar[id] ?? 0}`).join(', ')}`}
+            onClick={() => setPlacarAberto(true)}>
+            <span aria-hidden="true">⭐ {partida.ordemTurnos.map(id => partida.placar[id] ?? 0).join(' × ')}</span>
+          </button>
+        )}
         <button type="button" className="icone icone--pausa" aria-label="Pausar" onClick={fazerPausa}>⏸</button>
       </header>
 
@@ -111,8 +141,28 @@ export default function Partida() {
                   categoria={categorias.find(c => c.id === item.carta.categoriaId)}
                   revelada={item.revelada}
                   onRevelar={() => revelar(i)}
-                  mostrarPontos={false}
+                  mostrarPontos={comPontos}
                 />
+                {item.revelada && (comPontos || podeTrocar) && (
+                  <div className="carta-acoes">
+                    {comPontos && (
+                      <>
+                        <button type="button" className="carta-acao carta-acao--cumpriu"
+                          aria-pressed={item.resultado === 'cumpriu'} onClick={() => marcar(i, 'cumpriu')}>
+                          <span aria-hidden="true">✅</span> Cumpriu
+                        </button>
+                        <button type="button" className="carta-acao carta-acao--recusou"
+                          aria-pressed={item.resultado === 'recusou'} onClick={() => marcar(i, 'recusou')}>
+                          <span aria-hidden="true">❌</span> Recusou
+                        </button>
+                      </>
+                    )}
+                    {podeTrocar && (
+                      <button type="button" className="carta-acao carta-acao--trocar" aria-label="Sortear novamente esta carta"
+                        onClick={() => trocarCarta(i)}>🔄</button>
+                    )}
+                  </div>
+                )}
               </div>
             ))}
           </div>
@@ -124,6 +174,28 @@ export default function Partida() {
           <p>Não sobrou nenhuma carta para sortear 🙈</p>
           <Botao grande onClick={liberarRepeticao}>Permitir repetição</Botao>
           <Botao variante="secundario" onClick={encerrar}>Encerrar</Botao>
+        </div>
+      )}
+
+      {aviso && (
+        <div key={aviso.id} className="toast" role="status">{aviso.texto}</div>
+      )}
+
+      {placarAberto && (
+        <div className="folha" role="dialog" aria-modal="true" aria-label="Placar" onClick={() => setPlacarAberto(false)}>
+          <div className="folha__miolo" onClick={e => e.stopPropagation()}>
+            <h2>Placar</h2>
+            <ol className="placar-lista">
+              {[...partida.ordemTurnos]
+                .sort((x, y) => (partida.placar[y] ?? 0) - (partida.placar[x] ?? 0))
+                .map(id => (
+                  <li key={id} className={id === idDaVez ? 'placar-lista__vez' : ''}>
+                    <span>{nomeDe(id)}</span><strong>{partida.placar[id] ?? 0}</strong>
+                  </li>
+                ))}
+            </ol>
+            <Botao onClick={() => setPlacarAberto(false)}>Fechar</Botao>
+          </div>
         </div>
       )}
 
