@@ -1,3 +1,4 @@
+import casal from '../data/temas/noite-do-casal.json';
 import natal from '../data/temas/natal.json';
 import viagem from '../data/temas/viagem.json';
 import festa from '../data/temas/festa-com-amigos.json';
@@ -18,7 +19,7 @@ export interface Tema extends Conteudo {
   versao: number;
 }
 
-export const TEMAS = [natal, viagem, festa] as Tema[];
+export const TEMAS = [casal, natal, viagem, festa] as Tema[];
 
 const normal = (nome: string) => nome.trim().toLocaleLowerCase('pt-BR');
 

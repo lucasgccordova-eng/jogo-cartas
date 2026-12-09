@@ -1,0 +1,2363 @@
+{
+  "id": "noite-do-casal",
+  "nome": "Noite do casal",
+  "emoji": "💞",
+  "descricao": "Perguntas, desafios, conversas, competições, surpresas e cartas especiais para vocês dois.",
+  "versao": 1,
+  "categorias": [
+    {
+      "id": "casal-perguntas",
+      "nome": "Perguntas",
+      "emoji": "💬",
+      "cor": "#b39ddb",
+      "ativa": true
+    },
+    {
+      "id": "casal-desafios",
+      "nome": "Desafios",
+      "emoji": "🔥",
+      "cor": "#f06292",
+      "ativa": true
+    },
+    {
+      "id": "casal-temas",
+      "nome": "Temas de conversa",
+      "emoji": "🗨️",
+      "cor": "#9575cd",
+      "ativa": true
+    },
+    {
+      "id": "casal-competicao",
+      "nome": "Competição",
+      "emoji": "🏆",
+      "cor": "#ba68c8",
+      "ativa": true
+    },
+    {
+      "id": "casal-surpresa",
+      "nome": "Surpresa",
+      "emoji": "🎁",
+      "cor": "#e040fb",
+      "ativa": true
+    },
+    {
+      "id": "casal-especiais",
+      "nome": "Cartas especiais",
+      "emoji": "⚡",
+      "cor": "#ffd54f",
+      "ativa": true
+    }
+  ],
+  "cartas": [
+    {
+      "id": "casal-1",
+      "categoriaId": "casal-perguntas",
+      "texto": "Qual foi sua primeira impressão de mim?",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "casal-2",
+      "categoriaId": "casal-perguntas",
+      "texto": "Qual característica minha você mais admira?",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "casal-3",
+      "categoriaId": "casal-perguntas",
+      "texto": "Qual foi o momento mais engraçado que vivemos juntos?",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "casal-4",
+      "categoriaId": "casal-perguntas",
+      "texto": "Qual lembrança nossa você gostaria de reviver?",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "casal-5",
+      "categoriaId": "casal-perguntas",
+      "texto": "O que você acha que temos em comum?",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "casal-6",
+      "categoriaId": "casal-perguntas",
+      "texto": "Qual mania minha você acha engraçada?",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "casal-7",
+      "categoriaId": "casal-perguntas",
+      "texto": "Qual foi o momento em que percebeu que estava gostando de mim?",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "casal-8",
+      "categoriaId": "casal-perguntas",
+      "texto": "Qual viagem gostaria de fazer comigo?",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "casal-9",
+      "categoriaId": "casal-perguntas",
+      "texto": "Qual seria nosso encontro perfeito?",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "casal-10",
+      "categoriaId": "casal-perguntas",
+      "texto": "O que você acha que eu faço melhor do que imagino?",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "casal-11",
+      "categoriaId": "casal-perguntas",
+      "texto": "Qual música te lembra de mim?",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "casal-12",
+      "categoriaId": "casal-perguntas",
+      "texto": "Qual foi a coisa mais espontânea que já fizemos?",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "casal-13",
+      "categoriaId": "casal-perguntas",
+      "texto": "Se pudéssemos morar em qualquer lugar, onde seria?",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "casal-14",
+      "categoriaId": "casal-perguntas",
+      "texto": "Qual comida você gostaria que aprendêssemos a preparar juntos?",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "casal-15",
+      "categoriaId": "casal-perguntas",
+      "texto": "O que você acha que nunca deveríamos deixar de fazer como casal?",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "casal-16",
+      "categoriaId": "casal-perguntas",
+      "texto": "Qual personagem fictício mais combina comigo?",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "casal-17",
+      "categoriaId": "casal-perguntas",
+      "texto": "Qual seria nosso programa perfeito em um dia de chuva?",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "casal-18",
+      "categoriaId": "casal-perguntas",
+      "texto": "O que você gostaria de experimentar pela primeira vez comigo?",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "casal-19",
+      "categoriaId": "casal-perguntas",
+      "texto": "Qual presente meu mais marcou você?",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "casal-20",
+      "categoriaId": "casal-perguntas",
+      "texto": "Qual é uma coisa que você gostaria que fizéssemos mais vezes?",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "casal-21",
+      "categoriaId": "casal-perguntas",
+      "texto": "Qual hábito meu você acabou adquirindo?",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "casal-22",
+      "categoriaId": "casal-perguntas",
+      "texto": "Se nossa relação fosse um filme, qual seria o gênero?",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "casal-23",
+      "categoriaId": "casal-perguntas",
+      "texto": "Qual foi a maior surpresa que já fiz para você?",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "casal-24",
+      "categoriaId": "casal-perguntas",
+      "texto": "O que faz você se sentir mais amado?",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "casal-25",
+      "categoriaId": "casal-perguntas",
+      "texto": "Qual é uma coisa que você ainda quer descobrir sobre mim?",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "casal-26",
+      "categoriaId": "casal-perguntas",
+      "texto": "Qual foi a vez em que mais sentiu ciúmes de mim?",
+      "intensidade": "ousado",
+      "pontos": 2,
+      "ativa": true
+    },
+    {
+      "id": "casal-27",
+      "categoriaId": "casal-perguntas",
+      "texto": "Qual pensamento sobre mim você já teve, mas nunca contou?",
+      "intensidade": "ousado",
+      "pontos": 2,
+      "ativa": true
+    },
+    {
+      "id": "casal-28",
+      "categoriaId": "casal-perguntas",
+      "texto": "Qual roupa minha você acha mais atraente?",
+      "intensidade": "ousado",
+      "pontos": 2,
+      "ativa": true
+    },
+    {
+      "id": "casal-29",
+      "categoriaId": "casal-perguntas",
+      "texto": "Já sentiu vontade de me beijar em um momento inesperado?",
+      "intensidade": "ousado",
+      "pontos": 2,
+      "ativa": true
+    },
+    {
+      "id": "casal-30",
+      "categoriaId": "casal-perguntas",
+      "texto": "Qual foi nosso beijo mais marcante?",
+      "intensidade": "ousado",
+      "pontos": 2,
+      "ativa": true
+    },
+    {
+      "id": "casal-31",
+      "categoriaId": "casal-perguntas",
+      "texto": "O que eu faço que deixa você sem jeito?",
+      "intensidade": "ousado",
+      "pontos": 2,
+      "ativa": true
+    },
+    {
+      "id": "casal-32",
+      "categoriaId": "casal-perguntas",
+      "texto": "Qual atitude minha mais desperta seu interesse?",
+      "intensidade": "ousado",
+      "pontos": 2,
+      "ativa": true
+    },
+    {
+      "id": "casal-33",
+      "categoriaId": "casal-perguntas",
+      "texto": "Já fingiu estar bravo comigo quando, na verdade, queria atenção?",
+      "intensidade": "ousado",
+      "pontos": 2,
+      "ativa": true
+    },
+    {
+      "id": "casal-34",
+      "categoriaId": "casal-perguntas",
+      "texto": "Qual foi a situação em que mais teve vontade de ficar sozinho comigo?",
+      "intensidade": "ousado",
+      "pontos": 2,
+      "ativa": true
+    },
+    {
+      "id": "casal-35",
+      "categoriaId": "casal-perguntas",
+      "texto": "O que você gostaria que eu fizesse mais vezes quando estamos juntos?",
+      "intensidade": "ousado",
+      "pontos": 2,
+      "ativa": true
+    },
+    {
+      "id": "casal-36",
+      "categoriaId": "casal-perguntas",
+      "texto": "Qual elogio meu você gostaria de ouvir mais?",
+      "intensidade": "ousado",
+      "pontos": 2,
+      "ativa": true
+    },
+    {
+      "id": "casal-37",
+      "categoriaId": "casal-perguntas",
+      "texto": "Qual foi sua fantasia de encontro mais inusitada?",
+      "intensidade": "ousado",
+      "pontos": 2,
+      "ativa": true
+    },
+    {
+      "id": "casal-38",
+      "categoriaId": "casal-perguntas",
+      "texto": "Qual detalhe físico meu mais chama sua atenção?",
+      "intensidade": "ousado",
+      "pontos": 2,
+      "ativa": true
+    },
+    {
+      "id": "casal-39",
+      "categoriaId": "casal-perguntas",
+      "texto": "Você prefere tomar a iniciativa ou ser surpreendido?",
+      "intensidade": "ousado",
+      "pontos": 2,
+      "ativa": true
+    },
+    {
+      "id": "casal-40",
+      "categoriaId": "casal-perguntas",
+      "texto": "Qual foi o momento em que mais sentiu saudade de mim?",
+      "intensidade": "ousado",
+      "pontos": 2,
+      "ativa": true
+    },
+    {
+      "id": "casal-41",
+      "categoriaId": "casal-perguntas",
+      "texto": "Qual coisa você tem curiosidade de experimentar comigo?",
+      "intensidade": "ousado",
+      "pontos": 2,
+      "ativa": true
+    },
+    {
+      "id": "casal-42",
+      "categoriaId": "casal-perguntas",
+      "texto": "Já ficou nervoso antes de me encontrar? Quando?",
+      "intensidade": "ousado",
+      "pontos": 2,
+      "ativa": true
+    },
+    {
+      "id": "casal-43",
+      "categoriaId": "casal-perguntas",
+      "texto": "Qual tipo de provocação mais funciona com você?",
+      "intensidade": "ousado",
+      "pontos": 2,
+      "ativa": true
+    },
+    {
+      "id": "casal-44",
+      "categoriaId": "casal-perguntas",
+      "texto": "Qual foi a situação mais constrangedora que já vivemos como casal?",
+      "intensidade": "ousado",
+      "pontos": 2,
+      "ativa": true
+    },
+    {
+      "id": "casal-45",
+      "categoriaId": "casal-perguntas",
+      "texto": "O que você gostaria que eu tivesse coragem de perguntar?",
+      "intensidade": "ousado",
+      "pontos": 2,
+      "ativa": true
+    },
+    {
+      "id": "casal-46",
+      "categoriaId": "casal-perguntas",
+      "texto": "Qual tipo de beijo mais gosta?",
+      "intensidade": "picante",
+      "pontos": 3,
+      "ativa": true
+    },
+    {
+      "id": "casal-47",
+      "categoriaId": "casal-perguntas",
+      "texto": "Qual parte do meu corpo mais chama sua atenção?",
+      "intensidade": "picante",
+      "pontos": 3,
+      "ativa": true
+    },
+    {
+      "id": "casal-48",
+      "categoriaId": "casal-perguntas",
+      "texto": "Você prefere beijos demorados ou mais intensos?",
+      "intensidade": "picante",
+      "pontos": 3,
+      "ativa": true
+    },
+    {
+      "id": "casal-49",
+      "categoriaId": "casal-perguntas",
+      "texto": "Qual ambiente considera mais estimulante para um momento íntimo?",
+      "intensidade": "picante",
+      "pontos": 3,
+      "ativa": true
+    },
+    {
+      "id": "casal-50",
+      "categoriaId": "casal-perguntas",
+      "texto": "O que mais desperta seu desejo?",
+      "intensidade": "picante",
+      "pontos": 3,
+      "ativa": true
+    },
+    {
+      "id": "casal-51",
+      "categoriaId": "casal-perguntas",
+      "texto": "Prefere uma iniciativa inesperada ou uma provocação gradual?",
+      "intensidade": "picante",
+      "pontos": 3,
+      "ativa": true
+    },
+    {
+      "id": "casal-52",
+      "categoriaId": "casal-perguntas",
+      "texto": "Qual foi nosso momento de maior química?",
+      "intensidade": "picante",
+      "pontos": 3,
+      "ativa": true
+    },
+    {
+      "id": "casal-53",
+      "categoriaId": "casal-perguntas",
+      "texto": "Existe alguma coisa que gostaria de experimentar na intimidade?",
+      "intensidade": "picante",
+      "pontos": 3,
+      "ativa": true
+    },
+    {
+      "id": "casal-54",
+      "categoriaId": "casal-perguntas",
+      "texto": "Você prefere luz acesa, meia-luz ou escuridão?",
+      "intensidade": "picante",
+      "pontos": 3,
+      "ativa": true
+    },
+    {
+      "id": "casal-55",
+      "categoriaId": "casal-perguntas",
+      "texto": "Qual tipo de carinho mais te provoca?",
+      "intensidade": "picante",
+      "pontos": 3,
+      "ativa": true
+    },
+    {
+      "id": "casal-56",
+      "categoriaId": "casal-perguntas",
+      "texto": "Qual beijo meu você gostaria de repetir agora?",
+      "intensidade": "picante",
+      "pontos": 3,
+      "ativa": true
+    },
+    {
+      "id": "casal-57",
+      "categoriaId": "casal-perguntas",
+      "texto": "Você gosta mais de provocar ou ser provocado?",
+      "intensidade": "picante",
+      "pontos": 3,
+      "ativa": true
+    },
+    {
+      "id": "casal-58",
+      "categoriaId": "casal-perguntas",
+      "texto": "Qual é sua maior fraqueza quando estamos a sós?",
+      "intensidade": "picante",
+      "pontos": 3,
+      "ativa": true
+    },
+    {
+      "id": "casal-59",
+      "categoriaId": "casal-perguntas",
+      "texto": "Qual tipo de surpresa sensual gostaria de receber?",
+      "intensidade": "picante",
+      "pontos": 3,
+      "ativa": true
+    },
+    {
+      "id": "casal-60",
+      "categoriaId": "casal-perguntas",
+      "texto": "Existe alguma fantasia romântica ou sensual que ainda não compartilhou comigo?",
+      "intensidade": "picante",
+      "pontos": 3,
+      "ativa": true
+    },
+    {
+      "id": "casal-61",
+      "categoriaId": "casal-perguntas",
+      "texto": "Qual momento do dia você considera mais propício para intimidade?",
+      "intensidade": "picante",
+      "pontos": 3,
+      "ativa": true
+    },
+    {
+      "id": "casal-62",
+      "categoriaId": "casal-perguntas",
+      "texto": "O que torna um beijo inesquecível para você?",
+      "intensidade": "picante",
+      "pontos": 3,
+      "ativa": true
+    },
+    {
+      "id": "casal-63",
+      "categoriaId": "casal-perguntas",
+      "texto": "Qual é uma coisa que gostaria que fizéssemos mais durante nossas noites juntos?",
+      "intensidade": "picante",
+      "pontos": 3,
+      "ativa": true
+    },
+    {
+      "id": "casal-64",
+      "categoriaId": "casal-perguntas",
+      "texto": "Qual elogio sensual gostaria de receber?",
+      "intensidade": "picante",
+      "pontos": 3,
+      "ativa": true
+    },
+    {
+      "id": "casal-65",
+      "categoriaId": "casal-perguntas",
+      "texto": "Se pudesse escolher uma noite inteira só para nós, como seria?",
+      "intensidade": "picante",
+      "pontos": 3,
+      "ativa": true
+    },
+    {
+      "id": "casal-66",
+      "categoriaId": "casal-desafios",
+      "texto": "Faça uma imitação minha.",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "casal-67",
+      "categoriaId": "casal-desafios",
+      "texto": "Dance comigo por 30 segundos.",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true,
+      "tempoSegundos": 30
+    },
+    {
+      "id": "casal-68",
+      "categoriaId": "casal-desafios",
+      "texto": "Dê um abraço de um minuto.",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true,
+      "tempoSegundos": 60
+    },
+    {
+      "id": "casal-69",
+      "categoriaId": "casal-desafios",
+      "texto": "Escolha uma música para dançarmos juntos.",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "casal-70",
+      "categoriaId": "casal-desafios",
+      "texto": "Faça uma declaração improvisada.",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "casal-71",
+      "categoriaId": "casal-desafios",
+      "texto": "Tente me fazer rir em 30 segundos.",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true,
+      "tempoSegundos": 30
+    },
+    {
+      "id": "casal-72",
+      "categoriaId": "casal-desafios",
+      "texto": "Faça carinho no meu cabelo por um minuto.",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true,
+      "tempoSegundos": 60
+    },
+    {
+      "id": "casal-73",
+      "categoriaId": "casal-desafios",
+      "texto": "Recrie nossa primeira conversa.",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "casal-74",
+      "categoriaId": "casal-desafios",
+      "texto": "Dê três elogios sem repetir características.",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "casal-75",
+      "categoriaId": "casal-desafios",
+      "texto": "Faça uma pose para uma foto engraçada comigo.",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "casal-76",
+      "categoriaId": "casal-desafios",
+      "texto": "Cante um trecho de uma música que lembra nosso namoro.",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "casal-77",
+      "categoriaId": "casal-desafios",
+      "texto": "Escolha um apelido novo para mim.",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "casal-78",
+      "categoriaId": "casal-desafios",
+      "texto": "Conte uma história nossa como se fosse um narrador de futebol.",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "casal-79",
+      "categoriaId": "casal-desafios",
+      "texto": "Me dê um beijo surpresa.",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "casal-80",
+      "categoriaId": "casal-desafios",
+      "texto": "Segure minha mão até o próximo sorteio.",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "casal-81",
+      "categoriaId": "casal-desafios",
+      "texto": "Faça uma massagem nos meus ombros.",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "casal-82",
+      "categoriaId": "casal-desafios",
+      "texto": "Imite como eu fico quando estou com sono.",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "casal-83",
+      "categoriaId": "casal-desafios",
+      "texto": "Escolha uma memória nossa e conte com todos os detalhes.",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "casal-84",
+      "categoriaId": "casal-desafios",
+      "texto": "Faça uma propaganda de 30 segundos sobre mim.",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true,
+      "tempoSegundos": 30
+    },
+    {
+      "id": "casal-85",
+      "categoriaId": "casal-desafios",
+      "texto": "Inventem uma coreografia juntos.",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "casal-86",
+      "categoriaId": "casal-desafios",
+      "texto": "Sussurre no meu ouvido algo que gosta em mim.",
+      "intensidade": "ousado",
+      "pontos": 2,
+      "ativa": true
+    },
+    {
+      "id": "casal-87",
+      "categoriaId": "casal-desafios",
+      "texto": "Me beije por 30 segundos sem interromper.",
+      "intensidade": "ousado",
+      "pontos": 2,
+      "ativa": true,
+      "tempoSegundos": 30
+    },
+    {
+      "id": "casal-88",
+      "categoriaId": "casal-desafios",
+      "texto": "Faça uma dança provocante.",
+      "intensidade": "ousado",
+      "pontos": 2,
+      "ativa": true
+    },
+    {
+      "id": "casal-89",
+      "categoriaId": "casal-desafios",
+      "texto": "Escolha uma roupa minha que gostaria de me ver usando.",
+      "intensidade": "ousado",
+      "pontos": 2,
+      "ativa": true
+    },
+    {
+      "id": "casal-90",
+      "categoriaId": "casal-desafios",
+      "texto": "Faça contato visual comigo por um minuto sem rir.",
+      "intensidade": "ousado",
+      "pontos": 2,
+      "ativa": true,
+      "tempoSegundos": 60
+    },
+    {
+      "id": "casal-91",
+      "categoriaId": "casal-desafios",
+      "texto": "Diga três coisas que acha irresistíveis em mim.",
+      "intensidade": "ousado",
+      "pontos": 2,
+      "ativa": true
+    },
+    {
+      "id": "casal-92",
+      "categoriaId": "casal-desafios",
+      "texto": "Me dê um beijo no pescoço.",
+      "intensidade": "ousado",
+      "pontos": 2,
+      "ativa": true
+    },
+    {
+      "id": "casal-93",
+      "categoriaId": "casal-desafios",
+      "texto": "Recrie nosso primeiro beijo.",
+      "intensidade": "ousado",
+      "pontos": 2,
+      "ativa": true
+    },
+    {
+      "id": "casal-94",
+      "categoriaId": "casal-desafios",
+      "texto": "Me faça uma declaração usando apenas cinco palavras.",
+      "intensidade": "ousado",
+      "pontos": 2,
+      "ativa": true
+    },
+    {
+      "id": "casal-95",
+      "categoriaId": "casal-desafios",
+      "texto": "Escolha um lugar diferente para me dar um beijo.",
+      "intensidade": "ousado",
+      "pontos": 2,
+      "ativa": true
+    },
+    {
+      "id": "casal-96",
+      "categoriaId": "casal-desafios",
+      "texto": "Me provoque durante 30 segundos sem me beijar.",
+      "intensidade": "ousado",
+      "pontos": 2,
+      "ativa": true,
+      "tempoSegundos": 30
+    },
+    {
+      "id": "casal-97",
+      "categoriaId": "casal-desafios",
+      "texto": "Faça uma massagem de dois minutos.",
+      "intensidade": "ousado",
+      "pontos": 2,
+      "ativa": true,
+      "tempoSegundos": 120
+    },
+    {
+      "id": "casal-98",
+      "categoriaId": "casal-desafios",
+      "texto": "Descreva nosso encontro ideal com detalhes.",
+      "intensidade": "ousado",
+      "pontos": 2,
+      "ativa": true
+    },
+    {
+      "id": "casal-99",
+      "categoriaId": "casal-desafios",
+      "texto": "Diga algo que sempre teve vontade de fazer comigo.",
+      "intensidade": "ousado",
+      "pontos": 2,
+      "ativa": true
+    },
+    {
+      "id": "casal-100",
+      "categoriaId": "casal-desafios",
+      "texto": "Escolha uma música para um momento romântico a dois.",
+      "intensidade": "ousado",
+      "pontos": 2,
+      "ativa": true
+    },
+    {
+      "id": "casal-101",
+      "categoriaId": "casal-desafios",
+      "texto": "Me dê três beijos em lugares diferentes.",
+      "intensidade": "ousado",
+      "pontos": 2,
+      "ativa": true
+    },
+    {
+      "id": "casal-102",
+      "categoriaId": "casal-desafios",
+      "texto": "Me olhe nos olhos e diga o que mais deseja fazer comigo em um encontro.",
+      "intensidade": "ousado",
+      "pontos": 2,
+      "ativa": true
+    },
+    {
+      "id": "casal-103",
+      "categoriaId": "casal-desafios",
+      "texto": "Faça uma demonstração de como você gosta de ser beijado.",
+      "intensidade": "ousado",
+      "pontos": 2,
+      "ativa": true
+    },
+    {
+      "id": "casal-104",
+      "categoriaId": "casal-desafios",
+      "texto": "Escolha uma pergunta ousada para me fazer.",
+      "intensidade": "ousado",
+      "pontos": 2,
+      "ativa": true
+    },
+    {
+      "id": "casal-105",
+      "categoriaId": "casal-desafios",
+      "texto": "Me convença a aceitar um encontro surpresa.",
+      "intensidade": "ousado",
+      "pontos": 2,
+      "ativa": true
+    },
+    {
+      "id": "casal-106",
+      "categoriaId": "casal-desafios",
+      "texto": "Dê um beijo demorado no meu pescoço.",
+      "intensidade": "picante",
+      "pontos": 3,
+      "ativa": true
+    },
+    {
+      "id": "casal-107",
+      "categoriaId": "casal-desafios",
+      "texto": "Faça uma massagem sensual.",
+      "intensidade": "picante",
+      "pontos": 3,
+      "ativa": true
+    },
+    {
+      "id": "casal-108",
+      "categoriaId": "casal-desafios",
+      "texto": "Me beije lentamente por um minuto.",
+      "intensidade": "picante",
+      "pontos": 3,
+      "ativa": true,
+      "tempoSegundos": 60
+    },
+    {
+      "id": "casal-109",
+      "categoriaId": "casal-desafios",
+      "texto": "Sussurre uma fantasia romântica ou sensual.",
+      "intensidade": "picante",
+      "pontos": 3,
+      "ativa": true
+    },
+    {
+      "id": "casal-110",
+      "categoriaId": "casal-desafios",
+      "texto": "Escolha uma música para um momento de sedução.",
+      "intensidade": "picante",
+      "pontos": 3,
+      "ativa": true
+    },
+    {
+      "id": "casal-111",
+      "categoriaId": "casal-desafios",
+      "texto": "Faça uma dança sensual para mim.",
+      "intensidade": "picante",
+      "pontos": 3,
+      "ativa": true
+    },
+    {
+      "id": "casal-112",
+      "categoriaId": "casal-desafios",
+      "texto": "Me beije sem usar as mãos.",
+      "intensidade": "picante",
+      "pontos": 3,
+      "ativa": true
+    },
+    {
+      "id": "casal-113",
+      "categoriaId": "casal-desafios",
+      "texto": "Diga no meu ouvido o que mais gosta quando estamos a sós.",
+      "intensidade": "picante",
+      "pontos": 3,
+      "ativa": true
+    },
+    {
+      "id": "casal-114",
+      "categoriaId": "casal-desafios",
+      "texto": "Faça carinho em mim durante um minuto, sem falar.",
+      "intensidade": "picante",
+      "pontos": 3,
+      "ativa": true,
+      "tempoSegundos": 60
+    },
+    {
+      "id": "casal-115",
+      "categoriaId": "casal-desafios",
+      "texto": "Escolha um beijo para repetir três vezes.",
+      "intensidade": "picante",
+      "pontos": 3,
+      "ativa": true
+    },
+    {
+      "id": "casal-116",
+      "categoriaId": "casal-desafios",
+      "texto": "Me surpreenda com um beijo inesperado.",
+      "intensidade": "picante",
+      "pontos": 3,
+      "ativa": true
+    },
+    {
+      "id": "casal-117",
+      "categoriaId": "casal-desafios",
+      "texto": "Descreva como seria uma noite perfeita de sedução.",
+      "intensidade": "picante",
+      "pontos": 3,
+      "ativa": true
+    },
+    {
+      "id": "casal-118",
+      "categoriaId": "casal-desafios",
+      "texto": "Faça uma sequência de beijos começando pela mão e terminando no rosto.",
+      "intensidade": "picante",
+      "pontos": 3,
+      "ativa": true
+    },
+    {
+      "id": "casal-119",
+      "categoriaId": "casal-desafios",
+      "texto": "Escolha uma forma de me provocar sem me tocar.",
+      "intensidade": "picante",
+      "pontos": 3,
+      "ativa": true
+    },
+    {
+      "id": "casal-120",
+      "categoriaId": "casal-desafios",
+      "texto": "Me diga três coisas que gostaria de experimentar na intimidade.",
+      "intensidade": "picante",
+      "pontos": 3,
+      "ativa": true
+    },
+    {
+      "id": "casal-121",
+      "categoriaId": "casal-desafios",
+      "texto": "Faça uma dança lenta comigo bem perto.",
+      "intensidade": "picante",
+      "pontos": 3,
+      "ativa": true
+    },
+    {
+      "id": "casal-122",
+      "categoriaId": "casal-desafios",
+      "texto": "Escolha uma fantasia de casal para conversarmos sobre.",
+      "intensidade": "picante",
+      "pontos": 3,
+      "ativa": true
+    },
+    {
+      "id": "casal-123",
+      "categoriaId": "casal-desafios",
+      "texto": "Me dê um beijo demorado e depois diga o que passou pela sua cabeça.",
+      "intensidade": "picante",
+      "pontos": 3,
+      "ativa": true
+    },
+    {
+      "id": "casal-124",
+      "categoriaId": "casal-desafios",
+      "texto": "Escolha uma peça de roupa minha que considera especialmente atraente.",
+      "intensidade": "picante",
+      "pontos": 3,
+      "ativa": true
+    },
+    {
+      "id": "casal-125",
+      "categoriaId": "casal-desafios",
+      "texto": "Proponha uma surpresa íntima para outro dia.",
+      "intensidade": "picante",
+      "pontos": 3,
+      "ativa": true
+    },
+    {
+      "id": "casal-126",
+      "categoriaId": "casal-temas",
+      "texto": "Infância e melhores lembranças.",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "casal-127",
+      "categoriaId": "casal-temas",
+      "texto": "Sonhos de infância.",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "casal-128",
+      "categoriaId": "casal-temas",
+      "texto": "Viagens dos sonhos.",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "casal-129",
+      "categoriaId": "casal-temas",
+      "texto": "Comidas favoritas.",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "casal-130",
+      "categoriaId": "casal-temas",
+      "texto": "Filmes que marcaram nossas vidas.",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "casal-131",
+      "categoriaId": "casal-temas",
+      "texto": "Músicas que definem fases da vida.",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "casal-132",
+      "categoriaId": "casal-temas",
+      "texto": "Lugares que queremos conhecer.",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "casal-133",
+      "categoriaId": "casal-temas",
+      "texto": "Coisas que gostaríamos de aprender.",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "casal-134",
+      "categoriaId": "casal-temas",
+      "texto": "Nossos maiores talentos.",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "casal-135",
+      "categoriaId": "casal-temas",
+      "texto": "Situações mais engraçadas que já vivemos.",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "casal-136",
+      "categoriaId": "casal-temas",
+      "texto": "Experiências que gostaríamos de repetir.",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "casal-137",
+      "categoriaId": "casal-temas",
+      "texto": "Como seria nossa casa ideal?",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "casal-138",
+      "categoriaId": "casal-temas",
+      "texto": "Como seria uma viagem sem limites de orçamento?",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "casal-139",
+      "categoriaId": "casal-temas",
+      "texto": "Nossos maiores medos bobos.",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "casal-140",
+      "categoriaId": "casal-temas",
+      "texto": "Coisas que gostaríamos de colecionar.",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "casal-141",
+      "categoriaId": "casal-temas",
+      "texto": "O que faríamos se ganhássemos na loteria?",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "casal-142",
+      "categoriaId": "casal-temas",
+      "texto": "Como imaginamos nossa vida daqui a dez anos?",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "casal-143",
+      "categoriaId": "casal-temas",
+      "texto": "Tradições que gostaríamos de criar.",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "casal-144",
+      "categoriaId": "casal-temas",
+      "texto": "Nossos gostos mais diferentes.",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "casal-145",
+      "categoriaId": "casal-temas",
+      "texto": "Coisas que nos fazem perder a noção do tempo.",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "casal-146",
+      "categoriaId": "casal-temas",
+      "texto": "Ciúmes e inseguranças.",
+      "intensidade": "ousado",
+      "pontos": 2,
+      "ativa": true
+    },
+    {
+      "id": "casal-147",
+      "categoriaId": "casal-temas",
+      "texto": "Nossas primeiras impressões um do outro.",
+      "intensidade": "ousado",
+      "pontos": 2,
+      "ativa": true
+    },
+    {
+      "id": "casal-148",
+      "categoriaId": "casal-temas",
+      "texto": "Atração e química.",
+      "intensidade": "ousado",
+      "pontos": 2,
+      "ativa": true
+    },
+    {
+      "id": "casal-149",
+      "categoriaId": "casal-temas",
+      "texto": "O que mais admiramos um no outro.",
+      "intensidade": "ousado",
+      "pontos": 2,
+      "ativa": true
+    },
+    {
+      "id": "casal-150",
+      "categoriaId": "casal-temas",
+      "texto": "Nossos desejos não realizados como casal.",
+      "intensidade": "ousado",
+      "pontos": 2,
+      "ativa": true
+    },
+    {
+      "id": "casal-151",
+      "categoriaId": "casal-temas",
+      "texto": "O que torna alguém irresistível?",
+      "intensidade": "ousado",
+      "pontos": 2,
+      "ativa": true
+    },
+    {
+      "id": "casal-152",
+      "categoriaId": "casal-temas",
+      "texto": "Atitudes que despertam desejo.",
+      "intensidade": "ousado",
+      "pontos": 2,
+      "ativa": true
+    },
+    {
+      "id": "casal-153",
+      "categoriaId": "casal-temas",
+      "texto": "Limites dentro de um relacionamento.",
+      "intensidade": "ousado",
+      "pontos": 2,
+      "ativa": true
+    },
+    {
+      "id": "casal-154",
+      "categoriaId": "casal-temas",
+      "texto": "Nosso lado mais romântico.",
+      "intensidade": "ousado",
+      "pontos": 2,
+      "ativa": true
+    },
+    {
+      "id": "casal-155",
+      "categoriaId": "casal-temas",
+      "texto": "Situações em que sentimos saudade.",
+      "intensidade": "ousado",
+      "pontos": 2,
+      "ativa": true
+    },
+    {
+      "id": "casal-156",
+      "categoriaId": "casal-temas",
+      "texto": "O que gostaríamos de mudar na nossa rotina?",
+      "intensidade": "ousado",
+      "pontos": 2,
+      "ativa": true
+    },
+    {
+      "id": "casal-157",
+      "categoriaId": "casal-temas",
+      "texto": "Nossas maiores curiosidades sobre o outro.",
+      "intensidade": "ousado",
+      "pontos": 2,
+      "ativa": true
+    },
+    {
+      "id": "casal-158",
+      "categoriaId": "casal-temas",
+      "texto": "O que torna um encontro inesquecível?",
+      "intensidade": "ousado",
+      "pontos": 2,
+      "ativa": true
+    },
+    {
+      "id": "casal-159",
+      "categoriaId": "casal-temas",
+      "texto": "Como gostamos de receber carinho?",
+      "intensidade": "ousado",
+      "pontos": 2,
+      "ativa": true
+    },
+    {
+      "id": "casal-160",
+      "categoriaId": "casal-temas",
+      "texto": "Nossas maiores vergonhas românticas.",
+      "intensidade": "ousado",
+      "pontos": 2,
+      "ativa": true
+    },
+    {
+      "id": "casal-161",
+      "categoriaId": "casal-temas",
+      "texto": "O que consideramos sedutor?",
+      "intensidade": "ousado",
+      "pontos": 2,
+      "ativa": true
+    },
+    {
+      "id": "casal-162",
+      "categoriaId": "casal-temas",
+      "texto": "Nossos encontros mais marcantes.",
+      "intensidade": "ousado",
+      "pontos": 2,
+      "ativa": true
+    },
+    {
+      "id": "casal-163",
+      "categoriaId": "casal-temas",
+      "texto": "O que gostaríamos de fazer juntos pela primeira vez?",
+      "intensidade": "ousado",
+      "pontos": 2,
+      "ativa": true
+    },
+    {
+      "id": "casal-164",
+      "categoriaId": "casal-temas",
+      "texto": "Pequenas coisas que fazem diferença no namoro.",
+      "intensidade": "ousado",
+      "pontos": 2,
+      "ativa": true
+    },
+    {
+      "id": "casal-165",
+      "categoriaId": "casal-temas",
+      "texto": "O que significa ter intimidade com alguém?",
+      "intensidade": "ousado",
+      "pontos": 2,
+      "ativa": true
+    },
+    {
+      "id": "casal-166",
+      "categoriaId": "casal-temas",
+      "texto": "Fantasias românticas.",
+      "intensidade": "picante",
+      "pontos": 3,
+      "ativa": true
+    },
+    {
+      "id": "casal-167",
+      "categoriaId": "casal-temas",
+      "texto": "Lugares diferentes para namorar.",
+      "intensidade": "picante",
+      "pontos": 3,
+      "ativa": true
+    },
+    {
+      "id": "casal-168",
+      "categoriaId": "casal-temas",
+      "texto": "Sedução e provocação.",
+      "intensidade": "picante",
+      "pontos": 3,
+      "ativa": true
+    },
+    {
+      "id": "casal-169",
+      "categoriaId": "casal-temas",
+      "texto": "Beijos inesquecíveis.",
+      "intensidade": "picante",
+      "pontos": 3,
+      "ativa": true
+    },
+    {
+      "id": "casal-170",
+      "categoriaId": "casal-temas",
+      "texto": "Preferências na intimidade.",
+      "intensidade": "picante",
+      "pontos": 3,
+      "ativa": true
+    },
+    {
+      "id": "casal-171",
+      "categoriaId": "casal-temas",
+      "texto": "Surpresas sensuais.",
+      "intensidade": "picante",
+      "pontos": 3,
+      "ativa": true
+    },
+    {
+      "id": "casal-172",
+      "categoriaId": "casal-temas",
+      "texto": "O que consideramos mais atraente um no outro?",
+      "intensidade": "picante",
+      "pontos": 3,
+      "ativa": true
+    },
+    {
+      "id": "casal-173",
+      "categoriaId": "casal-temas",
+      "texto": "Clima perfeito para uma noite a dois.",
+      "intensidade": "picante",
+      "pontos": 3,
+      "ativa": true
+    },
+    {
+      "id": "casal-174",
+      "categoriaId": "casal-temas",
+      "texto": "Fantasias que gostaríamos de conversar.",
+      "intensidade": "picante",
+      "pontos": 3,
+      "ativa": true
+    },
+    {
+      "id": "casal-175",
+      "categoriaId": "casal-temas",
+      "texto": "Iniciativa e espontaneidade.",
+      "intensidade": "picante",
+      "pontos": 3,
+      "ativa": true
+    },
+    {
+      "id": "casal-176",
+      "categoriaId": "casal-temas",
+      "texto": "Preferências entre dominar a situação ou ser surpreendido.",
+      "intensidade": "picante",
+      "pontos": 3,
+      "ativa": true
+    },
+    {
+      "id": "casal-177",
+      "categoriaId": "casal-temas",
+      "texto": "Carícias favoritas.",
+      "intensidade": "picante",
+      "pontos": 3,
+      "ativa": true
+    },
+    {
+      "id": "casal-178",
+      "categoriaId": "casal-temas",
+      "texto": "O que mais desperta nossa imaginação?",
+      "intensidade": "picante",
+      "pontos": 3,
+      "ativa": true
+    },
+    {
+      "id": "casal-179",
+      "categoriaId": "casal-temas",
+      "texto": "Encontros que terminam de maneira inesperada.",
+      "intensidade": "picante",
+      "pontos": 3,
+      "ativa": true
+    },
+    {
+      "id": "casal-180",
+      "categoriaId": "casal-temas",
+      "texto": "Como seria uma noite sem distrações?",
+      "intensidade": "picante",
+      "pontos": 3,
+      "ativa": true
+    },
+    {
+      "id": "casal-181",
+      "categoriaId": "casal-temas",
+      "texto": "O poder da antecipação.",
+      "intensidade": "picante",
+      "pontos": 3,
+      "ativa": true
+    },
+    {
+      "id": "casal-182",
+      "categoriaId": "casal-temas",
+      "texto": "O que gostaríamos de explorar juntos?",
+      "intensidade": "picante",
+      "pontos": 3,
+      "ativa": true
+    },
+    {
+      "id": "casal-183",
+      "categoriaId": "casal-temas",
+      "texto": "Nossos maiores pontos fracos quando estamos a sós.",
+      "intensidade": "picante",
+      "pontos": 3,
+      "ativa": true
+    },
+    {
+      "id": "casal-184",
+      "categoriaId": "casal-temas",
+      "texto": "Como manter a sedução mesmo depois de muito tempo juntos?",
+      "intensidade": "picante",
+      "pontos": 3,
+      "ativa": true
+    },
+    {
+      "id": "casal-185",
+      "categoriaId": "casal-temas",
+      "texto": "Desejos que ainda não tivemos coragem de compartilhar.",
+      "intensidade": "picante",
+      "pontos": 3,
+      "ativa": true
+    },
+    {
+      "id": "casal-186",
+      "categoriaId": "casal-competicao",
+      "texto": "Quem consegue fazer o outro rir primeiro?",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "casal-187",
+      "categoriaId": "casal-competicao",
+      "texto": "Quem sabe mais músicas de memória?",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "casal-188",
+      "categoriaId": "casal-competicao",
+      "texto": "Quem consegue ficar mais tempo sem rir?",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "casal-189",
+      "categoriaId": "casal-competicao",
+      "texto": "Quem conhece mais personagens de filmes?",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "casal-190",
+      "categoriaId": "casal-competicao",
+      "texto": "Quem consegue desenhar o outro melhor em 60 segundos?",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true,
+      "tempoSegundos": 60
+    },
+    {
+      "id": "casal-191",
+      "categoriaId": "casal-competicao",
+      "texto": "Quem consegue imitar mais animais?",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "casal-192",
+      "categoriaId": "casal-competicao",
+      "texto": "Quem sabe mais curiosidades aleatórias?",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "casal-193",
+      "categoriaId": "casal-competicao",
+      "texto": "Quem consegue falar mais rápido sem errar?",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "casal-194",
+      "categoriaId": "casal-competicao",
+      "texto": "Quem consegue inventar uma história mais engraçada?",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "casal-195",
+      "categoriaId": "casal-competicao",
+      "texto": "Quem adivinha mais músicas em cinco segundos?",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "casal-196",
+      "categoriaId": "casal-competicao",
+      "texto": "Quem consegue fazer a melhor propaganda de um objeto aleatório?",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "casal-197",
+      "categoriaId": "casal-competicao",
+      "texto": "Quem consegue lembrar mais datas importantes?",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "casal-198",
+      "categoriaId": "casal-competicao",
+      "texto": "Quem sabe mais detalhes da infância do outro?",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "casal-199",
+      "categoriaId": "casal-competicao",
+      "texto": "Quem consegue equilibrar um objeto por mais tempo?",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "casal-200",
+      "categoriaId": "casal-competicao",
+      "texto": "Quem consegue inventar o apelido mais engraçado?",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "casal-201",
+      "categoriaId": "casal-competicao",
+      "texto": "Quem consegue citar mais filmes em um minuto?",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true,
+      "tempoSegundos": 60
+    },
+    {
+      "id": "casal-202",
+      "categoriaId": "casal-competicao",
+      "texto": "Quem consegue contar uma história usando cinco palavras sorteadas?",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "casal-203",
+      "categoriaId": "casal-competicao",
+      "texto": "Quem consegue fazer a melhor imitação do outro?",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "casal-204",
+      "categoriaId": "casal-competicao",
+      "texto": "Quem consegue acertar mais perguntas sobre o relacionamento?",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "casal-205",
+      "categoriaId": "casal-competicao",
+      "texto": "Quem consegue criar a melhor dança improvisada?",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "casal-206",
+      "categoriaId": "casal-competicao",
+      "texto": "Quem consegue deixar o outro mais sem graça?",
+      "intensidade": "ousado",
+      "pontos": 2,
+      "ativa": true
+    },
+    {
+      "id": "casal-207",
+      "categoriaId": "casal-competicao",
+      "texto": "Quem consegue fazer o outro corar primeiro?",
+      "intensidade": "ousado",
+      "pontos": 2,
+      "ativa": true
+    },
+    {
+      "id": "casal-208",
+      "categoriaId": "casal-competicao",
+      "texto": "Quem consegue sustentar o olhar por mais tempo?",
+      "intensidade": "ousado",
+      "pontos": 2,
+      "ativa": true
+    },
+    {
+      "id": "casal-209",
+      "categoriaId": "casal-competicao",
+      "texto": "Quem faz a declaração mais convincente?",
+      "intensidade": "ousado",
+      "pontos": 2,
+      "ativa": true
+    },
+    {
+      "id": "casal-210",
+      "categoriaId": "casal-competicao",
+      "texto": "Quem consegue dar o beijo mais demorado?",
+      "intensidade": "ousado",
+      "pontos": 2,
+      "ativa": true
+    },
+    {
+      "id": "casal-211",
+      "categoriaId": "casal-competicao",
+      "texto": "Quem conhece melhor as preferências românticas do outro?",
+      "intensidade": "ousado",
+      "pontos": 2,
+      "ativa": true
+    },
+    {
+      "id": "casal-212",
+      "categoriaId": "casal-competicao",
+      "texto": "Quem consegue inventar o encontro mais irresistível?",
+      "intensidade": "ousado",
+      "pontos": 2,
+      "ativa": true
+    },
+    {
+      "id": "casal-213",
+      "categoriaId": "casal-competicao",
+      "texto": "Quem consegue fazer a melhor cantada?",
+      "intensidade": "ousado",
+      "pontos": 2,
+      "ativa": true
+    },
+    {
+      "id": "casal-214",
+      "categoriaId": "casal-competicao",
+      "texto": "Quem consegue provocar o outro sem rir?",
+      "intensidade": "ousado",
+      "pontos": 2,
+      "ativa": true
+    },
+    {
+      "id": "casal-215",
+      "categoriaId": "casal-competicao",
+      "texto": "Quem consegue adivinhar o que o outro está pensando?",
+      "intensidade": "ousado",
+      "pontos": 2,
+      "ativa": true
+    },
+    {
+      "id": "casal-216",
+      "categoriaId": "casal-competicao",
+      "texto": "Quem consegue fazer a melhor dança romântica?",
+      "intensidade": "ousado",
+      "pontos": 2,
+      "ativa": true
+    },
+    {
+      "id": "casal-217",
+      "categoriaId": "casal-competicao",
+      "texto": "Quem consegue descrever o outro de maneira mais sedutora?",
+      "intensidade": "ousado",
+      "pontos": 2,
+      "ativa": true
+    },
+    {
+      "id": "casal-218",
+      "categoriaId": "casal-competicao",
+      "texto": "Quem consegue lembrar mais momentos de intimidade?",
+      "intensidade": "ousado",
+      "pontos": 2,
+      "ativa": true
+    },
+    {
+      "id": "casal-219",
+      "categoriaId": "casal-competicao",
+      "texto": "Quem consegue inventar a melhor desculpa para roubar um beijo?",
+      "intensidade": "ousado",
+      "pontos": 2,
+      "ativa": true
+    },
+    {
+      "id": "casal-220",
+      "categoriaId": "casal-competicao",
+      "texto": "Quem consegue surpreender o outro com um elogio inesperado?",
+      "intensidade": "ousado",
+      "pontos": 2,
+      "ativa": true
+    },
+    {
+      "id": "casal-221",
+      "categoriaId": "casal-competicao",
+      "texto": "Quem consegue fazer o outro pedir um beijo primeiro?",
+      "intensidade": "picante",
+      "pontos": 3,
+      "ativa": true
+    },
+    {
+      "id": "casal-222",
+      "categoriaId": "casal-competicao",
+      "texto": "Quem consegue criar a melhor atmosfera de sedução?",
+      "intensidade": "picante",
+      "pontos": 3,
+      "ativa": true
+    },
+    {
+      "id": "casal-223",
+      "categoriaId": "casal-competicao",
+      "texto": "Quem consegue provocar o outro usando apenas palavras?",
+      "intensidade": "picante",
+      "pontos": 3,
+      "ativa": true
+    },
+    {
+      "id": "casal-224",
+      "categoriaId": "casal-competicao",
+      "texto": "Quem consegue dar o beijo mais envolvente?",
+      "intensidade": "picante",
+      "pontos": 3,
+      "ativa": true
+    },
+    {
+      "id": "casal-225",
+      "categoriaId": "casal-competicao",
+      "texto": "Quem consegue inventar a fantasia mais criativa?",
+      "intensidade": "picante",
+      "pontos": 3,
+      "ativa": true
+    },
+    {
+      "id": "casal-226",
+      "categoriaId": "casal-competicao",
+      "texto": "Quem consegue deixar o outro mais curioso sobre uma surpresa?",
+      "intensidade": "picante",
+      "pontos": 3,
+      "ativa": true
+    },
+    {
+      "id": "casal-227",
+      "categoriaId": "casal-competicao",
+      "texto": "Quem consegue fazer a melhor declaração sensual?",
+      "intensidade": "picante",
+      "pontos": 3,
+      "ativa": true
+    },
+    {
+      "id": "casal-228",
+      "categoriaId": "casal-competicao",
+      "texto": "Quem consegue resistir mais tempo sem beijar o outro?",
+      "intensidade": "picante",
+      "pontos": 3,
+      "ativa": true
+    },
+    {
+      "id": "casal-229",
+      "categoriaId": "casal-competicao",
+      "texto": "Quem consegue inventar a melhor cantada picante?",
+      "intensidade": "picante",
+      "pontos": 3,
+      "ativa": true
+    },
+    {
+      "id": "casal-230",
+      "categoriaId": "casal-competicao",
+      "texto": "Quem consegue surpreender o outro com uma iniciativa sensual?",
+      "intensidade": "picante",
+      "pontos": 3,
+      "ativa": true
+    },
+    {
+      "id": "casal-231",
+      "categoriaId": "casal-competicao",
+      "texto": "Quem consegue criar a melhor proposta para uma noite a dois?",
+      "intensidade": "picante",
+      "pontos": 3,
+      "ativa": true
+    },
+    {
+      "id": "casal-232",
+      "categoriaId": "casal-competicao",
+      "texto": "Quem consegue deixar o outro mais tímido com um elogio?",
+      "intensidade": "picante",
+      "pontos": 3,
+      "ativa": true
+    },
+    {
+      "id": "casal-233",
+      "categoriaId": "casal-surpresa",
+      "texto": "Escolha uma música para o outro ouvir.",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "casal-234",
+      "categoriaId": "casal-surpresa",
+      "texto": "O outro escolhe o próximo filme.",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "casal-235",
+      "categoriaId": "casal-surpresa",
+      "texto": "Troquem os celulares por cinco minutos para escolher uma foto favorita juntos (sem acessar conversas ou informações privadas).",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true,
+      "tempoSegundos": 300
+    },
+    {
+      "id": "casal-236",
+      "categoriaId": "casal-surpresa",
+      "texto": "Façam uma selfie engraçada.",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "casal-237",
+      "categoriaId": "casal-surpresa",
+      "texto": "O outro escolhe sua próxima sobremesa.",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "casal-238",
+      "categoriaId": "casal-surpresa",
+      "texto": "Escolha uma memória para reviverem juntos.",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "casal-239",
+      "categoriaId": "casal-surpresa",
+      "texto": "O outro escolhe uma brincadeira para vocês fazerem.",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "casal-240",
+      "categoriaId": "casal-surpresa",
+      "texto": "Façam uma dança improvisada.",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "casal-241",
+      "categoriaId": "casal-surpresa",
+      "texto": "Escolham um destino aleatório para uma futura viagem.",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "casal-242",
+      "categoriaId": "casal-surpresa",
+      "texto": "Cada um deve escrever uma mensagem para abrir daqui a um ano.",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "casal-243",
+      "categoriaId": "casal-surpresa",
+      "texto": "O outro escolhe uma música para você cantar.",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "casal-244",
+      "categoriaId": "casal-surpresa",
+      "texto": "Façam uma lista de cinco coisas que querem realizar juntos.",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "casal-245",
+      "categoriaId": "casal-surpresa",
+      "texto": "Escolham um desafio de 60 segundos.",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "casal-246",
+      "categoriaId": "casal-surpresa",
+      "texto": "O outro escolhe uma roupa para você usar em um próximo encontro.",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "casal-247",
+      "categoriaId": "casal-surpresa",
+      "texto": "Inventem uma tradição nova para o casal.",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "casal-248",
+      "categoriaId": "casal-surpresa",
+      "texto": "Dê um beijo no lugar escolhido pelo outro.",
+      "intensidade": "ousado",
+      "pontos": 2,
+      "ativa": true
+    },
+    {
+      "id": "casal-249",
+      "categoriaId": "casal-surpresa",
+      "texto": "O outro escolhe uma pergunta que você precisa responder honestamente.",
+      "intensidade": "ousado",
+      "pontos": 2,
+      "ativa": true
+    },
+    {
+      "id": "casal-250",
+      "categoriaId": "casal-surpresa",
+      "texto": "Faça uma declaração improvisada.",
+      "intensidade": "ousado",
+      "pontos": 2,
+      "ativa": true
+    },
+    {
+      "id": "casal-251",
+      "categoriaId": "casal-surpresa",
+      "texto": "Revele um segredo romântico.",
+      "intensidade": "ousado",
+      "pontos": 2,
+      "ativa": true
+    },
+    {
+      "id": "casal-252",
+      "categoriaId": "casal-surpresa",
+      "texto": "O outro escolhe uma lembrança para vocês reencenarem.",
+      "intensidade": "ousado",
+      "pontos": 2,
+      "ativa": true
+    },
+    {
+      "id": "casal-253",
+      "categoriaId": "casal-surpresa",
+      "texto": "Prepare uma surpresa romântica para o próximo encontro.",
+      "intensidade": "ousado",
+      "pontos": 2,
+      "ativa": true
+    },
+    {
+      "id": "casal-254",
+      "categoriaId": "casal-surpresa",
+      "texto": "Escolha uma fantasia de encontro para realizarem.",
+      "intensidade": "ousado",
+      "pontos": 2,
+      "ativa": true
+    },
+    {
+      "id": "casal-255",
+      "categoriaId": "casal-surpresa",
+      "texto": "O outro escolhe uma música para vocês dançarem juntos.",
+      "intensidade": "ousado",
+      "pontos": 2,
+      "ativa": true
+    },
+    {
+      "id": "casal-256",
+      "categoriaId": "casal-surpresa",
+      "texto": "Faça uma proposta de encontro fora da rotina.",
+      "intensidade": "ousado",
+      "pontos": 2,
+      "ativa": true
+    },
+    {
+      "id": "casal-257",
+      "categoriaId": "casal-surpresa",
+      "texto": "Revele algo que gostaria de receber de surpresa.",
+      "intensidade": "ousado",
+      "pontos": 2,
+      "ativa": true
+    },
+    {
+      "id": "casal-258",
+      "categoriaId": "casal-surpresa",
+      "texto": "O outro escolhe um elogio que você precisa explicar.",
+      "intensidade": "ousado",
+      "pontos": 2,
+      "ativa": true
+    },
+    {
+      "id": "casal-259",
+      "categoriaId": "casal-surpresa",
+      "texto": "Troquem cartas com três coisas que desejam viver juntos.",
+      "intensidade": "ousado",
+      "pontos": 2,
+      "ativa": true
+    },
+    {
+      "id": "casal-260",
+      "categoriaId": "casal-surpresa",
+      "texto": "Escolha uma experiência nova para experimentarem como casal.",
+      "intensidade": "ousado",
+      "pontos": 2,
+      "ativa": true
+    },
+    {
+      "id": "casal-261",
+      "categoriaId": "casal-surpresa",
+      "texto": "Faça uma promessa simples para cumprir durante a semana.",
+      "intensidade": "ousado",
+      "pontos": 2,
+      "ativa": true
+    },
+    {
+      "id": "casal-262",
+      "categoriaId": "casal-surpresa",
+      "texto": "Escolha uma lembrança que gostaria de transformar em tradição.",
+      "intensidade": "ousado",
+      "pontos": 2,
+      "ativa": true
+    },
+    {
+      "id": "casal-263",
+      "categoriaId": "casal-surpresa",
+      "texto": "O outro escolhe onde receberá um beijo.",
+      "intensidade": "picante",
+      "pontos": 3,
+      "ativa": true
+    },
+    {
+      "id": "casal-264",
+      "categoriaId": "casal-surpresa",
+      "texto": "Faça uma surpresa com um beijo inesperado.",
+      "intensidade": "picante",
+      "pontos": 3,
+      "ativa": true
+    },
+    {
+      "id": "casal-265",
+      "categoriaId": "casal-surpresa",
+      "texto": "Escolha uma música para dançarem bem juntinhos.",
+      "intensidade": "picante",
+      "pontos": 3,
+      "ativa": true
+    },
+    {
+      "id": "casal-266",
+      "categoriaId": "casal-surpresa",
+      "texto": "O outro escolhe uma forma de carinho.",
+      "intensidade": "picante",
+      "pontos": 3,
+      "ativa": true
+    },
+    {
+      "id": "casal-267",
+      "categoriaId": "casal-surpresa",
+      "texto": "Faça uma massagem sensual.",
+      "intensidade": "picante",
+      "pontos": 3,
+      "ativa": true
+    },
+    {
+      "id": "casal-268",
+      "categoriaId": "casal-surpresa",
+      "texto": "Revele uma fantasia que gostaria de realizar.",
+      "intensidade": "picante",
+      "pontos": 3,
+      "ativa": true
+    },
+    {
+      "id": "casal-269",
+      "categoriaId": "casal-surpresa",
+      "texto": "Escolha uma peça de roupa para usar em um encontro íntimo.",
+      "intensidade": "picante",
+      "pontos": 3,
+      "ativa": true
+    },
+    {
+      "id": "casal-270",
+      "categoriaId": "casal-surpresa",
+      "texto": "O outro escolhe uma provocação verbal.",
+      "intensidade": "picante",
+      "pontos": 3,
+      "ativa": true
+    },
+    {
+      "id": "casal-271",
+      "categoriaId": "casal-surpresa",
+      "texto": "Faça um convite para uma noite de sedução.",
+      "intensidade": "picante",
+      "pontos": 3,
+      "ativa": true
+    },
+    {
+      "id": "casal-272",
+      "categoriaId": "casal-surpresa",
+      "texto": "Escolha um tipo de beijo para experimentar.",
+      "intensidade": "picante",
+      "pontos": 3,
+      "ativa": true
+    },
+    {
+      "id": "casal-273",
+      "categoriaId": "casal-surpresa",
+      "texto": "Diga algo que gostaria de ouvir durante um momento íntimo.",
+      "intensidade": "picante",
+      "pontos": 3,
+      "ativa": true
+    },
+    {
+      "id": "casal-274",
+      "categoriaId": "casal-surpresa",
+      "texto": "Prepare uma surpresa sensual para outro dia.",
+      "intensidade": "picante",
+      "pontos": 3,
+      "ativa": true
+    },
+    {
+      "id": "casal-275",
+      "categoriaId": "casal-surpresa",
+      "texto": "O outro escolhe entre um beijo demorado, uma massagem ou uma dança sensual.",
+      "intensidade": "picante",
+      "pontos": 3,
+      "ativa": true
+    },
+    {
+      "id": "casal-276",
+      "categoriaId": "casal-surpresa",
+      "texto": "Conte uma situação que considera extremamente sedutora.",
+      "intensidade": "picante",
+      "pontos": 3,
+      "ativa": true
+    },
+    {
+      "id": "casal-277",
+      "categoriaId": "casal-surpresa",
+      "texto": "Crie uma pequena missão de sedução para cumprir durante a noite.",
+      "intensidade": "picante",
+      "pontos": 3,
+      "ativa": true
+    },
+    {
+      "id": "casal-278",
+      "categoriaId": "casal-especiais",
+      "texto": "Troca de papéis: vocês trocam de lugar e um precisa responder como se fosse o outro.",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "casal-279",
+      "categoriaId": "casal-especiais",
+      "texto": "Escolha do parceiro: você pode escolher uma pergunta ou desafio para o outro.",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "casal-280",
+      "categoriaId": "casal-especiais",
+      "texto": "Segredo revelado: conte algo que nunca teve oportunidade de contar.",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "casal-281",
+      "categoriaId": "casal-especiais",
+      "texto": "Rodada dupla: você recebe dois sorteios extras.",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "casal-282",
+      "categoriaId": "casal-especiais",
+      "texto": "Inversão: o próximo desafio será realizado por quem não tirou a carta.",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "casal-283",
+      "categoriaId": "casal-especiais",
+      "texto": "Passe livre: você pode trocar um sorteio sem penalidade.",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "casal-284",
+      "categoriaId": "casal-especiais",
+      "texto": "Escolha proibida: o parceiro escolhe uma categoria para você não poder utilizar na próxima rodada.",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "casal-285",
+      "categoriaId": "casal-especiais",
+      "texto": "Vale revanche: desafie o parceiro para uma competição que já aconteceu.",
+      "intensidade": "leve",
+      "pontos": 1,
+      "ativa": true
+    },
+    {
+      "id": "casal-286",
+      "categoriaId": "casal-especiais",
+      "texto": "Vale beijo: você ganha o direito de pedir um beijo.",
+      "intensidade": "ousado",
+      "pontos": 2,
+      "ativa": true
+    },
+    {
+      "id": "casal-287",
+      "categoriaId": "casal-especiais",
+      "texto": "Noite especial: escolham uma atividade íntima ou romântica para realizar em outro dia.",
+      "intensidade": "ousado",
+      "pontos": 2,
+      "ativa": true
+    }
+  ]
+}

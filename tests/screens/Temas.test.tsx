@@ -80,8 +80,8 @@ test('Substituir tudo pede uma confirmação forte e troca todas as cartas', () 
 
   fireEvent.click(within(confirmacao).getByRole('button', { name: 'Apagar e substituir' }));
   const { cartas, categorias } = useConteudo.getState();
-  expect(cartas).toHaveLength(TEMAS[1].cartas.length);
-  expect(categorias.map(c => c.nome)).toEqual(TEMAS[1].categorias.map(c => c.nome));
+  expect(cartas).toHaveLength(TEMAS.find(t => t.id === 'viagem')!.cartas.length);
+  expect(categorias.map(c => c.nome)).toEqual(TEMAS.find(t => t.id === 'viagem')!.categorias.map(c => c.nome));
 });
 
 test('Importar de arquivo lê um backup do celular e abre as mesmas opções', async () => {
